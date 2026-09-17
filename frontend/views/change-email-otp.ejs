@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Email - CRICKZONE</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/change-email-otp.css">
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            CRICKZONE
+        </div>
+
+        <a
+            href="/profile"
+            class="profile-link">
+            PROFILE
+        </a>
+
+    </header>
+
+
+    <main class="otp-container">
+
+        <section class="otp-card">
+
+            <h1>VERIFY EMAIL</h1>
+
+            <p class="description">
+                Enter the OTP sent to your new email address.
+            </p>
+
+            <p
+                id="emailDisplay"
+                class="email-display">
+            </p>
+
+
+            <form id="verifyEmailForm">
+
+                <div class="otp-inputs">
+
+                    <input type="text" maxlength="1" inputmode="numeric">
+                    <input type="text" maxlength="1" inputmode="numeric">
+                    <input type="text" maxlength="1" inputmode="numeric">
+                    <input type="text" maxlength="1" inputmode="numeric">
+                    <input type="text" maxlength="1" inputmode="numeric">
+                    <input type="text" maxlength="1" inputmode="numeric">
+
+                </div>
+
+
+                <p
+                    id="otpError"
+                    class="error-message">
+                </p>
+
+
+                <p
+                    id="timer"
+                    class="timer">
+                    OTP expires in 05:00
+                </p>
+
+
+                <button
+                    type="submit"
+                    id="verifyButton">
+                    VERIFY OTP
+                </button>
+
+            </form>
+
+
+            <button
+                type="button"
+                id="resendButton"
+                class="resend-button"
+                disabled>
+                RESEND OTP
+            </button>
+
+
+            <a
+                href="/profile/change-email"
+                class="change-email-link">
+                CHANGE EMAIL
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <script src="/js/change-email-otp.js"></script>
+
+</body>
+</html>

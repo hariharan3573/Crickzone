@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Email - CRICKZONE</title>
+
+    <link rel="stylesheet" href="/css/signup-otp.css">
+</head>
+
+<body>
+
+    <main class="otp-page">
+
+        <h1 class="brand">CRICKZONE</h1>
+
+        <div class="otp-card">
+
+            <div class="card-brand">
+                CRICKZONE
+            </div>
+
+            <h2>VERIFY YOUR EMAIL</h2>
+
+            <p class="description">
+                We've sent a 6-digit verification code to your
+                registered email address.
+            </p>
+
+            <p id="maskedEmail" class="email"></p>
+
+            <form id="otpForm">
+
+                <div class="otp-inputs">
+
+                    <input type="text" maxlength="1" class="otp-input" inputmode="numeric" autocomplete="one-time-code">
+                    <input type="text" maxlength="1" class="otp-input" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-input" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-input" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-input" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-input" inputmode="numeric">
+
+                </div>
+
+                <small id="otpError" class="error-message"></small>
+
+                <p id="timer" class="timer">
+                    Code expires in <span id="countdown">05:00</span>
+                </p>
+
+                <p id="otpSuccess" class="success-message"></p>
+
+                <button type="submit" id="verifyButton">
+                    VERIFY
+                </button>
+
+            </form>
+
+            <button type="button" id="resendButton" class="resend-button">
+                Resend OTP
+            </button>
+
+            <p id="resendMessage" class="resend-message"></p>
+
+            <div class="bottom-links">
+                <a href="/signup">Change Email</a>
+                <span>•</span>
+                <a href="/login">Back to Login</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="/js/otpverification.js"></script>
+
+</body>
+</html>

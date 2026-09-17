@@ -1,0 +1,229 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f1e8;
+    color: #073b2a;
+}
+
+
+/* Navbar */
+
+.navbar {
+    height: 78px;
+    background: #003b29;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 7%;
+}
+
+.logo {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.home-link {
+    color: white;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.home-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Main */
+
+.edit-profile-container {
+    min-height: calc(100vh - 78px);
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 70px 20px;
+}
+
+
+/* Card */
+
+.edit-profile-card {
+    width: 100%;
+    max-width: 670px;
+
+    background: white;
+
+    padding: 50px;
+
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Heading */
+
+.profile-header {
+    margin-bottom: 45px;
+}
+
+.profile-header h1 {
+    margin: 0;
+
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+
+/* Form */
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    color: #5c665f;
+}
+
+.form-group input {
+    width: 100%;
+
+    height: 50px;
+
+    padding: 0 15px;
+
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #003b29;
+}
+
+
+/* Errors */
+
+.error-message {
+    display: block;
+
+    margin-top: 7px;
+
+    min-height: 18px;
+
+    color: #d93025;
+
+    font-size: 13px;
+}
+
+
+/* Message */
+
+.form-message {
+    min-height: 22px;
+
+    margin-bottom: 15px;
+
+    font-size: 14px;
+}
+
+
+/* Button */
+
+#saveButton {
+    width: 100%;
+
+    height: 50px;
+
+    border: none;
+    border-radius: 4px;
+
+    background: #003b29;
+    color: white;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+}
+
+#saveButton:hover {
+    background: #00533b;
+}
+
+#saveButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Cancel */
+
+.cancel-link {
+    display: block;
+
+    margin-top: 20px;
+
+    text-align: center;
+
+    color: #8b641b;
+
+    font-size: 14px;
+
+    text-decoration: none;
+}
+
+.cancel-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .edit-profile-container {
+        padding: 35px 15px;
+    }
+
+    .edit-profile-card {
+        padding: 30px 22px;
+    }
+
+    .profile-header h1 {
+        font-size: 24px;
+    }
+}

@@ -1,0 +1,249 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: #062d1b;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.otp-page {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-top: 60px;
+}
+
+.brand {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 55px;
+}
+
+.otp-card {
+    width: 440px;
+    min-height: 570px;
+
+    background-color: #f5f1e8;
+
+    border-radius: 12px;
+
+    padding: 50px 48px;
+
+    text-align: center;
+}
+
+.card-brand {
+    color: #062d1b;
+    font-size: 13px;
+    font-weight: bold;
+
+    margin-bottom: 30px;
+}
+
+.otp-card h2 {
+    color: #062d1b;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+
+    margin-bottom: 16px;
+}
+
+.description {
+    color: #4f514e;
+
+    font-size: 16px;
+    line-height: 1.6;
+
+    margin-bottom: 8px;
+}
+
+.email {
+    color: #062d1b;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    margin-bottom: 26px;
+}
+
+.otp-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+
+    margin-bottom: 14px;
+}
+
+.otp-input {
+    width: 50px;
+    height: 50px;
+
+    border: 1px solid #d7d7d7;
+    border-radius: 7px;
+
+    background-color: white;
+
+    text-align: center;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    outline: none;
+}
+
+.otp-input:focus {
+    border: 2px solid #c9a657;
+}
+
+.error-message {
+    display: block;
+
+    min-height: 20px;
+
+    color: #c62828;
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+}
+
+.success-message {
+    min-height: 20px;
+
+    color: #26734d;
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+}
+
+.timer {
+    color: #4f514e;
+
+    font-size: 16px;
+
+    margin: 22px 0 28px;
+}
+
+#countdown {
+    font-family: monospace;
+}
+
+#verifyButton {
+    width: 100%;
+    height: 57px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #cbaa5b;
+    color: #062d1b;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+#verifyButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.resend-button {
+    margin-top: 25px;
+
+    border: none;
+    background: none;
+
+    color: #b69d62;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.resend-button:disabled {
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+.resend-message {
+    min-height: 20px;
+
+    color: #26734d;
+
+    font-size: 13px;
+
+    margin-top: 8px;
+}
+
+.bottom-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 15px;
+}
+
+.bottom-links a {
+    color: #6d716d;
+
+    font-size: 16px;
+
+    text-decoration: none;
+}
+
+.bottom-links a:hover {
+    text-decoration: underline;
+}
+
+.bottom-links span {
+    color: #b9b9b9;
+}
+
+
+@media (max-width: 600px) {
+
+    .otp-page {
+        padding: 30px 15px;
+    }
+
+    .brand {
+        margin-bottom: 30px;
+    }
+
+    .otp-card {
+        width: 100%;
+        padding: 40px 20px;
+    }
+
+    .otp-inputs {
+        gap: 6px;
+    }
+
+    .otp-input {
+        width: 43px;
+        height: 48px;
+    }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Change Email - CRICKZONE</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/change-email.css">
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            CRICKZONE
+        </div>
+
+        <a
+            href="/profile/edit"
+            class="profile-link">
+            EDIT PROFILE
+        </a>
+
+    </header>
+
+
+    <main class="change-email-container">
+
+        <section class="change-email-card">
+
+            <h1>CHANGE EMAIL</h1>
+
+            <p class="description">
+                Enter your new email address.
+                An OTP will be sent to verify it.
+            </p>
+
+
+            <form id="changeEmailForm">
+
+                <div class="form-group">
+
+                    <label for="newEmail">
+                        NEW EMAIL
+                    </label>
+
+                    <input
+                        type="email"
+                        id="newEmail"
+                        name="newEmail"
+                        autocomplete="email">
+
+                    <small
+                        id="emailError"
+                        class="error-message">
+                    </small>
+
+                </div>
+
+
+                <div
+                    id="formMessage"
+                    class="form-message">
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="sendOtpButton">
+                    SEND OTP
+                </button>
+
+            </form>
+
+
+            <a
+                href="/profile/edit"
+                class="cancel-link">
+                CANCEL
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <script src="/js/change-email.js"></script>
+
+</body>
+</html>

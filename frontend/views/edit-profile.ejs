@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile - CRICKZONE</title>
+
+    <link rel="stylesheet" href="/css/edit-profile.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">CRICKZONE</div>
+
+        <a href="/profile" class="home-link">PROFILE</a>
+    </header>
+
+
+    <main class="edit-profile-container">
+
+        <section class="edit-profile-card">
+
+            <div class="profile-header">
+                <h1>EDIT PROFILE</h1>
+            </div>
+
+
+            <form id="editProfileForm">
+
+                <div class="form-group">
+
+                    <label for="name">NAME</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        autocomplete="name"
+                    >
+
+                    <small
+                        id="nameError"
+                        class="error-message">
+                    </small>
+
+                </div>
+
+
+                <div
+                    id="formMessage"
+                    class="form-message">
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="saveButton">
+                    SAVE CHANGES
+                </button>
+
+            </form>
+
+
+            <a
+                href="/profile"
+                class="cancel-link">
+                CANCEL
+            </a>
+
+        </section>
+
+    </main>
+
+    
+
+
+    <script src="/js/edit-profile.js"></script>
+
+</body>
+</html>

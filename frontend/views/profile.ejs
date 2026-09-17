@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Profile - CRICKZONE</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Profile CSS -->
+    <link
+        rel="stylesheet"
+        href="/css/profile.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+     ========================= -->
+
+<header class="main-header">
+
+    <div class="header-container">
+
+
+        <a
+            href="/"
+            class="logo"
+        >
+            CRICKZONE
+        </a>
+
+
+        <nav class="main-nav">
+
+            <a href="/">
+                Shop
+            </a>
+
+            <a href="/faq">
+                FAQ
+            </a>
+
+            <a href="/contact">
+                Contact Us
+            </a>
+
+        </nav>
+
+
+        <div class="header-right">
+
+
+            <div class="search-box">
+
+                <i class="bi bi-search"></i>
+
+                <input
+                    type="text"
+                    placeholder="Search premium gear..."
+                >
+
+            </div>
+
+
+            <div class="header-icons">
+
+                <a href="#" title="Orders">
+                    <i class="bi bi-bag"></i>
+                </a>
+
+                <a href="/profile" title="Profile">
+                    <i class="bi bi-person-fill"></i>
+                </a>
+
+                <a href="#" title="Wishlist">
+                    <i class="bi bi-heart"></i>
+                </a>
+
+                <a
+                    href="#"
+                    class="cart-icon"
+                    title="Cart"
+                >
+
+                    <i class="bi bi-cart3"></i>
+
+                    <span>
+                        2
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================
+     MAIN
+     ========================= -->
+
+<main class="profile-page">
+
+
+    <!-- Breadcrumb -->
+
+    <div class="page-container">
+
+        <div class="breadcrumb">
+
+            <a href="/">
+                Home
+            </a>
+
+            <span>
+                ›
+            </span>
+
+            <strong>
+                Profile
+            </strong>
+
+        </div>
+
+
+        <!-- Tabs -->
+
+        <div class="profile-tabs">
+
+            <button
+                type="button"
+                class="profile-tab active"
+            >
+                PROFILE INFO
+            </button>
+
+            <button
+                type="button"
+                class="profile-tab"
+            >
+                MY ORDERS
+            </button>
+
+        </div>
+
+
+        <!-- =========================
+             PROFILE TOP
+             ========================= -->
+
+        <section class="profile-top">
+
+
+            <!-- Profile Image Card -->
+
+            <div class="profile-user-card">
+
+                <div class="profile-photo-wrapper">
+
+                    <div class="profile-photo">
+
+                        <span id="profileInitial">
+                        </span>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="photo-edit-btn"
+                    >
+                        <i class="bi bi-pencil"></i>
+                    </button>
+
+                </div>
+
+
+                <h3 id="profileCardName">
+                    Loading...
+                </h3>
+
+            </div>
+
+
+
+<div class="personal-info-card">
+
+    <div class="card-heading">
+
+        <div>
+            <h2>PERSONAL INFORMATION</h2>
+            <p>Manage your personal account details</p>
+        </div>
+
+        <i class="bi bi-person-vcard"></i>
+
+    </div>
+
+
+    <!-- Full Name -->
+
+    <div class="profile-info-row">
+
+        <div class="profile-info-content">
+
+            <span class="profile-info-label">
+                FULL NAME
+            </span>
+
+            <span
+                id="profileName"
+                class="profile-info-value"
+            >
+                Loading...
+            </span>
+
+        </div>
+
+
+        <a
+            href="/profile/edit"
+            class="profile-info-action"
+        >
+            <i class="bi bi-pencil"></i>
+            EDIT
+        </a>
+
+    </div>
+
+
+    <!-- Email -->
+
+    <div class="profile-info-row">
+
+        <div class="profile-info-content">
+
+            <span class="profile-info-label">
+                EMAIL ADDRESS
+            </span>
+
+            <span
+                id="profileEmail"
+                class="profile-info-value"
+            >
+                Loading...
+            </span>
+
+        </div>
+
+
+        <a
+            href="/profile/change-email"
+            class="profile-info-action"
+        >
+            <i class="bi bi-pencil"></i>
+            EDIT
+        </a>
+
+    </div>
+
+
+    <!-- Password -->
+
+    <div class="profile-info-row password-row">
+
+        <div class="profile-info-content">
+
+            <span class="profile-info-label">
+                PASSWORD
+            </span>
+
+            <span class="profile-info-value password-dots">
+                ••••••••
+            </span>
+
+        </div>
+
+
+        <a
+            href="/profile/change-password"
+            class="profile-info-action"
+        >
+            <i class="bi bi-pencil"></i>
+            CHANGE
+        </a>
+
+    </div>
+
+</div>
+
+
+
+        <!-- =========================
+             ADDRESSES
+             ========================= -->
+
+        <section class="addresses-card">
+
+
+            <div class="addresses-header">
+
+                <div>
+
+                    <h2>
+                        MY ADDRESSES
+                    </h2>
+
+                    <p>
+                        Manage your saved delivery addresses
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="addAddressBtn"
+                    class="add-address-btn"
+                >
+
+                    <span>
+                        +
+                    </span>
+
+                    ADD NEW ADDRESS
+
+                </button>
+
+            </div>
+
+
+            <!-- Address List -->
+
+            <div
+                id="addressList"
+                class="address-list"
+            >
+
+                <p class="address-loading">
+                    Loading addresses...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Profile Error -->
+
+        <div
+            id="profileError"
+            class="profile-error"
+        ></div>
+
+    </div>
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+     ========================= -->
+
+<footer class="site-footer">
+
+
+    <div class="footer-container">
+
+
+        <div class="footer-column footer-about">
+
+            <p>
+                Redefining the premium cricket
+                retail experience. Providing elite
+                performance gear to players who
+                demand the best.
+            </p>
+
+
+            <div class="footer-social">
+
+                <a href="#">
+                    <i class="bi bi-share"></i>
+                </a>
+
+                <a href="#">
+                    <i class="bi bi-globe"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="footer-column">
+
+            <h3>
+                CUSTOMER SERVICE
+            </h3>
+
+            <a href="#">
+                FAQ
+            </a>
+
+            <a href="#">
+                Shipping Info
+            </a>
+
+            <a href="#">
+                Privacy Policy
+            </a>
+
+            <a href="#">
+                Terms & Conditions
+            </a>
+
+        </div>
+
+
+
+        <div class="footer-column">
+
+            <h3>
+                CONTACT
+            </h3>
+
+            <p>
+                <i class="bi bi-geo-alt"></i>
+                123 Cricket Plaza, Sports City,
+                IN 40001
+            </p>
+
+            <p>
+                <i class="bi bi-telephone"></i>
+                +91 1800 234 5678
+            </p>
+
+            <p>
+                <i class="bi bi-envelope"></i>
+                support@crickzone.com
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="footer-bottom">
+
+        <span>
+            © 2024 CRICKZONE. All Rights Reserved.
+        </span>
+
+
+        <div class="payment-methods">
+
+            <span>
+                <i class="bi bi-credit-card"></i>
+                CASH ON DELIVERY (COD)
+            </span>
+
+            <span>
+                RAZORPAY UPI/CARD
+            </span>
+
+            <span>
+                MY WALLET
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =================================================
+     ADDRESS MODAL
+     ================================================= -->
+
+<div
+    id="addressModal"
+    class="address-modal"
+>
+
+
+    <div class="address-modal-box">
+
+
+        <!-- Modal Header -->
+
+        <div class="address-modal-header">
+
+            <h2 id="addressModalTitle">
+                ADD NEW ADDRESS
+            </h2>
+
+            <button
+                type="button"
+                id="closeAddressModal"
+                class="modal-close-btn"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- Address Form -->
+
+        <form id="addressForm">
+
+
+            <!-- Full Name -->
+
+            <div class="address-form-group">
+
+                <label>
+                    FULL NAME
+                </label>
+
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Enter full name"
+                >
+
+                <div
+                    id="fullNameError"
+                    class="address-error"
+                ></div>
+
+            </div>
+
+
+            <!-- Phone -->
+
+            <div class="address-form-group">
+
+                <label>
+                    PHONE NUMBER
+                </label>
+
+                <div class="phone-input">
+
+                    <span>
+                        +91
+                    </span>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        maxlength="10"
+                        placeholder="98765 43210"
+                    >
+
+                </div>
+
+                <div
+                    id="phoneError"
+                    class="address-error"
+                ></div>
+
+            </div>
+
+
+            <!-- Address Line 1 -->
+
+            <div class="address-form-group">
+
+                <label>
+                    ADDRESS LINE 1
+                </label>
+
+                <input
+                    type="text"
+                    id="addressLine1"
+                    placeholder="House No, Building, Street Area"
+                >
+
+                <div
+                    id="addressLine1Error"
+                    class="address-error"
+                ></div>
+
+            </div>
+
+
+            <!-- Address Line 2 -->
+
+            <div class="address-form-group">
+
+                <label>
+                    ADDRESS LINE 2
+                </label>
+
+                <input
+                    type="text"
+                    id="addressLine2"
+                    placeholder="House No, Building, Street Area"
+                >
+
+                <div
+                    id="addressLine2Error"
+                    class="address-error"
+                ></div>
+
+            </div>
+
+
+            <!-- City / State -->
+
+            <div class="address-row">
+
+
+                <div class="address-form-group">
+
+                    <label>
+                        CITY
+                    </label>
+
+                    <input
+                        type="text"
+                        id="city"
+                        placeholder="Mumbai"
+                    >
+
+                    <div
+                        id="cityError"
+                        class="address-error"
+                    ></div>
+
+                </div>
+
+
+                <div class="address-form-group">
+
+                    <label>
+                        STATE
+                    </label>
+
+                    <select id="state">
+
+                        <option value="">
+                            Select State
+                        </option>
+
+                        <option value="Andhra Pradesh">
+                            Andhra Pradesh
+                        </option>
+
+                        <option value="Karnataka">
+                            Karnataka
+                        </option>
+
+                        <option value="Kerala">
+                            Kerala
+                        </option>
+
+                        <option value="Maharashtra">
+                            Maharashtra
+                        </option>
+
+                        <option value="Tamil Nadu">
+                            Tamil Nadu
+                        </option>
+
+                        <option value="Telangana">
+                            Telangana
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                    <div
+                        id="stateError"
+                        class="address-error"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Pincode / Landmark -->
+
+            <div class="address-row">
+
+
+                <div class="address-form-group">
+
+                    <label>
+                        PINCODE
+                    </label>
+
+                    <input
+                        type="text"
+                        id="pincode"
+                        maxlength="6"
+                        placeholder="400001"
+                    >
+
+                    <div
+                        id="pincodeError"
+                        class="address-error"
+                    ></div>
+
+                </div>
+
+
+                <div class="address-form-group">
+
+                    <label>
+                        LANDMARK
+                    </label>
+
+                    <input
+                        type="text"
+                        id="landmark"
+                        placeholder="Near By Anna Stadium"
+                    >
+
+                    <div
+                        id="landmarkError"
+                        class="address-error"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Address Type -->
+
+            <div class="address-form-group">
+
+                <label>
+                    ADDRESS TYPE
+                </label>
+
+
+                <div class="address-type-options">
+
+                    <button
+                        type="button"
+                        class="address-type-btn active"
+                        data-type="home"
+                    >
+                        Home
+                    </button>
+
+                    <button
+                        type="button"
+                        class="address-type-btn"
+                        data-type="office"
+                    >
+                        Office
+                    </button>
+
+                    <button
+                        type="button"
+                        class="address-type-btn"
+                        data-type="other"
+                    >
+                        Other
+                    </button>
+
+                </div>
+
+
+                <input
+                    type="hidden"
+                    id="addressType"
+                    value="home"
+                >
+
+
+                <div
+                    id="addressTypeError"
+                    class="address-error"
+                ></div>
+
+            </div>
+
+
+            <!-- Default -->
+
+            <div class="default-address-field">
+
+                <input
+                    type="checkbox"
+                    id="isDefault"
+                >
+
+                <label for="isDefault">
+                    Set as default address
+                </label>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="address-modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelAddressBtn"
+                    class="modal-cancel-btn"
+                >
+                    CANCEL
+                </button>
+
+
+                <button
+                    type="submit"
+                    id="submitAddressBtn"
+                    class="modal-save-btn"
+                >
+                    SAVE ADDRESS
+                </button>
+
+            </div>
+
+
+            <div
+                id="addressMessage"
+                class="address-message"
+            ></div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<script src="/js/profile.js"></script>
+
+</body>
+
+</html>
