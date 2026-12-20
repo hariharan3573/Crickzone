@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formats | CRICKZONE Admin</title>
+    <link rel="stylesheet" href="/css/admin-category.css">
+    <link rel="stylesheet" href="/css/admin-format.css">
+    <script src="/js/admin-format.js" defer></script>
+</head>
+<body>
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <h2>CRICKZONE</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav class="sidebar-navigation" aria-label="Admin navigation">
+            <a href="/admin/dashboard" class="sidebar-link"><span class="sidebar-icon">▦</span><span>Dashboard</span></a>
+            <a href="/admin/products" class="sidebar-link"><span class="sidebar-icon">▣</span><span>Products</span></a>
+            <a href="/admin/categories" class="sidebar-link"><span class="sidebar-icon">♙</span><span>Categories</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">🛒</span><span>Orders</span></a>
+            <a href="/admin/customers" class="sidebar-link"><span class="sidebar-icon">♧</span><span>Customers</span></a>
+            <a href="/admin/brands" class="sidebar-link"><span class="sidebar-icon">◇</span><span>Brand Management</span></a>
+            <a href="/admin/formats" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">⌁</span><span>Format Management</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">▤</span><span>Coupon Management</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">◇</span><span>Offer Management</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">▣</span><span>Payment Methods</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">▥</span><span>Sales Report</span></a>
+            <a href="/admin/profile" class="sidebar-link"><span class="sidebar-icon">♙</span><span>Profile</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="/admin/logout" class="sidebar-link"><span class="sidebar-icon">⇥</span><span>Logout</span></a>
+        </div>
+    </aside>
+
+    <div class="admin-main">
+        <header class="admin-topbar">
+            <h3>FORMATS</h3>
+            <div class="admin-account">
+                <span>Admin</span>
+                <div class="admin-avatar" aria-label="Admin profile">♙</div>
+            </div>
+        </header>
+
+        <main class="format-page">
+            <!-- Page heading -->
+            <section class="format-heading">
+                <div>
+                    <h1>Format Management</h1>
+                    <p>View and edit cricket playing formats.</p>
+                </div>
+                <button type="button" id="add-format-btn" class="format-add-btn">＋ Add Format</button>
+            </section>
+
+            <!-- Add / Edit form (same form for both) -->
+            <section id="format-form-section" class="category-form-section" hidden>
+                <div class="category-form-heading">
+                    <div>
+                        <h2 id="format-form-title">Add Format</h2>
+                        <p>Manage cricket playing format information.</p>
+                    </div>
+                    <button type="button" id="cancel-format-btn" class="category-cancel-btn">Cancel</button>
+                </div>
+
+                <form id="format-form" enctype="multipart/form-data" novalidate>
+                    <div id="format-form-message" class="category-form-message" role="alert" hidden></div>
+
+                    <div class="category-form-grid">
+                        <div class="category-form-group">
+                            <label for="format-name">Format Name *</label>
+                            <input type="text" id="format-name" name="name"
+                                   placeholder="Enter format name" maxlength="100" required>
+                        </div>
+
+                                                <div class="category-form-group" id="format-status-group">
+                            <label for="format-status">Status</label>
+                            <select id="format-status" name="isActive">
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <div class="category-form-group">
+                        <label for="format-icon">Format Icon *</label>
+                        <input type="file" id="format-icon" name="icon"
+                               accept="image/jpeg,image/png,image/webp">
+                        <small>JPG, PNG or WEBP. Maximum size: 5 MB.</small>
+                    </div>
+
+                    <!-- Shows the new icon, or the saved icon when editing -->
+                    <div id="format-icon-preview-wrapper" class="category-image-preview-wrapper" hidden>
+                        <img id="format-icon-preview" alt="Format icon preview">
+                    </div>
+
+                    <div class="category-form-actions">
+                        <button type="submit" id="save-format-btn" class="category-save-btn">Save Format</button>
+                        <button type="button" id="reset-format-btn" class="category-cancel-btn">Reset</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Search (backend search). Enter key also works. -->
+            <section class="format-filter-row" aria-label="Search formats">
+                <form id="format-search-form" class="format-search-form" role="search">
+                    <label for="format-search-input">Search formats</label>
+                    <div class="format-search-group">
+                        <div class="format-search-box">
+                            <input type="text" id="format-search-input"
+                                   placeholder="Enter format name" autocomplete="off">
+                            <button type="button" id="format-search-clear"
+                                    class="format-search-clear" aria-label="Clear search" hidden>✕</button>
+                        </div>
+                                                <select id="format-status-filter" class="format-status-filter" aria-label="Filter by status">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                        <button type="submit" id="format-search-btn" class="format-search-btn">Search</button>
+                    </div>
+                </form>
+            </section>
+
+            <p id="format-loading" class="category-message" role="status" hidden>Loading formats...</p>
+            <div id="format-error" class="category-message error-message" role="alert" hidden></div>
+            <div id="format-empty" class="category-message empty-message" hidden>
+                <h2>No formats found</h2>
+                <p>Try another search, or add a format.</p>
+            </div>
+
+            <!-- Table. Rows are built by JavaScript from backend data. -->
+            <section class="category-table-card" aria-label="Format table">
+                <div class="table-scroll-wrapper">
+                    <table class="category-table">
+<thead>
+    <tr>
+        <th scope="col">Icon</th>
+        <th scope="col">Format Name</th>
+        <th scope="col">Products</th>
+        <th scope="col">Status</th>
+        <th scope="col">Actions</th>
+    </tr>
+</thead>
+                        <tbody id="format-table-body" aria-live="polite"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Count + pagination (backend sends totalCount and totalPages) -->
+            <div class="format-table-footer">
+                <p id="format-count"></p>
+                <nav id="format-pagination" class="category-pagination" aria-label="Format pagination"></nav>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- View format popup -->
+<div id="format-view-modal" class="modal-backdrop" hidden>
+    <section class="dialog-card format-view-dialog" role="dialog" aria-modal="true"
+             aria-labelledby="format-view-title">
+        <p class="dialog-eyebrow">FORMAT DETAILS</p>
+        <h2 id="format-view-title">Format Details</h2>
+
+        <div id="view-format-icon" class="format-view-icon"></div>
+
+        <dl class="format-view-list">
+            <div><dt>Name</dt><dd id="view-format-name"></dd></div>
+            <div><dt>Status</dt><dd id="view-format-status"></dd></div>
+            <div><dt>Products</dt><dd id="view-format-products"></dd></div>
+            <div><dt>Deleted</dt><dd id="view-format-deleted"></dd></div>
+        </dl>
+
+        <div class="dialog-actions">
+            <button type="button" class="category-cancel-btn" data-close-modal="format-view-modal">Close</button>
+        </div>
+    </section>
+</div>
+
+<!-- Delete confirmation popup -->
+<div id="format-delete-modal" class="modal-backdrop" hidden>
+    <section class="dialog-card" role="dialog" aria-modal="true"
+             aria-labelledby="format-delete-title">
+        <p class="dialog-eyebrow">CONFIRM ACTION</p>
+        <h2 id="format-delete-title">Delete Format?</h2>
+
+        <p>
+            Are you sure you want to delete
+            <strong id="format-delete-name"></strong>?
+            The format can be restored later.
+        </p>
+
+        <div id="format-delete-message" class="category-form-message" role="alert" hidden></div>
+
+        <div class="dialog-actions">
+            <button type="button" id="cancel-format-delete-btn" class="category-cancel-btn">Cancel</button>
+            <button type="button" id="confirm-format-delete-btn" class="table-action-btn delete-btn">Delete Format</button>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>

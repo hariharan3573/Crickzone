@@ -28,6 +28,36 @@ const newPasswordToggle =
 const confirmPasswordToggle =
     document.getElementById("confirmPasswordToggle");
 
+const forgotPasswordResetComplete =
+    sessionStorage.getItem("forgotPasswordResetComplete") === "true";
+
+if (forgotPasswordResetComplete) {
+
+    // A Back navigation after a successful reset must not reopen this form.
+    window.location.replace("/login");
+
+} else {
+
+    // Keep the user on the verified reset step when the browser Back button
+    // is pressed. Explicit links, such as Return to Login, still work.
+    history.pushState(
+        { forgotPasswordStep: "reset" },
+        "",
+        window.location.href
+    );
+
+    window.addEventListener("popstate", function () {
+
+        history.pushState(
+            { forgotPasswordStep: "reset" },
+            "",
+            window.location.href
+        );
+
+    });
+
+}
+
 
 // --------------------------------
 // Password visibility
@@ -210,13 +240,22 @@ resetPasswordForm.addEventListener(
 
             // Success
 
-            alert(data.message);
+            showToast(data.message, "success");
 
             sessionStorage.removeItem(
                 "forgotPasswordEmail"
             );
 
-            window.location.href = "/login";
+            sessionStorage.removeItem(
+                "forgotPasswordOtpExpiresAt"
+            );
+
+            sessionStorage.setItem(
+                "forgotPasswordResetComplete",
+                "true"
+            );
+
+            window.location.replace("/login");
 
 
         } catch (error) {

@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | Crickzone</title>
+    <link rel="stylesheet" href="/css/admin-orders.css">
+    <link rel="stylesheet" href="/css/popup.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">
+                <h1>CRICKZONE</h1>
+                <p>ADMIN PANEL</p>
+            </div>
+
+            <nav class="sidebar-navigation">
+                <a href="/admin/dashboard" class="sidebar-link">Dashboard</a>
+                <a href="/admin/products" class="sidebar-link">Products</a>
+                <a href="/admin/categories" class="sidebar-link">Categories</a>
+                <a href="/admin/orders" class="sidebar-link active">Orders</a>
+                <a href="/admin/customers" class="sidebar-link">Customers</a>
+                <a href="/admin/brands" class="sidebar-link">Brand Management</a>
+                <a href="/admin/formats" class="sidebar-link">Format Management</a>
+                <a href="/admin/profile" class="sidebar-link">Profile</a>
+            </nav>
+
+            <button type="button" id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                
+                <div class="admin-user">
+                    <span>Admin</span>
+                    <div class="admin-avatar">A</div>
+                </div>
+            </header>
+
+            <section class="orders-content">
+                <div class="page-heading">
+                    <h1>ORDERS</h1>
+                    <p>Track and manage customer orders.</p>
+                </div>
+
+                <section class="orders-controls">
+                    <div class="search-field">
+                        <label for="orderSearch">SEARCH ORDERS</label>
+                        <div class="search-input-wrap">
+                            <input
+                                type="search"
+                                id="orderSearch"
+                                placeholder="Search by order ID or product..."
+                            >
+                            <button type="button" id="clearSearchButton">
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="orderStatusFilter">ORDER STATUS</label>
+                        <select id="orderStatusFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="order placed">Placed</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="out for delivery">Out for delivery</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="partially cancelled">Partially cancelled</option>
+                            <option value="returned">Returned</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="paymentMethodFilter">PAYMENT METHOD</label>
+                        <select id="paymentMethodFilter">
+                            <option value="all">All Methods</option>
+                            <option value="COD">Cash on Delivery</option>
+                            <option value="Razorpay">Razorpay</option>
+                        </select>
+                    </div>
+
+<div class="filter-group">
+    <label for="orderSortFilter">SORT BY</label>
+    <select id="orderSortFilter">
+        <option value="newestOrder">Newest First</option>
+        <option value="oldestOrder">Oldest First</option>
+        <option value="lowPurchase">Lowest Purchase</option>
+        <option value="highPurchase">Highest Purchase</option>
+    </select>
+</div>
+                </section>
+
+                <p id="ordersMessage" role="status"></p>
+
+                <section class="orders-table-card">
+                    <div class="table-wrapper">
+                        <table class="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>ORDER ID</th>
+                                    <th>CUSTOMER</th>
+                                    <th>DATE</th>
+                                    <th>TOTAL</th>
+                                    <th>PAYMENT</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="ordersTableBody">
+                                <tr>
+                                    <td colspan="7" class="table-message">
+                                        Loading orders...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <span id="ordersRange"></span>
+                        <div id="ordersPagination"></div>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="order-modal" aria-hidden="true">
+        <div class="order-modal-overlay" id="orderModalOverlay"></div>
+
+        <section class="order-modal-content"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="orderModalTitle">
+
+            <header class="order-modal-heading">
+                <div>
+                    <div class="order-title-line">
+                        <h2 id="orderModalTitle">ORDER DETAILS</h2>
+                        <span id="modalOrderStatus" class="status-badge">—</span>
+                    </div>
+                    <p id="modalOrderDate"></p>
+                </div>
+
+                <button type="button" id="closeOrderModal"
+                        class="modal-x-button">
+                    &times;
+                </button>
+            </header>
+
+            <div id="orderModalBody" class="order-modal-body">
+                <p class="modal-message">Loading order details...</p>
+            </div>
+
+            <footer class="order-modal-footer">
+                <div class="status-update">
+                    <label for="updateOrderStatus">UPDATE STATUS:</label>
+
+                    <select id="updateOrderStatus">
+                        <option value="shipped">Shipped</option>
+                        <option value="out for delivery">Out for delivery</option>
+                        <option value="delivered">Delivered</option>
+                    </select>
+
+                    <button type="button" id="saveOrderStatus"
+                            class="primary-button">
+                        Update
+                    </button>
+                </div>
+
+                <button type="button" id="closeOrderModalFooter"
+                        class="secondary-button">
+                    Close
+                </button>
+            </footer>
+        </section>
+    </div>
+
+    <%- include("popup") %>
+
+    <script src="/js/session-guard.js"></script>
+    <script src="/js/popup.js"></script>
+    <script src="/js/admin-orders.js"></script>
+</body>
+</html>

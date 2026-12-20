@@ -3,27 +3,44 @@ const { default: mongoose } = require("mongoose");
 const userschema=new mongoose.Schema({
     name:{
         type:String,
-        require:true,
+        required:true,
         trim:true
     },
 
     email:{
         type:String,
-        require:true,
+        required:true,
         trim:true,
         unique:true
     },
 
     password:{
         type:String,
-        require:true,
+        default:null,
         trim:true
+    },
+
+    googleId:{
+        type:String,
+        unique:true,
+        sparse:true
+    },
+   
+    facebookId:{
+        type:String,
+        unique:true,
+        sparse:true
     },
 
     role:{
         type:String,
-        require:true,
+        required:true,
         default:"user"
+    },
+
+    profileImage:{
+        type:String,
+        default:null
     },
 
     isVerified:{

@@ -1,0 +1,425 @@
+
+/* ========================================
+   CRICKZONE - ADMIN ADD PRODUCT
+======================================== */
+
+.add-product-page {
+    min-height: calc(100vh - 70px);
+    padding: 28px;
+    background-color: #f8f9fa;
+}
+
+/* ========================================
+   PAGE HEADING
+======================================== */
+
+.add-product-page .page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.add-product-page .page-heading h2 {
+    margin-bottom: 6px;
+    color: #212529;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.add-product-page .page-heading p {
+    margin-bottom: 0;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+/* ========================================
+   FORM CARDS
+======================================== */
+
+.add-product-page .form-card {
+    margin-bottom: 22px;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(33, 37, 41, 0.035);
+}
+
+.add-product-page .section-heading {
+    margin-bottom: 22px;
+}
+
+.add-product-page .section-heading h4 {
+    margin-bottom: 6px;
+    color: #212529;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.add-product-page .section-heading p {
+    margin-bottom: 0;
+    color: #6c757d;
+    font-size: 13px;
+}
+
+/* ========================================
+   FORM CONTROLS
+======================================== */
+
+.add-product-page .form-label {
+    margin-bottom: 8px;
+    color: #343a40;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.add-product-page .required {
+    color: #dc3545;
+}
+
+.add-product-page .form-control,
+.add-product-page .form-select {
+    min-height: 43px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 14px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.add-product-page textarea.form-control {
+    min-height: auto;
+    resize: vertical;
+}
+
+.add-product-page .form-control:focus,
+.add-product-page .form-select:focus {
+    border-color: #6c757d;
+    box-shadow: 0 0 0 0.15rem rgba(33, 37, 41, 0.1);
+}
+
+.add-product-page .form-text {
+    color: #6c757d;
+    font-size: 12px;
+}
+
+/* Disabled controls while loading */
+
+.add-product-page .form-control:disabled,
+.add-product-page .form-select:disabled {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   FORM MESSAGES
+======================================== */
+
+#product-form-message {
+    margin-bottom: 22px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#product-form-message:empty {
+    display: none;
+}
+
+/* ========================================
+   IMAGE UPLOAD
+======================================== */
+
+.add-product-page .image-upload-area {
+    padding: 28px;
+    border: 1px dashed #adb5bd;
+    border-radius: 8px;
+    background-color: #fafbfc;
+    text-align: center;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.add-product-page .image-upload-area:focus-within {
+    border-color: #6c757d;
+    background-color: #f5f6f7;
+}
+
+.add-product-page .upload-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background-color: #e9ecef;
+    color: #343a40;
+    font-size: 28px;
+}
+
+.add-product-page .upload-title {
+    margin-bottom: 5px;
+    color: #212529;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.add-product-page .upload-description {
+    margin-bottom: 18px;
+    color: #6c757d;
+    font-size: 13px;
+}
+
+.add-product-page .image-upload-area input[type="file"] {
+    max-width: 460px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* Image previews */
+
+.add-product-page .product-image-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 140px;
+    padding: 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.add-product-page .product-image-card .product-image-thumbnail {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+}
+
+.add-product-page .product-image-name {
+    width: 100%;
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: #495057;
+    font-size: 12px;
+    text-align: center;
+}
+
+.add-product-page .product-image-card .btn {
+    font-size: 12px;
+}
+
+.add-product-page .product-image-preview {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.add-product-page .product-image-thumbnail {
+    display: block;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+/* ========================================
+   POPULAR PRODUCT CHECKBOX
+======================================== */
+
+.add-product-page .popular-check {
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.add-product-page .popular-check .form-check-input {
+    margin-top: 0;
+    cursor: pointer;
+}
+
+.add-product-page .popular-check .form-check-label {
+    color: #343a40;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* ========================================
+   PRODUCT VARIANTS
+======================================== */
+
+.add-product-page .variant-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.add-product-page .variant-card {
+    margin-bottom: 18px;
+    padding: 20px;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    background-color: #fcfcfd;
+}
+
+.add-product-page .variant-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.add-product-page .variant-card-heading h5 {
+    margin: 0;
+    color: #212529;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.add-product-page .variant-required {
+    padding: 4px 9px;
+    border-radius: 20px;
+    background-color: #e9ecef;
+    color: #495057;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.add-product-page .remove-variant-btn {
+    margin-left: auto;
+    font-size: 12px;
+}
+
+.add-product-page .add-variant-btn {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ========================================
+   VALIDATION STATES
+======================================== */
+
+.add-product-page .form-control.is-invalid,
+.add-product-page .form-select.is-invalid {
+    border-color: #dc3545 !important;
+    background-image: none;
+}
+
+.add-product-page .form-control.is-invalid:focus,
+.add-product-page .form-select.is-invalid:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.15rem rgba(220, 53, 69, 0.15);
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.add-product-page button {
+    cursor: pointer;
+}
+
+.add-product-page button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.add-product-page .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 12px;
+}
+
+.add-product-page .form-actions .btn,
+.add-product-page .page-heading .btn {
+    min-height: 40px;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ========================================
+   RESPONSIVE LAYOUT
+======================================== */
+
+@media (max-width: 768px) {
+    .add-product-page {
+        padding: 16px;
+    }
+
+    .add-product-page .page-heading h2 {
+        font-size: 23px;
+    }
+
+    .add-product-page .form-card {
+        padding: 18px;
+    }
+
+    .add-product-page .variant-card {
+        padding: 16px;
+    }
+
+    .add-product-page .image-upload-area {
+        padding: 20px 14px;
+    }
+
+    .add-product-page .product-image-thumbnail {
+        width: 85px;
+        height: 85px;
+    }
+
+    .add-product-page .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .add-product-page .form-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .add-product-page {
+        padding: 12px;
+    }
+
+    .add-product-page .form-card {
+        padding: 14px;
+    }
+
+    .add-product-page .variant-card {
+        padding: 12px;
+    }
+
+    .add-product-page .page-heading h2 {
+        font-size: 21px;
+    }
+
+    .add-product-page .section-heading h4 {
+        font-size: 16px;
+    }
+
+    .add-product-page .image-upload-area {
+        padding: 18px 10px;
+    }
+
+    .add-product-page .product-image-thumbnail {
+        width: 72px;
+        height: 72px;
+    }
+}

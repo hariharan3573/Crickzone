@@ -1,7 +1,11 @@
 const OtpVerification = require("../models/OtpVerification");
 const users= require("../models/users");
+const address=require("../models/Address")
 const { sendOtpEmail } = require("./emailService");
 const bcrypt= require("bcrypt");
+const fs=require("fs");
+const path=require("path");
+const HTTP_STATUS = require("../constants/httpStatus");
 
 async function getProfile(userId){
 
@@ -9,18 +13,20 @@ async function getProfile(userId){
 
     if(!user){
         const error=new Error("user not found");
-        error.statusCode=404;
+        error.statusCode=HTTP_STATUS.NOT_FOUND;
         throw error;
     }
 
-    return user;
+    const addresses=await address.find({userId});
+
+    return {...user.toObject(),addresses}
 }
 
 async function updateProfile(userId,name){
 
     if(!name || name.trim().length<2){
         const error=new Error("name must be least 2 characters");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
@@ -28,7 +34,7 @@ async function updateProfile(userId,name){
 
     if(!user){
         const error=new Error("user not found");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
@@ -44,7 +50,7 @@ async function emailChange(userId,newemail,session){
 
     if(!newemail || newemail.trim()===""){
         const error=new Error("email is required");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
@@ -54,7 +60,7 @@ async function emailChange(userId,newemail,session){
 
     if(!emailregex.test(newEmail)){
         const error=new Error("please enter a valid email");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
@@ -62,7 +68,7 @@ async function emailChange(userId,newemail,session){
 
     if(existinguser){
         const error=new Error("the email is already used");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
@@ -104,7 +110,7 @@ async function verifyEmailChange(userId,otp,session){
 
     if(!otpRecord){
         const error=new Error("enter the otp");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
@@ -114,13 +120,13 @@ async function verifyEmailChange(userId,otp,session){
         });
 
         const error=new Error("otp has expired");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
     if(otpRecord.otp!==otp){
         const error=new Error("invalid otp");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
@@ -128,7 +134,7 @@ async function verifyEmailChange(userId,otp,session){
 
     if(!newEmail){
         const error=new Error("email is not found, please enter the email once more");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
@@ -138,7 +144,7 @@ async function verifyEmailChange(userId,otp,session){
 
     if(existinguser){
         const error=new Error("the email is already used");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
@@ -146,7 +152,7 @@ async function verifyEmailChange(userId,otp,session){
 
     if(!user){
         const error=new Error("user is not found");
-        error.statusCode=404;
+        error.statusCode=HTTP_STATUS.NOT_FOUND;
         throw error;
     }
 
@@ -167,31 +173,31 @@ async function changepassword(userId,currentpassword,newpassword,confirmNewpassw
 
     if(!currentpassword){
         const error=new Error("current password is required");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
     if(!newpassword){
         const error=new Error("new password is required");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
     if(!confirmNewpassword){
         const error=new Error("confirm password is required");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
     if(newpassword!==confirmNewpassword){
         const error=new Error("new password and confirm password is not match");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
     if (currentpassword === newpassword) {
     const error = new Error("New password must be different from current password");
-    error.statusCode = 400;
+    error.statusCode = HTTP_STATUS.BAD_REQUEST;
     throw error;
 }
 
@@ -199,7 +205,7 @@ async function changepassword(userId,currentpassword,newpassword,confirmNewpassw
 
     if(!user){
         const error=new Error("user not found");
-        error.statusCode=404;
+        error.statusCode=HTTP_STATUS.NOT_FOUND;
         throw error;
     }
 
@@ -207,7 +213,7 @@ async function changepassword(userId,currentpassword,newpassword,confirmNewpassw
 
     if(!passwordcorrect){
         const error=new Error("curret password is incorrect");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
@@ -215,7 +221,7 @@ async function changepassword(userId,currentpassword,newpassword,confirmNewpassw
 
     if(!passwordRegax.test(newpassword)){
         const error=new Error("Password must contain at least 6 characters, one uppercase letter, one lowercase letter, one number and one special character")
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
@@ -227,5 +233,101 @@ async function changepassword(userId,currentpassword,newpassword,confirmNewpassw
 }
 
 
+async function updateProfileImage(userId,file) {
+    if(!file){
+        const error=new Error("profile image is require");
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
+        throw error;
+    }
 
-module.exports={getProfile,updateProfile,emailChange,verifyEmailChange,changepassword}
+    const user=await users.findById(userId);
+
+    if(!user){
+        try{
+            await fs.promises.unlink(file.path);
+        }catch(error){
+            console.log("failed to delete uploaded profile image:",error);
+        }
+        const error=new Error("user not found");
+        error.statusCode=HTTP_STATUS.NOT_FOUND;
+        throw error;
+    }
+
+    const oldProfileImage=user.profileImage;
+
+    user.profileImage=`/uploads/profiles/${file.filename}`;
+
+    try{
+        await user.save();
+    }catch(error){
+        try{
+            await fs.promises.unlink(file.path);
+        }catch(deleteError){
+            console.error("failed to delete uploaded image:",deleteError);
+        }
+        throw error;
+    }
+
+    if(oldProfileImage){
+        await deleteProfileImage(oldProfileImage)
+    }
+
+    return user;
+    
+}
+
+async function deleteProfileImage(profileImage){
+    const imagePath=getProfileImagePath(profileImage);
+
+    if(!imagePath){
+        return;
+    }
+
+    try{
+        await fs.promises.unlink(imagePath);
+    }catch(error){
+        if(error.code!=="ENOENT"){
+            console.log("failed to delete profile image:",error);
+        }
+    }
+}
+
+function getProfileImagePath(profileImage){
+    if(!profileImage){
+        return null;
+    }
+
+    const filename=path.basename(profileImage);
+
+    return path.join(__dirname,"../uploads/profiles",filename);
+}
+
+async function deleteProfileImageFromProfile(userId){
+    const user=await users.findById(userId);
+
+    if(!user){
+        const error=new Error("user not found");
+        error.statusCode=HTTP_STATUS.NOT_FOUND;
+        throw error;
+    }
+
+    if(!user.profileImage){
+        const error=new Error("profile image not found")
+            error.statusCode=HTTP_STATUS.NOT_FOUND;
+            throw error;
+    }
+
+    const oldProfileImage=user.profileImage;
+
+    user.profileImage=null;
+
+    await user.save();
+
+    await deleteProfileImage(oldProfileImage);
+
+    return user;
+
+}
+
+
+module.exports={getProfile,updateProfile,emailChange,verifyEmailChange,changepassword,updateProfileImage,deleteProfileImageFromProfile}

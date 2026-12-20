@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRICKZONE - Home</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Home CSS -->
+    <link rel="stylesheet" href="/css/home.css">
+</head>
+
+<body>
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<header class="navbar">
+
+    <div class="navbar-container">
+
+        <!-- Logo -->
+        <a href="/" class="logo">
+            CRICKZONE
+        </a>
+
+        <!-- Navigation -->
+        <nav class="nav-links">
+
+            <a href="/shop" class="shop-link">
+                SHOP
+                <i class="bi bi-chevron-down"></i>
+            </a>
+
+            <a href="#" class="nav-link">
+                FAQ
+            </a>
+
+            <a href="#" class="nav-link">
+                CONTACT
+            </a>
+
+        </nav>
+
+<!-- Homepage Global Search -->
+<div class="search-box">
+
+    <i class="bi bi-search"></i>
+
+    <input
+        type="text"
+        id="homeSearchInput"
+        placeholder="Search bats, balls, jerseys..."
+        autocomplete="off"
+        aria-label="Search products"
+        aria-controls="homeSearchSuggestions"
+        aria-expanded="false"
+    >
+
+    <div
+        class="search-suggestions"
+        id="homeSearchSuggestions"
+        role="listbox"
+        hidden
+    ></div>
+
+</div>
+
+        <!-- Action Icons -->
+        <div class="nav-actions">
+
+<% if (isLoggedIn) { %>
+
+    <details class="profile-menu">
+        <summary aria-label="Account menu">
+            <i class="bi bi-person"></i>
+        </summary>
+
+        <div class="profile-dropdown">
+            <a href="/profile">My Profile</a>
+            <a href="/my-orders">My Orders</a>
+        </div>
+    </details>
+
+<% } else { %>
+
+    <a href="/login" aria-label="Login">
+        <i class="bi bi-person"></i>
+    </a>
+
+<% } %>
+
+<a href="/wishlist" aria-label="Wishlist">
+    <i class="bi bi-heart"></i>
+</a>
+
+<a href="/cart" aria-label="Cart">
+    <i class="bi bi-cart"></i>
+</a>
+
+<a href="/wallet" aria-label="Wallet">
+    <i class="bi bi-wallet2"></i>
+</a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     HERO SECTION
+========================================================= -->
+
+<section class="hero-section">
+
+    <!-- Replace this image path -->
+    <img
+        src="/images/home/HeroImage.png"
+        alt="Cricket player"
+        class="hero-image"
+    >
+
+    <div class="hero-gradient"></div>
+
+    <div class="hero-content">
+
+        <p class="eyebrow hero-eyebrow">
+            BORN FOR THE CREASE
+        </p>
+
+        <p class="hero-description">
+            Shop premium bats, balls, jerseys, and protective gear for every player, from grassroots<br>
+            to the world stage.
+        </p>
+
+        <a href="#" class="hero-button">
+            EXPLORE COLLECTION
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main>
+
+
+<!-- =========================================================
+     SHOP BY FORMAT
+========================================================= -->
+
+<section class="format-section">
+
+    <div class="section-heading centered">
+
+        <h2>
+            SHOP BY FORMAT
+        </h2>
+
+        <p>
+            Choose equipment designed for your style of play.
+        </p>
+
+    </div>
+
+
+    <div class="format-grid">
+
+        <!-- TEST -->
+        <a href="#" class="format-card">
+
+            <img
+                src="/images/home/formats/test.png"
+                alt="Test cricket"
+            >
+
+            <div class="format-overlay"></div>
+
+            <div class="format-content">
+
+                <h3>
+                    TEST
+                </h3>
+
+                <p>
+                    PATIENCE • TECHNIQUE •<br>
+                    PRECISION
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <!-- ODI -->
+        <a href="#" class="format-card">
+
+            <img
+                src="/images/home/formats/odi.png"
+                alt="ODI cricket"
+            >
+
+            <div class="format-overlay"></div>
+
+            <div class="format-content">
+
+                <h3>
+                    ODI
+                </h3>
+
+                <p>
+                    BALANCED • VERSATILE •<br>
+                    COMPETITIVE
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <!-- T20 -->
+        <a href="#" class="format-card">
+
+            <img
+                src="/images/home/formats/t20.png"
+                alt="T20 cricket"
+            >
+
+            <div class="format-overlay"></div>
+
+            <div class="format-content">
+
+                <h3>
+                    T20
+                </h3>
+
+                <p>
+                    POWER • SPEED • AGGRESSION
+                </p>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SHOP BY CATEGORY
+========================================================= -->
+
+<section class="category-section">
+
+    <div class="category-container">
+
+        <div class="section-heading centered">
+
+            <h2>
+                SHOP BY CATEGORY
+            </h2>
+
+        </div>
+
+
+        <div class="category-grid">
+
+            <!-- BATS -->
+            <a href="#" class="category-card">
+
+                <img
+                    src="/images/home/categories/bat.png"
+                    alt="Cricket bats"
+                >
+
+                <div class="category-gradient"></div>
+
+                <h3>
+                    BATS
+                </h3>
+
+            </a>
+
+
+            <!-- BALLS -->
+            <a href="#" class="category-card">
+
+                <img
+                    src="/images/home/categories/ball.png"
+                    alt="Cricket balls"
+                >
+
+                <div class="category-gradient"></div>
+
+                <h3>
+                    BALLS
+                </h3>
+
+            </a>
+
+
+            <!-- PROTECTIVE GEAR -->
+            <a href="#" class="category-card">
+
+                <img
+                    src="/images/home/categories/protective-gear.png"
+                    alt="Cricket protective gear"
+                >
+
+                <div class="category-gradient"></div>
+
+                <h3>
+                    PROTECTIVE GEAR
+                </h3>
+
+            </a>
+
+
+            <!-- JERSEYS -->
+            <a href="#" class="category-card">
+
+                <img
+                    src="/images/home/categories/jersey.png"
+                    alt="Cricket jerseys"
+                >
+
+                <div class="category-gradient"></div>
+
+                <h3>
+                    JERSEYS
+                </h3>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     POPULAR ITEMS
+========================================================= -->
+
+<section class="popular-section">
+
+    <div class="popular-heading">
+
+        <div>
+
+            <h2>
+                POPULAR ITEMS
+            </h2>
+
+            <p>
+                Handpicked products loved by cricket players across the globe.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="product-grid">
+
+
+        <!-- PRODUCT 1 -->
+        <article class="product-card">
+
+            <div class="product-image-box">
+
+                <img
+                    src="/images/home/popularItems/sg-player-edition-bat.png"
+                    alt="SG Player's Edition Bat"
+                >
+
+                <button
+                    type="button"
+                    class="wishlist-button"
+                    aria-label="Add to wishlist"
+                >
+                    <i class="bi bi-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+
+                <h3>
+                    SG Player's Edition Bat
+                </h3>
+
+                <p class="product-price">
+                    ₹45,999
+                </p>
+
+                <button
+                    type="button"
+                    class="add-cart-button"
+                >
+                    <i class="bi bi-bag"></i>
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 2 -->
+        <article class="product-card">
+
+            <div class="product-image-box">
+
+                <img
+                    src="/images/home/popularItems/sg-turf-ball.png"
+                    alt="SG Turf Ball"
+                >
+
+                <button
+                    type="button"
+                    class="wishlist-button"
+                    aria-label="Add to wishlist"
+                >
+                    <i class="bi bi-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+
+                <h3>
+                    SG Turf Ball
+                </h3>
+
+                <p class="product-price">
+                    ₹12,499
+                </p>
+
+                <button
+                    type="button"
+                    class="add-cart-button"
+                >
+                    <i class="bi bi-bag"></i>
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 3 -->
+        <article class="product-card">
+
+            <div class="product-image-box">
+
+                <img
+                    src="/images/home/popularItems/dsc-crunch-elite-bat.png"
+                    alt="DSC Krunch Elite Bat"
+                >
+
+                <button
+                    type="button"
+                    class="wishlist-button"
+                    aria-label="Add to wishlist"
+                >
+                    <i class="bi bi-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+
+                <h3>
+                    DSC Krunch Elite Bat
+                </h3>
+
+                <p class="product-price">
+                    ₹38,500
+                </p>
+
+                <button
+                    type="button"
+                    class="add-cart-button"
+                >
+                    <i class="bi bi-bag"></i>
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 4 -->
+        <article class="product-card">
+
+            <div class="product-image-box">
+
+                <img
+                    src="/images/home/popularItems/ss-gladiator-helmet.png"
+                    alt="SS Gladiator Helmet"
+                >
+
+                <button
+                    type="button"
+                    class="wishlist-button"
+                    aria-label="Add to wishlist"
+                >
+                    <i class="bi bi-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+
+                <h3>
+                    SS Gladiator Helmet
+                </h3>
+
+                <p class="product-price">
+                    ₹8,990
+                </p>
+
+                <button
+                    type="button"
+                    class="add-cart-button"
+                >
+                    <i class="bi bi-bag"></i>
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 5 -->
+        <article class="product-card">
+
+            <div class="product-image-box">
+
+                <img
+                    src="/images/home/popularItems/gray-nicolls-legend-pads.png"
+                    alt="Gray-Nicolls Legend Pads"
+                >
+
+                <button
+                    type="button"
+                    class="wishlist-button"
+                    aria-label="Add to wishlist"
+                >
+                    <i class="bi bi-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+
+                <h3>
+                    Gray-Nicolls Legend Pads
+                </h3>
+
+                <p class="product-price">
+                    ₹15,200
+                </p>
+
+                <button
+                    type="button"
+                    class="add-cart-button"
+                >
+                    <i class="bi bi-bag"></i>
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 6 -->
+        <article class="product-card">
+
+            <div class="product-image-box">
+
+                <img
+                    src="/images/home/popularItems/mrf-grand-edition-bat.png"
+                    alt="MRF Grand Edition Bat"
+                >
+
+                <button
+                    type="button"
+                    class="wishlist-button"
+                    aria-label="Add to wishlist"
+                >
+                    <i class="bi bi-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+
+                <h3>
+                    MRF Grand Edition Bat
+                </h3>
+
+                <p class="product-price">
+                    ₹52,000
+                </p>
+
+                <button
+                    type="button"
+                    class="add-cart-button"
+                >
+                    <i class="bi bi-bag"></i>
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 7 -->
+        <article class="product-card">
+
+            <div class="product-image-box">
+
+                <img
+                    src="/images/home/popularItems/crickzone-performance-jersey.png"
+                    alt="CRICKZONE Performance Jersey"
+                >
+
+                <button
+                    type="button"
+                    class="wishlist-button"
+                    aria-label="Add to wishlist"
+                >
+                    <i class="bi bi-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+
+                <h3>
+                    CRICKZONE Performance Jersey
+                </h3>
+
+                <p class="product-price">
+                    ₹4,599
+                </p>
+
+                <button
+                    type="button"
+                    class="add-cart-button"
+                >
+                    <i class="bi bi-bag"></i>
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 8 -->
+        <article class="product-card">
+
+            <div class="product-image-box">
+
+                <img
+                    src="/images/home/popularItems/dsc-pro-thigh-pad.png"
+                    alt="DSC Pro Thigh Pad"
+                >
+
+                <button
+                    type="button"
+                    class="wishlist-button"
+                    aria-label="Add to wishlist"
+                >
+                    <i class="bi bi-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+
+                <h3>
+                    DSC Pro Thigh Pad
+                </h3>
+
+                <p class="product-price">
+                    ₹3,200
+                </p>
+
+                <button
+                    type="button"
+                    class="add-cart-button"
+                >
+                    <i class="bi bi-bag"></i>
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </article>
+
+    </div>
+
+
+    <div class="view-all-wrapper">
+
+        <a href="#" class="view-all-button">
+            VIEW ALL PRODUCTS
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FEATURED BRANDS
+========================================================= -->
+
+<section class="brands-section">
+
+    <div class="section-heading centered">
+
+        <h2>
+            FEATURED BRANDS
+        </h2>
+
+    </div>
+
+
+    <div class="brands-list">
+
+        <a href="#" class="brand-box">
+            SG
+        </a>
+
+        <a href="#" class="brand-box">
+            SS
+        </a>
+
+        <a href="#" class="brand-box">
+            DSC
+        </a>
+
+        <a href="#" class="brand-box">
+            MRF
+        </a>
+
+        <a href="#" class="brand-box brand-wide">
+            GRAY-NICOLLS
+        </a>
+
+        <a href="#" class="brand-box">
+            CEAT
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     WHY CRICKZONE
+========================================================= -->
+
+<section class="why-section">
+
+    <div class="why-grid">
+
+
+        <!-- FAST DELIVERY -->
+        <div class="why-item">
+
+            <div class="why-icon">
+                <i class="bi bi-truck"></i>
+            </div>
+
+            <div>
+
+                <h3>
+                    FAST DELIVERY
+                </h3>
+
+                <p>
+                    Rapid worldwide shipping to get you back on the pitch faster.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- SECURE PAYMENTS -->
+        <div class="why-item">
+
+            <div class="why-icon">
+                <i class="bi bi-shield-check"></i>
+            </div>
+
+            <div>
+
+                <h3>
+                    SECURE PAYMENTS
+                </h3>
+
+                <p>
+                    100% secure checkout with multiple payment gateways.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- TRUSTED BRANDS -->
+        <div class="why-item">
+
+            <div class="why-icon">
+                <i class="bi bi-award"></i>
+            </div>
+
+            <div>
+
+                <h3>
+                    TRUSTED BRANDS
+                </h3>
+
+                <p>
+                    Only genuine products from the world's leading manufacturers.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMPLETE RANGE -->
+        <div class="why-item">
+
+            <div class="why-icon">
+                <i class="bi bi-grid"></i>
+            </div>
+
+            <div>
+
+                <h3>
+                    COMPLETE RANGE
+                </h3>
+
+                <p>
+                    Every cricket essential under one roof, for every skill level.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUALITY ASSURED -->
+        <div class="why-item">
+
+            <div class="why-icon">
+                <i class="bi bi-check-circle"></i>
+            </div>
+
+            <div>
+
+                <h3>
+                    QUALITY ASSURED
+                </h3>
+
+                <p>
+                    Rigorous hand-selection process for all cricket equipment.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 500+ PRODUCTS -->
+        <div class="why-item">
+
+            <div class="why-icon">
+                <i class="bi bi-box-seam"></i>
+            </div>
+
+            <div>
+
+                <h3>
+                    500+ PRODUCTS
+                </h3>
+
+                <p>
+                    Extensive catalog of cricket equipment updated every week.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="footer">
+
+    <div class="footer-main">
+
+
+        <!-- BRAND -->
+        <div class="footer-column footer-brand">
+
+            <h2>
+                CRICKZONE
+            </h2>
+
+            <p>
+                Redefining the premium cricket retail experience.
+                Providing elite performance gear to players who demand the best.
+            </p>
+
+            <div class="social-links">
+
+                <a href="#" aria-label="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="Facebook">
+                    <i class="bi bi-facebook"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- CUSTOMER SERVICE -->
+        <div class="footer-column">
+
+            <h3>
+                CUSTOMER SERVICE
+            </h3>
+
+            <ul>
+
+                <li>
+                    <a href="#">FAQ</a>
+                </li>
+
+                <li>
+                    <a href="#">Shipping Info</a>
+                </li>
+
+                <li>
+                    <a href="#">Privacy Policy</a>
+                </li>
+
+                <li>
+                    <a href="#">Terms &amp; Conditions</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- CONTACT -->
+        <div class="footer-column">
+
+            <h3>
+                CONTACT
+            </h3>
+
+            <ul class="contact-list">
+
+                <li>
+
+                    <i class="bi bi-geo-alt"></i>
+
+                    <span>
+                        123 Cricket Plaza, Sports City,<br>
+                        IN 40001
+                    </span>
+
+                </li>
+
+                <li>
+
+                    <i class="bi bi-telephone"></i>
+
+                    <span>
+                        +91 1800 234 5678
+                    </span>
+
+                </li>
+
+                <li>
+
+                    <i class="bi bi-envelope"></i>
+
+                    <span>
+                        support@crickzone.com
+                    </span>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER BOTTOM -->
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2024 CRICKZONE. All Rights Reserved.
+        </p>
+
+
+        <div class="payment-methods">
+
+            <span>
+                <i class="bi bi-credit-card"></i>
+            </span>
+
+            <span>
+                CASH ON DELIVERY (COD)
+            </span>
+
+            <span>
+                RAZORPAY (UPI/CARD)
+            </span>
+
+            <span>
+                MY WALLET
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script src="/js/home.js"></script>
+
+
+
+</body>
+</html>

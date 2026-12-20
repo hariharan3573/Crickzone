@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wallet | CRICKZONE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <link rel="stylesheet" href="/css/shop.css">
+    <link rel="stylesheet" href="/css/wallet.css">
+
+    <script src="/js/wallet.js" defer></script>
+    <script src="/js/session-guard.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="/" class="logo">CRICKZONE</a>
+
+            <nav class="nav-links">
+                <a href="/shop">Shop</a>
+                <a href="/faq">FAQ</a>
+                <a href="/contact">Contact Us</a>
+            </nav>
+
+
+<div class="header-icons">
+    <a href="/wallet" aria-label="Wallet" class="active">
+        <i class="bi bi-wallet2"></i>
+    </a>
+
+    <details class="profile-menu">
+        <summary aria-label="Account menu">
+            <i class="bi bi-person"></i>
+        </summary>
+
+        <div class="profile-dropdown">
+            <a href="/profile">My Profile</a>
+            <a href="/my-orders">My Orders</a>
+        </div>
+    </details>
+
+    <a href="/wishlist" aria-label="Wishlist">
+        <i class="bi bi-heart"></i>
+    </a>
+
+    <a href="/cart" aria-label="Cart" class="cart-icon">
+        <i class="bi bi-bag"></i>
+    </a>
+</div>
+
+
+        </div>
+    </header>
+
+
+    <!-- Main -->
+    <main class="wallet-main">
+
+        <div class="container">
+
+            <div class="wallet-heading">
+                <h1 class="page-title">MY WALLET</h1>
+                <p>Manage your wallet balance and transactions.</p>
+            </div>
+
+
+            <!-- Wallet Balance -->
+            <section class="wallet-balance-card">
+
+                <div class="wallet-icon">
+                    <i class="bi bi-wallet2"></i>
+                </div>
+
+                <p class="balance-label">AVAILABLE BALANCE</p>
+
+                <h2 id="walletBalance">₹0.00</h2>
+
+                <button
+                    type="button"
+                    class="add-money-btn"
+                    disabled
+                    aria-disabled="true"
+                    title="Wallet top-up is not available yet"
+                >
+                    <i class="bi bi-plus-circle"></i>
+                    Add Money
+                </button>
+
+                <p class="add-money-note">
+                    Adding money will be available after payment integration.
+                </p>
+
+            </section>
+
+
+            <!-- Transactions -->
+            <section class="wallet-transactions-section">
+
+                <div class="transactions-heading">
+                    <div>
+                        <h2>RECENT TRANSACTIONS</h2>
+                        <p>Your latest wallet activity</p>
+                    </div>
+                </div>
+
+
+                <!-- Loading / Error Message -->
+                <div
+                    id="walletStatusMessage"
+                    class="wallet-status-message"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Loading wallet details...
+                </div>
+
+
+                <!-- Transaction List -->
+                <div
+                    id="walletTransactions"
+                    class="wallet-transactions"
+                    hidden
+                >
+                </div>
+
+
+                <!-- Empty State -->
+                <div
+                    id="walletEmptyState"
+                    class="wallet-empty-state"
+                    hidden
+                >
+                    <i class="bi bi-receipt"></i>
+
+                    <h3>No Transactions Yet</h3>
+
+                    <p>
+                        Your wallet transactions will appear here.
+                    </p>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+                    <h4>CRICKZONE</h4>
+                    <p>
+                        Your destination for quality cricket equipment
+                        and accessories.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>QUICK LINKS</h4>
+                    <a href="/">Home</a>
+                    <a href="/shop">Shop</a>
+                    <a href="/my-orders">My Orders</a>
+                    <a href="/wallet">My Wallet</a>
+                </div>
+
+                <div>
+                    <h4>SUPPORT</h4>
+                    <a href="/faq">FAQ</a>
+                    <a href="/contact">Contact Us</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 CRICKZONE. All rights reserved.</p>
+                <p>Play with confidence.</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

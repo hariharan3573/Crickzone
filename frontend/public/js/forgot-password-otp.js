@@ -28,17 +28,56 @@ const countdown =
 
 let timerInterval;
 
+let changingEmail = false;
+
+function keepOtpPageActive() {
+    history.pushState(null, "", window.location.href);
+}
+
+keepOtpPageActive();
+
+window.addEventListener("popstate", function () {
+
+    if (changingEmail) {
+
+        changingEmail = false;
+
+        return;
+    }
+
+    keepOtpPageActive();
+
+});
+
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+        keepOtpPageActive();
+    }
+});
+
+
+const changeEmailLink =
+    document.getElementById("changeEmailLink");
+
+changeEmailLink.addEventListener("click", function (event) {
+
+    event.preventDefault();
+
+    changingEmail = true;
+
+    window.location.replace("/forgot-password");
+
+});
 
 // Get email stored during forgot password
-const email =
-    sessionStorage.getItem("forgotPasswordEmail");
+const email =sessionStorage.getItem("forgotPasswordEmail");
+const otpExpiresAt =sessionStorage.getItem("forgotPasswordOtpExpiresAt");
 
 
 // If email doesn't exist, return to forgot password
 if (!email) {
 
-    window.location.href =
-        "/forgot-password";
+    window.location.replace("/forgot-password");
 
 } else {
 
@@ -47,7 +86,7 @@ if (!email) {
         maskEmail(email);
 
     // Start timer
-    startTimer();
+    startTimer(otpExpiresAt);
 
 }
 
@@ -55,22 +94,13 @@ if (!email) {
 // OTP input behaviour
 otpInputs.forEach(function (input, index) {
 
-    input.addEventListener(
-        "input",
-        function () {
+    input.addEventListener("input",function () {
+            this.value =this.value.replace(/\D/g, "");
+                otpError.textContent = "";
 
-            this.value =
-                this.value.replace(/\D/g, "");
-
-            if (
-                this.value &&
-                index < otpInputs.length - 1
-            ) {
-
+            if (this.value &&index < otpInputs.length - 1) {
                 otpInputs[index + 1].focus();
-
             }
-
         }
     );
 
@@ -174,12 +204,15 @@ otpForm.addEventListener(
             clearInterval(timerInterval);
 
 
-            setTimeout(function () {
+setTimeout(function () {
 
-                window.location.href =
-                    "/reset-password";
+    sessionStorage.removeItem(
+        "forgotPasswordOtpActive"
+    );
 
-            }, 1000);
+    window.location.replace("/reset-password");
+
+}, 1000);
 
 
         } catch (error) {
@@ -261,10 +294,9 @@ resendButton.addEventListener(
 
 
             // Restart timer
-            startTimer();
-
-
-            resendButton.disabled = false;
+            sessionStorage.setItem("forgotPasswordOtpExpiresAt",data.expiresAt);
+            
+            startTimer(data.expiresAt);
 
 
         } catch (error) {
@@ -283,47 +315,44 @@ resendButton.addEventListener(
 
 
 // Timer
-function startTimer() {
+function startTimer(expiresAt) {
 
     clearInterval(timerInterval);
 
+    resendButton.disabled = true;
 
-    let remainingSeconds =
-        5 * 60;
+    function updateRemainingTime() {
 
+        const remainingMilliseconds =
+            new Date(expiresAt).getTime() - Date.now();
 
-    updateTimer(remainingSeconds);
-
-
-    timerInterval = setInterval(
-        function () {
-
-            remainingSeconds--;
-
-
-            updateTimer(
-                remainingSeconds
+        const remainingSeconds =
+            Math.max(
+                0,
+                Math.ceil(remainingMilliseconds / 1000)
             );
 
+        updateTimer(remainingSeconds);
 
-            if (remainingSeconds <= 0) {
+        if (remainingSeconds <= 0) {
 
-                clearInterval(timerInterval);
+            clearInterval(timerInterval);
 
+            countdown.textContent = "00:00";
 
-                countdown.textContent =
-                    "00:00";
+            otpError.textContent =
+                "OTP has expired. Please request a new OTP.";
 
+            resendButton.disabled = false;
+        }
+    }
 
-                otpError.textContent =
-                    "OTP has expired. Please request a new OTP.";
+    updateRemainingTime();
 
-            }
-
-        },
+    timerInterval = setInterval(
+        updateRemainingTime,
         1000
     );
-
 }
 
 

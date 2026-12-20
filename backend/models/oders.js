@@ -1,0 +1,181 @@
+const mongoose=require("mongoose");
+
+
+const orderItemSchema=new mongoose.Schema({
+    productId:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"product",
+        required:true
+    },
+    productName:{
+        type:String,
+        required:true
+    },
+    brand:{
+        type:String,
+        default:""
+    },
+    variantSku:{
+        type:String,
+        required:true
+    },
+    image:{
+        type:String,
+        default:""
+    },
+    quantity:{
+        type:Number,
+        required:true,
+        min:1
+    },
+    originalPrice:{
+        type:Number,
+        required:true,
+        min:0
+    },
+    price:{
+        type:Number,
+        required:true,
+        min:0
+    },
+    discountAmount:{
+        type:Number,
+        required:true,
+        min:0
+    },
+    itemStatus:{
+        type:String,
+        enum:["Active","Cancelled"],
+        default:"Active"
+    },
+    cancelledAt:{
+        type:Date,
+        default:null
+    },
+    cancellationReason:{
+        type:String,
+        default:""
+    },
+    variantLabel:{
+        type:String,
+        default:""
+    }
+});
+
+const orderSchema=new mongoose.Schema({
+    userId:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"user",
+        required:true
+    },
+    addressId:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"Address",
+        required:true
+    },
+    items:{
+        type:[orderItemSchema],
+        required:true
+    },
+    status:{
+        type:String,
+        enum:[
+            "order placed",
+            "shipped",
+            "out for delivery",
+            "delivered",
+            "cancelled",
+            "partially cancelled",
+            "returned"
+        ],
+        default:"order placed"
+    },
+    paymentMethod:{
+        type:String,
+        enum:["COD","Razorpay"],
+        required:true
+    },
+    paymentStatus:{
+        type:String,
+        enum:["pending","paid","failed"],
+        default:"pending"
+    },
+    razorpayOrderId:{
+        type:String,
+        default:null
+    },
+    razorpayPaymentId:{
+        type:String,
+        default:null
+    },
+    itemsTotal:{
+        type:Number,
+        required:true,
+        min:0
+    },
+    discountAmount:{
+        type:Number,
+        required:true,
+        min:0
+    },
+    shippingFee:{
+        type:Number,
+        required:true,
+        min:0
+    },
+    finalTotal:{
+        type:Number,
+        required:true,
+        min:0
+    },
+    estimatedDelivery:{
+        type:Date,
+        default:null
+    },
+    deliveredAt:{
+        type:Date,
+        default:null
+    },
+    cancelledAt:{
+        type:Date,
+        default:null
+    },
+    paymentFailedAt:{
+        type:Date,
+        default:null
+    },
+    paymentFailureReason:{
+        type:String,
+        default:""
+    },
+    returnStatus:{
+        type:String,
+        enum:[
+            "requested",
+            "approved",
+            "rejected",
+            "completed"
+        ],
+        default:null
+    },
+    returnReason:{
+        type:String,
+        default:""
+    },
+    returnRequestedAt:{
+        type:Date,
+        default:null
+    },
+    returnedAt:{
+        type:Date,
+        default:null
+    }
+},{
+    timestamps:true
+})
+
+orderSchema.index({userId:1,createdAt:-1});
+orderSchema.index({status:1,createdAt:-1});
+orderSchema.index({paymentStatus:1});
+
+module.exports=mongoose.model("order",orderSchema);

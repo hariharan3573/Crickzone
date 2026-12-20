@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Customers | Crickzone</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/admin-customers.css"
+    >
+
+    <link rel="stylesheet" href="/css/popup.css">
+
+</head>
+
+
+<body data-auth-role="admin">
+
+<div class="admin-layout">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="admin-sidebar">
+
+        <div class="sidebar-brand">
+
+            <h1>CRICKZONE</h1>
+
+            <p>ADMIN PANEL</p>
+
+        </div>
+
+
+        <nav class="sidebar-navigation">
+
+            <a
+                href="/admin/dashboard"
+                class="sidebar-link"
+            >
+                <span>▦</span>
+                Dashboard
+            </a>
+
+
+            <a
+                href="/admin/products"
+                class="sidebar-link"
+            >
+                <span>▣</span>
+                Products
+            </a>
+
+
+            <a
+                href="/admin/categories"
+                class="sidebar-link"
+            >
+                <span>△</span>
+                Categories
+            </a>
+
+
+            <a
+                href="/admin/orders"
+                class="sidebar-link"
+            >
+                <span>🛒</span>
+                Orders
+            </a>
+
+
+            <a
+                href="/admin/customers"
+                class="sidebar-link active"
+            >
+                <span>♟</span>
+                Customers
+            </a>
+
+
+            <a
+                href="/admin/brands"
+                class="sidebar-link"
+            >
+                <span>✥</span>
+                Brand Management
+            </a>
+
+
+            <a
+                href="/admin/formats"
+                class="sidebar-link"
+            >
+                <span>◇</span>
+                Format Management
+            </a>
+
+
+            <a
+                href="/admin/coupons"
+                class="sidebar-link"
+            >
+                <span>▣</span>
+                Coupon Management
+            </a>
+
+
+            <a
+                href="/admin/offers"
+                class="sidebar-link"
+            >
+                <span>◇</span>
+                Offer Management
+            </a>
+
+
+            <a
+                href="/admin/payment-methods"
+                class="sidebar-link"
+            >
+                <span>▤</span>
+                Payment Methods
+            </a>
+
+
+            <a
+                href="/admin/sales-report"
+                class="sidebar-link"
+            >
+                <span>▥</span>
+                Sales Report
+            </a>
+
+
+            <a
+                href="/admin/profile"
+                class="sidebar-link"
+            >
+                <span>◯</span>
+                Profile
+            </a>
+
+        </nav>
+
+
+        <button
+            type="button"
+            id="logoutButton"
+            class="logout-button"
+        >
+            ↪ Logout
+        </button>
+
+    </aside>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="admin-main">
+
+
+        <header class="admin-header">
+
+            <span>CUSTOMERS</span>
+
+
+            <div class="admin-user">
+
+                <span>Admin</span>
+
+                <div class="admin-avatar">
+                    ◉
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <section class="customer-content">
+
+
+            <div class="page-heading">
+
+                <h1>CUSTOMERS</h1>
+
+                <p>
+                    Manage your Crickzone customers.
+                </p>
+
+            </div>
+
+
+
+            <!-- ================= FILTER AREA ================= -->
+
+            <section class="customer-controls">
+
+
+                <div class="search-wrapper">
+
+                    <input
+                        type="search"
+                        id="customerSearch"
+                        placeholder="Search by name or email"
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="button"
+                        id="clearSearchButton"
+                        class="clear-search-button"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+
+
+                <div class="filter-group">
+
+                    <label for="statusFilter">
+                        STATUS
+                    </label>
+
+                    <select id="statusFilter">
+
+                        <option value="">
+                            All
+                        </option>
+
+                        <option value="active">
+                            Active
+                        </option>
+
+                        <option value="blocked">
+                            Blocked
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="filter-group">
+
+                    <label for="segmentFilter">
+                        CUSTOMER TYPE
+                    </label>
+
+                    <select id="segmentFilter">
+
+                        <option value="all">
+                            All Customers
+                        </option>
+
+                        <option value="new_this_month">
+                            New This Month
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ================= MESSAGE ================= -->
+
+            <p
+                id="customerMessage"
+                class="customer-message"
+            ></p>
+
+
+
+            <!-- ================= TABLE ================= -->
+
+            <section class="customer-table-card">
+
+
+                <div class="table-wrapper">
+
+                    <table class="customer-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    CUSTOMER
+                                </th>
+
+                                <th>
+                                    EMAIL
+                                </th>
+
+                                <th>
+                                    STATUS
+                                </th>
+
+                                <th>
+                                    ORDERS
+                                </th>
+
+                                <th>
+                                    TOTAL SPENT
+                                </th>
+
+                                <th>
+                                    JOINED
+                                </th>
+
+                                <th>
+                                    ACTION
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="customerTableBody">
+
+                            <tr>
+
+                                <td
+                                    colspan="7"
+                                    class="table-message"
+                                >
+                                    Loading customers...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+            </section>
+
+
+        </section>
+
+        <!-- ================= CUSTOMER DETAILS MODAL ================= -->
+
+<div
+    id="customerModal"
+    class="customer-modal"
+    aria-hidden="true"
+>
+
+    <div class="customer-modal-overlay"></div>
+
+
+    <div
+        class="customer-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="customerModalTitle"
+    >
+
+        <!-- MODAL HEADER -->
+
+        <div class="customer-modal-header">
+
+            <h2 id="customerModalTitle">
+                Customer Details
+            </h2>
+
+            <button
+                type="button"
+                id="closeCustomerModal"
+                class="customer-modal-close"
+                aria-label="Close"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+        <!-- MODAL BODY -->
+
+        <div
+            id="customerModalBody"
+            class="customer-modal-body"
+        >
+
+            <div class="customer-modal-loading">
+                Loading customer details...
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+    </main>
+
+</div>
+
+<%- include("popup") %>
+
+<script src="/js/session-guard.js"></script>
+<script src="/js/popup.js"></script>
+<script src="/js/admin-customers.js"></script>
+
+</body>
+
+</html>

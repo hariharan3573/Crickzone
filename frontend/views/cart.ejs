@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | CRICKZONE</title>
+
+    <link rel="stylesheet" href="/css/cart.css">
+    <link rel="stylesheet" href="/css/popup.css">
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="cart-header">
+        <div class="cart-header-container">
+
+            <a href="/" class="cart-logo">CRICKZONE</a>
+
+            <nav class="cart-navigation">
+                <a href="/shop">SHOP</a>
+                <a href="/faq">FAQ</a>
+                <a href="/contact">CONTACT US</a>
+            </nav>
+
+
+<div class="cart-header-actions">
+
+    <a href="/wallet" aria-label="Wallet">
+        <i class="bi bi-wallet2"></i>
+    </a>
+
+    <details class="profile-menu">
+        <summary aria-label="Profile menu">
+            <i class="bi bi-person"></i>
+        </summary>
+
+        <div class="profile-dropdown">
+            <a href="/profile">My Profile</a>
+            <a href="/my-orders">My Orders</a>
+        </div>
+    </details>
+
+    <a href="/wishlist" aria-label="Wishlist">
+        <i class="bi bi-heart"></i>
+    </a>
+
+    <a href="/cart" class="cart-icon active" aria-label="Cart">
+        <i class="bi bi-cart3"></i>
+        <span class="cart-count">0</span>
+    </a>
+
+</div>
+
+
+        </div>
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="cart-main">
+
+        <!-- Page Heading -->
+        <section class="cart-heading">
+            <div class="cart-breadcrumb">
+                <a href="/">HOME</a>
+                <span>›</span>
+                <span>CART</span>
+            </div>
+
+            <h1>SHOPPING CART</h1>
+
+            <p>
+                Review your selected cricket equipment before checkout.
+            </p>
+        </section>
+
+
+        <!-- Empty Cart Section -->
+        <section id="emptyCartSection" class="empty-cart-section" hidden>
+
+            <div class="empty-cart-icon">
+                🛒
+            </div>
+
+            <h2>YOUR CART IS EMPTY</h2>
+
+            <p>
+                Looks like you haven't added any cricket gear yet.
+            </p>
+
+            <a href="/shop" class="continue-shopping-btn">
+                CONTINUE SHOPPING →
+            </a>
+
+        </section>
+
+
+        <!-- Populated Cart Section -->
+        <section id="populatedCartSection" class="populated-cart-section" hidden>
+
+            <div class="cart-content">
+
+                <!-- Cart Items -->
+                <div class="cart-items-section">
+
+                    <div id="cartItemsContainer" class="cart-items-container">
+                        <!-- Cart items will be generated using cart.js -->
+                    </div>
+
+                </div>
+
+
+                <!-- Order Summary -->
+                <aside class="order-summary">
+
+                    <h2>ORDER SUMMARY</h2>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="cartSubtotal">₹0</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="cartShipping">₹0</span>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-total">
+                        <span>TOTAL</span>
+                        <span id="cartTotal">₹0</span>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="checkoutBtn"
+                        class="checkout-btn"
+                        disabled>
+                        PROCEED TO CHECKOUT
+                    </button>
+
+                    <a href="/shop" class="continue-shopping-link">
+                        CONTINUE SHOPPING
+                    </a>
+
+                    <div class="cart-security-info">
+                        <span>Secure Payment</span>
+                        <span>Easy Delivery</span>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="cart-footer">
+
+        <div class="cart-footer-container">
+
+            <div class="footer-about">
+                <h3>CRICKZONE</h3>
+
+                <p>
+                    Redefining the premium cricket retail experience.
+                    Providing elite performance gear to players who
+                    demand the best.
+                </p>
+            </div>
+
+
+            <div class="footer-links">
+                <h3>CUSTOMER SERVICE</h3>
+
+                <a href="/faq">FAQ</a>
+                <a href="#">Shipping Info</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+
+
+            <div class="footer-contact">
+                <h3>CONTACT</h3>
+
+                <p>123 Cricket Plaza, Sports City, IN 400001</p>
+                <p>+91 1800 234 5678</p>
+                <p>support@crickzone.com</p>
+            </div>
+
+        </div>
+
+        <div class="cart-footer-bottom">
+            <p>© 2024 CRICKZONE. All Rights Reserved.</p>
+
+            <div class="footer-payment-methods">
+                <span>CASH ON DELIVERY (COD)</span>
+                <span>RAZORPAY (UPI/CARD)</span>
+                <span>MY WALLET</span>
+            </div>
+        </div>
+
+    </footer>
+
+    <%- include("popup") %>
+
+
+<script src="/js/popup.js"></script>
+<script src="/js/cart.js" defer></script>
+
+</body>
+</html>

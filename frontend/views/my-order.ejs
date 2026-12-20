@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | CRICKZONE</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="stylesheet" href="/css/shop.css">
+<link rel="stylesheet" href="/css/my-order.css">
+<link rel="stylesheet" href="/css/popup.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="/" class="logo">CRICKZONE</a>
+
+            <nav class="nav-links">
+                <a href="/shop">Shop</a>
+                <a href="/faq">FAQ</a>
+                <a href="/contact">Contact Us</a>
+            </nav>
+
+
+<div class="header-icons">
+    <a href="/wallet" aria-label="Wallet">
+        <i class="bi bi-wallet2"></i>
+    </a>
+
+    <details class="profile-menu active">
+        <summary aria-label="Profile menu">
+            <i class="bi bi-person"></i>
+        </summary>
+
+        <div class="profile-dropdown">
+            <a href="/profile">My Profile</a>
+            <a href="/my-orders">My Orders</a>
+        </div>
+    </details>
+
+    <a href="/wishlist" aria-label="Wishlist">
+        <i class="bi bi-heart"></i>
+    </a>
+
+    <a href="/cart" class="cart-icon" aria-label="Cart">
+        <i class="bi bi-cart3"></i>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+    </a>
+</div>
+
+
+        </div>
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="container my-orders-main">
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            <span class="current">My Orders</span>
+        </nav>
+
+
+        <!-- Page Heading -->
+        <section class="my-orders-heading">
+            <h1 class="page-title">My Orders</h1>
+
+            <p>
+                Track your orders and view your purchase history.
+            </p>
+        </section>
+
+
+        <!-- Order Filters -->
+        <section class="orders-toolbar" aria-label="Order filters">
+
+            <!-- Status Tabs -->
+            <div
+                class="order-status-tabs"
+                id="orderStatusTabs"
+                role="tablist"
+                aria-label="Filter orders by status"
+            >
+
+                <button
+                    type="button"
+                    class="order-status-tab active"
+                    role="tab"
+                    aria-selected="true"
+                    data-status="all"
+                >
+                    All
+                </button>
+
+                <button
+                    type="button"
+                    class="order-status-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-status="placed"
+                >
+                    Placed
+                </button>
+
+                <button
+                    type="button"
+                    class="order-status-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-status="shipped"
+                >
+                    Shipped
+                </button>
+
+                <button
+                    type="button"
+                    class="order-status-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-status="delivered"
+                >
+                    Delivered
+                </button>
+
+                <button
+                    type="button"
+                    class="order-status-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-status="cancelled"
+                >
+                    Cancelled
+                </button>
+
+                <button
+                    type="button"
+                    class="order-status-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-status="partially cancelled"
+                >
+                    Partially Cancelled
+                </button>
+
+                <button
+                    type="button"
+                    class="order-status-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-status="failed"
+                >
+                    Failed
+                </button>
+
+                <button
+                    type="button"
+                    class="order-status-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-status="returned"
+                >
+                    Returned
+                </button>
+
+            </div>
+
+
+            <!-- Search -->
+            <form
+                class="order-search-form"
+                id="orderSearchForm"
+                role="search"
+            >
+
+                <label
+                    class="visually-hidden"
+                    for="orderSearchInput"
+                >
+                    Search by order ID or product name
+                </label>
+
+                <i class="bi bi-search" aria-hidden="true"></i>
+
+                <input
+                    type="search"
+                    id="orderSearchInput"
+                    name="search"
+                    placeholder="Search by Order ID or Product Name"
+                    autocomplete="off"
+                    maxlength="100"
+                >
+
+                <button type="submit" id="orderSearchBtn">
+                    Search
+                </button>
+
+                <button
+                    type="button"
+                    id="clearOrderSearchBtn"
+                    class="order-search-clear"
+                    aria-label="Clear search"
+                    hidden
+                >
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Loading / Error Message -->
+        <div
+            class="orders-status-message"
+            id="ordersStatusMessage"
+            role="status"
+            aria-live="polite"
+        >
+            Loading your orders...
+        </div>
+
+
+        <!-- Empty State -->
+        <section
+            class="orders-empty-state"
+            id="ordersEmptyState"
+            hidden
+        >
+
+            <i class="bi bi-box-seam" aria-hidden="true"></i>
+
+            <h2>No Orders Found</h2>
+
+            <p>
+                Your orders will appear here after you place an order.
+            </p>
+
+            <a href="/shop" class="orders-shop-link">
+                Continue Shopping
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+
+        </section>
+
+
+        <!-- Orders List -->
+        <section
+            class="orders-list"
+            id="ordersList"
+            aria-label="Your orders"
+        >
+            <!-- Order cards will be generated using my-order.js -->
+        </section>
+
+
+        <!-- Pagination -->
+        <nav
+            class="orders-pagination"
+            id="ordersPagination"
+            aria-label="Order pages"
+            hidden
+        >
+            <!-- Pagination buttons will be generated using my-order.js -->
+        </nav>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="container footer-grid">
+
+            <div>
+                <h4>CRICKZONE</h4>
+
+                <p>
+                    Redefining the premium cricket retail experience.
+                    Providing elite performance gear to players
+                    who demand the best.
+                </p>
+            </div>
+
+            <div>
+                <h4>Customer Service</h4>
+
+                <a href="/faq">FAQ</a>
+                <a href="/shipping">Shipping Info</a>
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/terms">Terms &amp; Conditions</a>
+            </div>
+
+            <div>
+                <h4>Contact</h4>
+
+                <p>
+                    <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                    123 Cricket Plaza, Sports City
+                </p>
+
+                <p>
+                    <i class="bi bi-telephone" aria-hidden="true"></i>
+                    +91 1800 234 5678
+                </p>
+
+                <p>
+                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                    support@crickzone.com
+                </p>
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+            <span>© 2026 CRICKZONE. All Rights Reserved.</span>
+            <span>CASH ON DELIVERY · RAZORPAY</span>
+        </div>
+
+    </footer>
+
+
+    <!-- Popup -->
+    <%- include("popup") %>
+
+
+    <!-- JavaScript -->
+<script src="/js/popup.js" defer></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="/js/my-order.js" defer></script>
+<script src="/js/session-guard.js" defer></script>
+
+</body>
+</html>

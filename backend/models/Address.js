@@ -5,48 +5,48 @@ const addressSchema=new mongoose.Schema({
     userId:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"User",
-        require:true
+        required:true
     },
 
     fullName:{
         type:String,
-        require:true,
+        required:true,
         trim:true
     },
 
     phone:{
         type:String,
-        require:true,
+        required:true,
         trim:true
     },
 
     addressLine1:{
         type:String,
-        require:true,
+        required:true,
         trim:true
     },
 
     addressLine2:{
         type:String,
         trim:true,
-        dafault:""
+        default:""
     },
 
     city:{
         type:String,
-        require:true,
+        required:true,
         trim:true
     },
 
     state:{
         type:String,
-        require:true,
+        required:true,
         trim:true
     },
 
     pincode:{
         type:String,
-        require:true,
+        required:true,
         trim:true
     },
 
@@ -59,7 +59,7 @@ const addressSchema=new mongoose.Schema({
     addressType:{
         type:String,
         enum:["home","office","other"],
-        default:home
+        default:"home"
     },
 
     isDefault:{

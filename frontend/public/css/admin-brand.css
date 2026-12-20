@@ -1,0 +1,678 @@
+
+/* ==========================================
+   CRICKZONE - ADMIN BRAND MANAGEMENT
+   Load AFTER admin-category.css
+========================================== */
+
+/* Page layout */
+.brand-page {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.brand-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.brand-heading h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.brand-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Add Brand button */
+.brand-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--green);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.brand-add-btn:hover {
+    background: var(--green-dark);
+}
+
+/* Search card */
+.brand-filter-row {
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+}
+
+.brand-search-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.brand-search-group {
+    display: flex;
+    gap: 12px;
+}
+
+.brand-search-box {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.brand-search-box input {
+    display: block;
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 40px 10px 12px;
+    border: 1px solid #d6dfd9;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.brand-search-box input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(23, 107, 66, 0.1);
+}
+
+/* Clear search button */
+.brand-search-clear {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.brand-search-clear:hover {
+    background: var(--green-light);
+    color: var(--green);
+}
+
+/* Status filter */
+.brand-status-filter {
+    flex: 0 0 180px;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #d6dfd9;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.brand-status-filter:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(23, 107, 66, 0.1);
+}
+
+/* Search button */
+.brand-search-btn {
+    min-height: 43px;
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--green);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.brand-search-btn:hover {
+    background: var(--green-dark);
+}
+
+/* Loading spinner */
+#brand-loading:not([hidden]) {
+    text-align: center;
+}
+
+#brand-loading:not([hidden])::before {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-right: 10px;
+    border: 2px solid #dce8df;
+    border-top-color: var(--green);
+    border-radius: 50%;
+    content: "";
+    vertical-align: -3px;
+    animation: category-spin 0.7s linear infinite;
+}
+
+/* Brand logo in the table */
+.brand-table-logo {
+    display: block;
+    width: 55px;
+    height: 55px;
+    padding: 6px;
+    object-fit: contain;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+}
+
+/* Placeholder when a logo is unavailable */
+.brand-logo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* Brand name */
+.brand-table-name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Soft-deleted rows */
+.category-table tr.is-deleted td {
+    background: #f4f5f4;
+    color: #8a948d;
+}
+
+.category-table tr.is-deleted .brand-table-logo,
+.category-table tr.is-deleted .brand-logo-placeholder {
+    opacity: 0.5;
+}
+
+/* Restore button */
+.restore-btn {
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.restore-btn:hover {
+    background: var(--green-light);
+}
+
+/* Table footer */
+.brand-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.brand-table-footer p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.brand-table-footer .category-pagination {
+    margin-top: 0;
+}
+
+/* Pagination buttons */
+.pagination-btn {
+    min-width: 38px;
+    height: 38px;
+    margin: 0 3px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: white;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.pagination-btn.active {
+    border-color: var(--green);
+    background: var(--green);
+    color: white;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Logo preview in Add/Edit form */
+#brand-logo-preview-wrapper {
+    margin: 12px 0 18px;
+}
+
+#brand-logo-preview {
+    display: block;
+    width: 90px;
+    height: 90px;
+    padding: 6px;
+    object-fit: contain;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+}
+
+/* View Brand modal */
+.brand-view-dialog {
+    width: min(480px, 92vw);
+    padding: 28px 30px 24px;
+    border-radius: 14px;
+    background: white;
+    text-align: left;
+}
+
+.brand-view-dialog h2 {
+    margin: 4px 0 0;
+    font-size: 22px;
+}
+
+.brand-view-logo {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.brand-view-image,
+.brand-view-logo .brand-logo-placeholder {
+    width: 110px;
+    height: 110px;
+    padding: 8px;
+    object-fit: contain;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+}
+
+.brand-view-logo .brand-logo-placeholder {
+    font-size: 40px;
+}
+
+/* Brand details */
+.brand-view-list {
+    margin: 0;
+    padding: 0;
+}
+
+.brand-view-list > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.brand-view-list > div:last-child {
+    border-bottom: 0;
+}
+
+.brand-view-list dt {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.brand-view-list dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Modal action buttons */
+.brand-view-dialog .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    padding: 0;
+    border-top: 0;
+}
+
+/* Delete confirmation modal */
+#brand-delete-modal .dialog-card {
+    width: min(450px, 92vw);
+    padding: 28px;
+    border-radius: 14px;
+    background: white;
+}
+
+#brand-delete-modal .dialog-card h2 {
+    margin: 5px 0 12px;
+    font-size: 22px;
+}
+
+#brand-delete-modal .dialog-card > p:not(.dialog-eyebrow) {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#brand-delete-modal .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+#confirm-brand-delete-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Disabled save button */
+#save-brand-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
+    .brand-page {
+        padding: 23px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .brand-page {
+        padding: 16px;
+    }
+
+    .brand-heading {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .brand-heading h1 {
+        font-size: 24px;
+    }
+
+    .brand-add-btn {
+        width: 100%;
+    }
+
+    .brand-filter-row {
+        padding: 15px;
+    }
+
+    .brand-search-group {
+        flex-direction: column;
+    }
+
+    .brand-status-filter {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    .brand-search-btn {
+        width: 100%;
+    }
+
+    .brand-table-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .brand-view-dialog {
+        padding: 22px 20px;
+    }
+
+    #brand-delete-modal .dialog-actions {
+        flex-direction: column-reverse;
+    }
+
+    #brand-delete-modal .dialog-actions button {
+        width: 100%;
+    }
+}
+
+.modal-backdrop[hidden] {
+    display: none;
+}
+
+
+/* ==========================================
+   BRAND ADD / EDIT FORM
+========================================== */
+
+#brand-form-section.category-form-section {
+    display: block;
+    width: 100%;
+    margin: 0 0 26px;
+    padding: 26px 28px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 18px rgba(24, 52, 35, 0.06);
+}
+
+#brand-form-section[hidden] {
+    display: none;
+}
+
+#brand-form-section .category-form-heading {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+#brand-form-section .category-form-heading h2 {
+    margin: 0 0 6px;
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+#brand-form-section .category-form-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#brand-form-section .category-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+#brand-form-section .category-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    margin-bottom: 20px;
+}
+
+#brand-form-section .category-form-group label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+#brand-form-section .category-form-group input:not([type="file"]),
+#brand-form-section .category-form-group select {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    border: 1px solid #d5ded8;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+}
+
+#brand-form-section .category-form-group input:focus,
+#brand-form-section .category-form-group select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(23, 107, 66, 0.11);
+}
+
+#brand-form-section .category-form-group input[type="file"] {
+    width: 100%;
+    min-height: 45px;
+    padding: 7px;
+    border: 1px dashed #c8d5cc;
+    border-radius: 7px;
+    background: #f8fbf8;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+}
+
+#brand-form-section .category-form-group input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 5px;
+    background: var(--green-light);
+    color: var(--green);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#brand-form-section .category-form-group small {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#brand-form-section .category-form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+#brand-form-section .category-save-btn,
+#brand-form-section .category-cancel-btn {
+    min-width: 116px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+#brand-form-section .category-save-btn {
+    border: 1px solid var(--green);
+    background: var(--green);
+    color: #ffffff;
+}
+
+#brand-form-section .category-save-btn:hover {
+    background: var(--green-dark);
+}
+
+#brand-form-section .category-cancel-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text);
+}
+
+#brand-form-section .category-cancel-btn:hover {
+    background: var(--green-light);
+}
+
+/* Brand logo preview */
+
+#brand-form-section #brand-logo-preview-wrapper:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 12px 0 18px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fafcfb;
+}
+
+#brand-form-section #brand-logo-preview {
+    width: 90px;
+    height: 90px;
+    padding: 6px;
+    object-fit: contain;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+}
+
+/* Responsive form */
+
+@media (max-width: 700px) {
+    #brand-form-section.category-form-section {
+        padding: 20px 16px;
+    }
+
+    #brand-form-section .category-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    #brand-form-section .category-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #brand-form-section .category-form-actions button {
+        width: 100%;
+    }
+}

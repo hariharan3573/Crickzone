@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Details | CRICKZONE</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="/css/shop.css">
+    <link rel="stylesheet" href="/css/order-details.css">
+    <link rel="stylesheet" href="/css/popup.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="/" class="logo">CRICKZONE</a>
+
+            <nav class="nav-links">
+                <a href="/shop">Shop</a>
+                <a href="/faq">FAQ</a>
+                <a href="/contact">Contact Us</a>
+            </nav>
+
+
+<div class="header-icons">
+    <a href="/wallet" aria-label="Wallet">
+        <i class="bi bi-wallet2"></i>
+    </a>
+
+    <details class="profile-menu active">
+        <summary aria-label="Profile menu">
+            <i class="bi bi-person"></i>
+        </summary>
+
+        <div class="profile-dropdown">
+            <a href="/profile">My Profile</a>
+            <a href="/my-orders">My Orders</a>
+        </div>
+    </details>
+
+    <a href="/wishlist" aria-label="Wishlist">
+        <i class="bi bi-heart"></i>
+    </a>
+
+    <a href="/cart" class="cart-icon" aria-label="Cart">
+        <i class="bi bi-cart3"></i>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+    </a>
+</div>
+
+
+        </div>
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="container order-details-main">
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            <a href="/my-orders">My Orders</a>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            <span class="current">Order Details</span>
+        </nav>
+
+
+        <!-- Page Heading -->
+        <section class="order-details-heading">
+            <h1 class="page-title">Order Details</h1>
+
+            <p>
+                Review your order information and track its progress.
+            </p>
+        </section>
+
+
+        <!-- Loading / Error Message -->
+        <div
+            class="order-details-message"
+            id="orderDetailsMessage"
+            role="status"
+            aria-live="polite"
+        >
+            Loading order details...
+        </div>
+
+
+        <!-- Order Details Content -->
+        <div id="orderDetailsContent" hidden>
+
+            <!-- Order Status Tracker -->
+            <section
+                class="order-tracker-card"
+                aria-label="Order progress"
+            >
+                <div class="order-tracker" id="orderTracker">
+
+                    <div class="tracker-step" data-status="pending">
+                        <span class="tracker-icon">
+                            <i class="bi bi-check-lg"></i>
+                        </span>
+
+                        <span class="tracker-label">
+                            Order Placed
+                        </span>
+                    </div>
+
+                    <div class="tracker-step" data-status="shipped">
+                        <span class="tracker-icon">
+                            <i class="bi bi-check-lg"></i>
+                        </span>
+
+                        <span class="tracker-label">
+                            Shipped
+                        </span>
+                    </div>
+
+                    <div class="tracker-step" data-status="out for delivery">
+                        <span class="tracker-icon">
+                            <i class="bi bi-check-lg"></i>
+                        </span>
+
+                        <span class="tracker-label">
+                            Out for Delivery
+                        </span>
+                    </div>
+
+                    <div class="tracker-step" data-status="delivered">
+                        <span class="tracker-icon">
+                            <i class="bi bi-check-lg"></i>
+                        </span>
+
+                        <span class="tracker-label">
+                            Delivered
+                        </span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Return Status -->
+<section class="return-status-section" id="returnStatusSection" hidden>
+    <h2 id="returnStatusTitle">Return Status</h2>
+
+    <p>
+        <span>Return Reason:</span>
+        <strong id="returnReasonDisplay">—</strong>
+    </p>
+
+    <p>
+        <span>Date:</span>
+        <strong id="returnStatusDate">—</strong>
+    </p>
+</section>
+
+
+<!-- Cancellation Status -->
+<section
+    class="return-status-section cancel-status-section"
+    id="cancelStatusSection"
+    hidden
+>
+    <h2>Cancellation Details</h2>
+
+    <p>
+        <span>Status:</span>
+        <strong>Order Cancelled</strong>
+    </p>
+
+    <p>
+        <span>Cancelled On:</span>
+        <strong id="cancelStatusDate">—</strong>
+    </p>
+</section>
+
+
+
+            <!-- Order Information, Address and Payment -->
+            <section class="order-details-grid">
+
+                <!-- Order Information -->
+                <article class="order-info-card">
+
+                    <h2>Order Information</h2>
+
+                    <div class="order-info-row">
+                        <span>Order ID</span>
+                        <strong id="orderId">—</strong>
+                    </div>
+
+                    <div class="order-info-row">
+                        <span>Order Date</span>
+                        <strong id="orderDate">—</strong>
+                    </div>
+
+                    <div class="order-info-row">
+                        <span>Status</span>
+                        <strong id="orderStatus">—</strong>
+                    </div>
+
+                    <div class="order-info-row">
+                        <span>Payment Method</span>
+                        <strong id="paymentMethod">—</strong>
+                    </div>
+
+                    <div class="order-info-row">
+                        <span>Payment Status</span>
+                        <strong id="paymentStatus">—</strong>
+                    </div>
+
+                    <div class="order-info-row estimated-delivery-row">
+                        <span>Estimated Delivery</span>
+                        <strong id="estimatedDelivery">—</strong>
+                    </div>
+
+                    <!-- Download Invoice -->
+<div class="download-invoice-wrapper" id="downloadInvoiceWrapper" hidden>
+    <button
+        type="button"
+        class="download-invoice-button"
+        id="downloadInvoiceButton"
+    >
+        <i class="bi bi-download"></i>
+        Download Invoice
+    </button>
+</div>
+
+<!-- Cancel Order -->
+<div class="cancel-order-wrapper" id="cancelOrderWrapper" hidden>
+    <button
+        type="button"
+        class="cancel-order-button"
+        id="cancelOrderButton"
+    >
+        <i class="bi bi-x-circle"></i>
+        Cancel Order
+    </button>
+</div>
+
+<!-- Return Order -->
+<div class="return-order-wrapper" id="returnOrderWrapper" hidden>
+    <label for="returnReason">Return reason</label>
+
+    <select id="returnReason">
+        <option value="">Select a reason</option>
+        <option value="Damaged product">Damaged product</option>
+        <option value="Wrong product received">Wrong product received</option>
+        <option value="Quality issue">Quality issue</option>
+
+        <option value="Other">Other</option>
+    </select>
+
+    <button
+        type="button"
+        class="return-order-button"
+        id="returnOrderButton"
+    >
+        <i class="bi bi-arrow-counterclockwise"></i>
+        Return Order
+    </button>
+</div>
+
+<!-- Return Request Message -->
+<div
+    id="returnRequestMessage"
+    class="return-request-message"
+    role="status"
+    aria-live="polite"
+    hidden
+></div>
+
+                </article>
+
+
+                <!-- Delivery Address -->
+                <article class="delivery-address-card">
+
+                    <h2>Delivery Address</h2>
+
+                    <div id="deliveryAddress">
+
+                        <p id="addressName">—</p>
+
+                        <p id="addressPhone">—</p>
+
+                        <p class="address-location">
+                            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+
+                            <span id="addressFull">—</span>
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Payment Summary -->
+                <article class="payment-summary-card">
+
+                    <h2>Payment Summary</h2>
+
+                    <div class="payment-summary-row">
+                        <span>Items Total</span>
+                        <strong id="itemsTotal">—</strong>
+                    </div>
+
+                    <div class="payment-summary-row">
+                        <span>Discount</span>
+                        <strong id="discountAmount">—</strong>
+                    </div>
+
+                    <div class="payment-summary-row">
+                        <span>Shipping</span>
+                        <strong id="shippingFee">—</strong>
+                    </div>
+
+                    <div class="payment-summary-row final-total-row">
+                        <span>Final Total</span>
+                        <strong id="finalTotal">—</strong>
+                    </div>
+                    
+                    <!-- Refund Details -->
+<div class="refund-details-section" id="refundDetailsSection" hidden>
+
+    <h3>Refund Details</h3>
+
+    <div class="payment-summary-row">
+        <span>Refund Method</span>
+        <strong id="refundMethod">—</strong>
+    </div>
+
+    <div class="payment-summary-row">
+        <span>Transaction ID</span>
+        <strong id="refundTransactionId">—</strong>
+    </div>
+
+    <div class="payment-summary-row">
+        <span>Refund Amount</span>
+        <strong id="refundAmount">—</strong>
+    </div>
+
+    <div class="payment-summary-row">
+        <span>Refund Date</span>
+        <strong id="refundDate">—</strong>
+    </div>
+
+</div>
+
+                </article>
+
+            </section>
+
+
+            <!-- Order Items -->
+            <section class="order-items-card">
+
+                <h2>
+                    Order Items
+                    <span id="orderItemsCount"></span>
+                </h2>
+
+                <div
+                    class="order-items-list"
+                    id="orderItemsList"
+                >
+                    <!-- Order items will be created using order-details.js -->
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Back to My Orders -->
+        <div class="order-details-actions">
+            <a href="/my-orders" class="back-to-orders-link">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                Back to My Orders
+            </a>
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="container footer-grid">
+
+            <div>
+                <h4>CRICKZONE</h4>
+
+                <p>
+                    Redefining the premium cricket retail experience.
+                    Providing elite performance gear to players
+                    who demand the best.
+                </p>
+            </div>
+
+            <div>
+                <h4>Customer Service</h4>
+
+                <a href="/faq">FAQ</a>
+                <a href="/shipping">Shipping Info</a>
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/terms">Terms &amp; Conditions</a>
+            </div>
+
+            <div>
+                <h4>Contact</h4>
+
+                <p>
+                    <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                    123 Cricket Plaza, Sports City
+                </p>
+
+                <p>
+                    <i class="bi bi-telephone" aria-hidden="true"></i>
+                    +91 1800 234 5678
+                </p>
+
+                <p>
+                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                    support@crickzone.com
+                </p>
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+            <span>© 2026 CRICKZONE. All Rights Reserved.</span>
+            <span>CASH ON DELIVERY · RAZORPAY</span>
+        </div>
+
+    </footer>
+
+
+    <!-- Popup -->
+    <%- include("popup") %>
+
+
+    <!-- JavaScript -->
+    <script src="/js/popup.js" defer></script>
+    <script src="/js/order-details.js" defer></script>
+    <script src="/js/session-guard.js" defer></script>
+
+</body>
+</html>

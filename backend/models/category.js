@@ -1,0 +1,41 @@
+const mongoose=require("mongoose");
+
+const categorySchema= new mongoose.Schema({
+    name:{
+        type:String,
+        required:true,
+        trim:true,
+    },
+
+    images:{
+        type:String,
+        required:true,
+        trim:true
+    },
+
+    isListed:{
+        type:Boolean,
+        default:true
+    },
+    isDeleted:{
+        type:Boolean,
+        default:false
+    },
+    deletedAt:{
+        type:Date,
+        default:null
+    }
+
+
+},
+
+{
+    timestamps:true
+}
+
+)
+
+
+categorySchema.index({name:1},{unique:true,collation:{locale:"en",strength:2}})
+
+module.exports=mongoose.model("Category",categorySchema)

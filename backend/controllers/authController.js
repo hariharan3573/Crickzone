@@ -1,13 +1,18 @@
+const HTTP_STATUS = require("../constants/httpStatus");
+const RESPONSE_MESSAGES = require("../constants/responseMessages");
 const authservice=require("../services/authService")
+const googleService = require("../services/googleService");
+const facebookService = require("../services/facebookService");
 
 async function signup(req,res){
     const {name,email,password}=req.body;
 
-    const user= await authservice.signup(name,email,password)
+    const result= await authservice.signup(name,email,password)
 
-    res.status(201).json({
+    res.status(HTTP_STATUS.CREATED).json({
         success:true,
-        message:"otp sent to email"
+        message:RESPONSE_MESSAGES.OTP_SENT,
+        expiresAt: result.expiresAt
     })
 }
 
@@ -16,10 +21,43 @@ async function login(req,res){
 
     const user= await authservice.login(email,password,req.session)
 
-    res.status(201).json({
+    res.status(HTTP_STATUS.OK).json({
         success:true,
-        message:"login successfully"
+        message:RESPONSE_MESSAGES.LOGIN_SUCCESS
     })
+}
+
+async function googleLogin(req,res,next){
+    try{
+        const {token}=req.body;
+
+        const user=await googleService.googleLogin(token,req.session);
+
+        res.status(HTTP_STATUS.OK).json({success:true,message:RESPONSE_MESSAGES.LOGIN_SUCCESS});
+    }catch(error){
+        next(error)
+    }
+}
+
+async function facebookLogin(req, res, next) {
+
+    try {
+
+        const { token } = req.body;
+
+        await facebookService.facebookLogin(
+            token,
+            req.session
+        );
+
+        res.status(HTTP_STATUS.OK).json({
+            success: true,
+            message: RESPONSE_MESSAGES.LOGIN_SUCCESS
+        });
+
+    } catch (error) {
+        next(error);
+    }
 }
 
 async function verifyOtp(req,res){
@@ -28,16 +66,16 @@ async function verifyOtp(req,res){
     await authservice.verifyOtp(email,otp,purpose,req.session);
 
     if (purpose === "signup") {
-        return res.status(200).json({
+        return res.status(HTTP_STATUS.OK).json({
             success: true,
-            message: "Account is created successfully"
+            message: RESPONSE_MESSAGES.SIGNUP_SUCCESS
         });
     }
 
     if (purpose === "forgot_password") {
-        return res.status(200).json({
+        return res.status(HTTP_STATUS.OK).json({
             success: true,
-            message: "OTP verified successfully"
+            message:RESPONSE_MESSAGES.OTP_VERIFIED
         });
     }
 }
@@ -46,18 +84,18 @@ async function resendOtp(req,res){
 
     const {email,purpose}=req.body;
 
-    await authservice.resendOtp(email,purpose);
+    const result =await authservice.resendOtp(email,purpose);
 
-    res.status(200).json({success:true,message:"new otp sent to email"});
+    res.status(HTTP_STATUS.OK).json({success:true,message:RESPONSE_MESSAGES.OTP_SENT,expiresAt:result.expiresAt});
 }
 
 async function forgotpassword(req,res){
 
     const {email}=req.body;
 
-    await authservice.forgotpassword(email)
+    const result=await authservice.forgotpassword(email)
 
-    res.status(200).json({success:true,message:"otp sent to email"});
+    res.status(HTTP_STATUS.OK).json({success:true,message:RESPONSE_MESSAGES.OTP_SENT,expiresAt: result.expiresAt});
 }
 
 async function resetpassword(req,res){
@@ -66,18 +104,20 @@ async function resetpassword(req,res){
 
     await authservice.resetpassword(newpassword,confirmNewpassword,req.session)
 
-    res.status(200).json({success:true,message:"password updated successfully"});
+    res.status(HTTP_STATUS.OK).json({success:true,message:RESPONSE_MESSAGES.PASSWORD_UPDATED});
 };
 
 
 async function logout(req,res){
     req.session.destroy((err)=>{
         if(err){
-            return res.status(500).json({sucess:false,message:"logout failed"});
+            return res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({sucess:false,message:RESPONSE_MESSAGES.LOGOUT_FAILED});
         }
 
-        res.status(200).json({success:true,message:"logout successfully"});
+        res.clearCookie("connect.sid");
+
+        res.status(HTTP_STATUS.OK).json({success:true,message:RESPONSE_MESSAGES.LOGOUT_SUCCESS});
     })
 }
 
-module.exports={signup,login,verifyOtp,resendOtp,forgotpassword,resetpassword,logout};
+module.exports={signup,login,googleLogin,facebookLogin,verifyOtp,resendOtp,forgotpassword,resetpassword,logout};

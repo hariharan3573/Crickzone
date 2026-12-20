@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dashboard | Crickzone</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/admin-dashboard.css"
+    >
+
+    <link rel="stylesheet" href="/css/popup.css">
+
+</head>
+
+
+<body data-auth-role="admin">
+
+<div class="admin-layout">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="admin-sidebar">
+
+        <div class="sidebar-brand">
+
+            <h1>CRICKZONE</h1>
+
+            <p>ADMIN PANEL</p>
+
+        </div>
+
+
+        <nav class="sidebar-navigation">
+
+            <a
+                href="/admin/dashboard"
+                class="sidebar-link active"
+            >
+                <span class="sidebar-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+
+            <a
+                href="/admin/products"
+                class="sidebar-link"
+            >
+                <span class="sidebar-icon">▣</span>
+                <span>Products</span>
+            </a>
+
+
+            <a href="/admin/categories"class="sidebar-link">
+                <span class="sidebar-icon">△</span>
+                <span>Categories</span>
+            </a>
+
+
+            <a
+                href="/admin/orders"
+                class="sidebar-link"
+            >
+                <span class="sidebar-icon">🛒</span>
+                <span>Orders</span>
+            </a>
+
+
+            <a
+                href="/admin/customers"
+                class="sidebar-link"
+            >
+                <span class="sidebar-icon">♟</span>
+                <span>Customers</span>
+            </a>
+
+
+            <a
+                href="/admin/brands"
+                class="sidebar-link"
+            >
+                <span class="sidebar-icon">✥</span>
+                <span>Brand Management</span>
+            </a>
+
+
+            <a
+                href="/admin/formats"
+                class="sidebar-link"
+            >
+                <span class="sidebar-icon">◇</span>
+                <span>Format Management</span>
+            </a>
+
+
+            <a
+                href="/admin/coupons"
+                class="sidebar-link"
+            >
+                <span class="sidebar-icon">▣</span>
+                <span>Coupon Management</span>
+            </a>
+
+
+            <a
+                href="/admin/offers"
+                class="sidebar-link"
+            >
+                <span class="sidebar-icon">◇</span>
+                <span>Offer Management</span>
+            </a>
+
+
+            <a
+                href="/admin/payment-methods"
+                class="sidebar-link"
+            >
+                <span class="sidebar-icon">▤</span>
+                <span>Payment Methods</span>
+            </a>
+
+
+            <a
+                href="/admin/sales-report"
+                class="sidebar-link"
+            >
+                <span class="sidebar-icon">▥</span>
+                <span>Sales Report</span>
+            </a>
+
+
+            <a
+                href="/admin/profile"
+                class="sidebar-link"
+            >
+                <span class="sidebar-icon">◯</span>
+                <span>Profile</span>
+            </a>
+
+        </nav>
+
+
+        <button
+            type="button"
+            id="logoutButton"
+            class="logout-button"
+        >
+            <span>↪</span>
+            Logout
+        </button>
+
+    </aside>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="admin-main">
+
+
+        <!-- ================= HEADER ================= -->
+
+        <header class="admin-header">
+
+            <h2>DASHBOARD</h2>
+
+
+            <div class="admin-user">
+
+                <span>Admin</span>
+
+                <div class="admin-avatar">
+                    ◉
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <section class="dashboard-content">
+
+
+            <div class="dashboard-introduction">
+
+                <h2>DASHBOARD</h2>
+
+                <p>
+                    Overview of your Crickzone store.
+                </p>
+
+            </div>
+
+
+
+            <!-- ================= SUMMARY CARDS ================= -->
+
+            <section class="summary-cards">
+
+
+                <!-- PRODUCTS -->
+
+                <button
+                    type="button"
+                    class="summary-card summary-card-clickable"
+                    data-section="products"
+                    id="productsCard"
+                >
+
+                    <div class="summary-card-top">
+
+                        <span class="summary-icon">
+                            ▣
+                        </span>
+
+                        <span class="summary-label">
+                            Total
+                        </span>
+
+                    </div>
+
+
+                    <h3 id="totalProducts">
+                        -
+                    </h3>
+
+
+                    <p>
+                        Total Products
+                    </p>
+
+                </button>
+
+
+
+                <!-- ORDERS -->
+
+                <button
+                    type="button"
+                    class="summary-card summary-card-clickable"
+                    data-section="orders"
+                    id="ordersCard"
+                >
+
+                    <div class="summary-card-top">
+
+                        <span class="summary-icon">
+                            🛒
+                        </span>
+
+                        <span class="summary-label">
+                            Total
+                        </span>
+
+                    </div>
+
+
+                    <h3 id="totalOrders">
+                        -
+                    </h3>
+
+
+                    <p>
+                        Total Orders
+                    </p>
+
+                </button>
+
+
+
+                <!-- CUSTOMERS -->
+
+                <button
+                    type="button"
+                    class="summary-card summary-card-clickable active"
+                    data-section="customers"
+                    id="customersCard"
+                >
+
+                    <div class="summary-card-top">
+
+                        <span class="summary-icon">
+                            ♟
+                        </span>
+
+                        <span class="summary-label">
+                            Total
+                        </span>
+
+                    </div>
+
+
+                    <h3 id="totalCustomers">
+                        -
+                    </h3>
+
+
+                    <p>
+                        Total Customers
+                    </p>
+
+                </button>
+
+
+
+                <!-- REVENUE -->
+
+                <button
+                    type="button"
+                    class="summary-card summary-card-clickable"
+                    data-section="revenue"
+                    id="revenueCard"
+                >
+
+                    <div class="summary-card-top">
+
+                        <span class="summary-icon">
+                            ₹
+                        </span>
+
+                        <span class="summary-label">
+                            Total
+                        </span>
+
+                    </div>
+
+
+                    <h3 id="totalRevenue">
+                        -
+                    </h3>
+
+
+                    <p>
+                        Revenue
+                    </p>
+
+                </button>
+
+
+            </section>
+
+
+
+            <!-- ================= DASHBOARD DATA SECTION ================= -->
+
+            <section
+                class="dashboard-data-section"
+                id="dashboardDataSection"
+            >
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2 id="dataSectionTitle">
+                            CUSTOMERS
+                        </h2>
+
+                        <p id="dataSectionDescription">
+                            Customer information.
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="/admin/customers"
+                        class="view-all-button"
+                        id="viewAllButton"
+                    >
+                        View All
+                    </a>
+
+                </div>
+
+
+
+                <!-- ================= CUSTOMER TABLE ================= -->
+
+                <div
+                    class="data-table-wrapper"
+                    id="customerTableContainer"
+                >
+
+                    <table class="data-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    CUSTOMER
+                                </th>
+
+                                <th>
+                                    EMAIL
+                                </th>
+
+                                <th>
+                                    STATUS
+                                </th>
+
+                                <th>
+                                    JOINED DATE
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="customerTableBody">
+
+                            <tr>
+
+                                <td
+                                    colspan="4"
+                                    class="empty-data"
+                                >
+                                    Loading customer data...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+
+                    </table>
+
+                </div>
+
+
+
+                <!-- ================= PAGINATION ================= -->
+
+                <div
+                    class="pagination-container"
+                    id="customerPagination"
+                >
+
+                    <button
+                        type="button"
+                        id="previousPageButton"
+                        class="pagination-button"
+                    >
+                        Previous
+                    </button>
+
+
+                    <span
+                        id="paginationInfo"
+                        class="pagination-info"
+                    >
+                        Page 1 of 1
+                    </span>
+
+
+                    <button
+                        type="button"
+                        id="nextPageButton"
+                        class="pagination-button"
+                    >
+                        Next
+                    </button>
+
+                </div>
+
+
+
+                <!-- ================= OTHER DATA MESSAGE ================= -->
+
+                <div
+                    class="section-message"
+                    id="sectionMessage"
+                >
+
+                    No data available.
+
+                </div>
+
+
+            </section>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<%- include("popup") %>
+
+<script src="/js/session-guard.js" defer></script>
+<script src="/js/popup.js"></script>
+<script src="/js/admin-dashboard.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | CRICKZONE</title>
+
+    <link rel="stylesheet" href="/css/checkout.css">
+    <link rel="stylesheet" href="/css/popup.css">
+    <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+>
+</head>
+
+<body>
+    <header class="checkout-header">
+        <div class="checkout-header-container">
+            <a href="/" class="checkout-logo">CRICKZONE</a>
+
+            <nav class="checkout-navigation" aria-label="Main navigation">
+                <a href="/shop">SHOP</a>
+                <a href="/faq">FAQ</a>
+                <a href="/contact">CONTACT US</a>
+            </nav>
+
+<div class="checkout-header-actions">
+
+    <a href="/wallet" aria-label="Wallet">
+        <i class="bi bi-wallet2"></i>
+    </a>
+
+    <details class="profile-menu">
+        <summary aria-label="Profile menu">
+            <i class="bi bi-person"></i>
+        </summary>
+
+        <div class="profile-dropdown">
+            <a href="/profile">My Profile</a>
+            <a href="/my-orders">My Orders</a>
+        </div>
+    </details>
+
+    <a href="/wishlist" aria-label="Wishlist">
+        <i class="bi bi-heart"></i>
+    </a>
+
+    <a href="/cart" class="checkout-cart-link" aria-label="Cart">
+        <i class="bi bi-cart3"></i>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+    </a>
+
+</div>
+        </div>
+    </header>
+
+    <main class="checkout-main">
+        <section class="checkout-heading">
+<div class="checkout-breadcrumb">
+    <a href="/">HOME</a>
+    <span>›</span>
+    <a href="/cart" id="checkoutBreadcrumbPreviousLink">CART</a>
+    <span>›</span>
+    <span id="checkoutBreadcrumbCurrent">CHECKOUT</span>
+</div>
+
+   <h1 id="checkoutTitle">CHECKOUT</h1>
+           <p id="checkoutDescription">Confirm your delivery address and review your order.</p>
+        </section>
+
+        <div id="checkoutStatus" class="checkout-status" role="status" aria-live="polite"></div>
+
+        <section id="emptyCheckoutSection" class="empty-checkout-section" hidden>
+            <div class="empty-checkout-icon" aria-hidden="true">🛒</div>
+            <h2>YOUR CART IS EMPTY</h2>
+            <p>Add cricket equipment to your cart before proceeding to checkout.</p>
+            <a href="/shop" class="primary-link-button">CONTINUE SHOPPING</a>
+        </section>
+
+        <section id="checkoutContent" class="checkout-layout" hidden>
+            <div class="checkout-left-column">
+
+                <!-- Delivery addresses -->
+               <section class="checkout-panel address-panel" id="deliveryAddressPanel">
+<div class="panel-heading">
+    <div>
+        <span class="section-step"></span>
+        <h2>DELIVERY ADDRESS</h2>
+       <p id="deliveryAddressDescription">Select where you want your order delivered.</p>
+    </div>
+</div>
+
+                   <div id="checkoutAddressMessage" class="section-message" role="status" aria-live="polite"></div>
+
+                    <div id="addressList" class="address-list">
+                        <!-- Address cards are rendered by checkout.js -->
+                    </div>
+
+<div id="noAddressMessage" class="empty-section-message" hidden>
+    <p>You haven't saved a delivery address yet.</p>
+    <p>Add an address to continue with checkout.</p>
+</div>
+
+<div class="address-actions" id="addressActions">
+    <button type="button" id="addAddressBtn" class="secondary-button">
+        + ADD NEW ADDRESS
+    </button>
+</div>
+                </section>
+
+
+<!-- Payment method -->
+<section class="checkout-panel payment-panel" id="paymentPanel">
+    <div class="panel-heading">
+        <div>
+            <span class="section-step"></span>
+            <h2>PAYMENT METHOD</h2>
+            <p>Choose how you want to pay for this order.</p>
+        </div>
+    </div>
+
+    <div class="payment-options" role="radiogroup" aria-label="Choose a payment method">
+
+        <!-- Cash on Delivery -->
+        <label class="payment-option">
+            <input
+                type="radio"
+                name="paymentMethod"
+                value="COD"
+                checked
+            >
+
+            <span class="payment-radio-indicator" aria-hidden="true"></span>
+
+            <span class="payment-option-content">
+                <strong>Cash on Delivery (COD)</strong>
+                <small>Pay when your order is delivered.</small>
+            </span>
+
+            <span class="payment-tag">AVAILABLE</span>
+        </label>
+
+        <!-- Razorpay -->
+        <label class="payment-option">
+            <input
+                type="radio"
+                name="paymentMethod"
+                value="RAZORPAY"
+            >
+
+            <span class="payment-radio-indicator" aria-hidden="true"></span>
+
+            <span class="payment-option-content">
+                <strong>Online Payment</strong>
+                <small>Pay securely using UPI, Debit Card or Credit Card.</small>
+                <span class="razorpay-method-note">
+                    Secure payment powered by Razorpay.
+                </span>
+            </span>
+
+            <span class="razorpay-brand">Razorpay</span>
+        </label>
+
+    </div>
+</section>
+
+            </div>
+
+            <!-- Order summary -->
+            <aside class="checkout-panel order-summary">
+                <div class="summary-heading">
+                    <h2>ORDER SUMMARY</h2>
+                    <span id="summaryItemCount">0 ITEMS</span>
+                </div>
+
+                <div id="checkoutItems" class="checkout-items">
+                    <!-- Cart products are rendered by checkout.js -->
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="checkoutSubtotal">₹0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping Fee</span>
+                    <strong id="checkoutShipping">₹0</strong>
+                </div>
+
+                <div class="summary-row discount-row" id="discountRow" hidden>
+                    <span>Discount</span>
+                    <strong id="checkoutDiscount">- ₹0</strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-total">
+                    <span>TOTAL</span>
+                    <strong id="checkoutTotal">₹0</strong>
+                </div>
+
+                <p class="price-note">
+                    
+                </p>
+
+                <button type="button" id="placeOrderBtn" class="place-order-button" disabled>
+                    PLACE ORDER
+                </button>
+
+          <a href="/cart" class="back-to-cart-link" id="backToCartLink">← BACK TO CART</a>
+
+                <div class="checkout-security-note">
+                    <span></span>
+                    <span></span>
+                </div>
+            </aside>
+        </section>
+
+
+<!-- ADDRESS MODAL -->
+<div id="addressModal" class="address-modal" hidden>
+    <div class="address-modal-box">
+
+        <div class="address-modal-header">
+            <h2 id="addressModalTitle">ADD NEW ADDRESS</h2>
+            <button type="button" id="closeAddressModal" class="modal-close-btn" aria-label="Close">
+                &times;
+            </button>
+        </div>
+
+        <form id="addressForm">
+
+            <div class="address-form-group">
+                <label for="fullName">FULL NAME</label>
+                <input type="text" id="fullName" placeholder="Enter full name">
+                <div id="fullNameError" class="address-error"></div>
+            </div>
+
+            <div class="address-form-group">
+                <label for="phone">PHONE NUMBER</label>
+                <div class="phone-input">
+                    <span>+91</span>
+                    <input type="tel" id="phone" maxlength="10" placeholder="98765 43210">
+                </div>
+                <div id="phoneError" class="address-error"></div>
+            </div>
+
+            <div class="address-form-group">
+                <label for="addressLine1">ADDRESS LINE 1</label>
+                <input type="text" id="addressLine1" placeholder="House No, Building, Street Area">
+                <div id="addressLine1Error" class="address-error"></div>
+            </div>
+
+            <div class="address-form-group">
+                <label for="addressLine2">ADDRESS LINE 2</label>
+                <input type="text" id="addressLine2" placeholder="Additional address details">
+                <div id="addressLine2Error" class="address-error"></div>
+            </div>
+
+            <div class="address-row">
+                <div class="address-form-group">
+                    <label for="city">CITY</label>
+                    <input type="text" id="city" placeholder="Chennai">
+                    <div id="cityError" class="address-error"></div>
+                </div>
+
+                <div class="address-form-group">
+                    <label for="state">STATE</label>
+                    <select id="state">
+                        <option value="">Select State</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <div id="stateError" class="address-error"></div>
+                </div>
+            </div>
+
+            <div class="address-row">
+                <div class="address-form-group">
+                    <label for="pincode">PINCODE</label>
+                    <input type="text" id="pincode" maxlength="6" placeholder="600001">
+                    <div id="pincodeError" class="address-error"></div>
+                </div>
+
+                <div class="address-form-group">
+                    <label for="landmark">LANDMARK</label>
+                    <input type="text" id="landmark" placeholder="Nearby landmark">
+                    <div id="landmarkError" class="address-error"></div>
+                </div>
+            </div>
+
+            <div class="address-form-group">
+                <label>ADDRESS TYPE</label>
+
+                <div class="address-type-options">
+                    <button type="button" class="address-type-btn active" data-type="home">Home</button>
+                    <button type="button" class="address-type-btn" data-type="office">Office</button>
+                    <button type="button" class="address-type-btn" data-type="other">Other</button>
+                </div>
+
+                <input type="hidden" id="addressType" value="home">
+                <div id="addressTypeError" class="address-error"></div>
+            </div>
+
+            <div class="default-address-field">
+                <input type="checkbox" id="isDefault">
+                <label for="isDefault">Set as default address</label>
+            </div>
+
+            <div class="address-modal-actions">
+                <button type="button" id="cancelAddressBtn" class="modal-cancel-btn">
+                    CANCEL
+                </button>
+
+                <button type="submit" id="submitAddressBtn" class="modal-save-btn">
+                    SAVE ADDRESS
+                </button>
+            </div>
+
+            <div id="addressMessage" class="address-message" role="status" aria-live="polite"></div>
+
+        </form>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="checkout-footer">
+        <div class="checkout-footer-container">
+
+            <div class="footer-about">
+                <h3>CRICKZONE</h3>
+                <p>
+                    Redefining the premium cricket retail experience.
+                    Providing elite performance gear to players who demand the best.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>CUSTOMER SERVICE</h3>
+                <a href="/faq">FAQ</a>
+                <a href="#">Shipping Info</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms &amp; Conditions</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>CONTACT</h3>
+                <p>123 Cricket Plaza, Sports City, IN 400001</p>
+                <p>+91 1800 234 5678</p>
+                <p>support@crickzone.com</p>
+            </div>
+
+        </div>
+
+        <div class="checkout-footer-bottom">
+            <p>© 2024 CRICKZONE. All Rights Reserved.</p>
+
+            <div class="footer-payment-methods">
+                <span>CASH ON DELIVERY (COD)</span>
+            </div>
+        </div>
+    </footer>
+
+    <%- include("popup") %>
+
+    <script src="/js/popup.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="/js/checkout.js" defer></script>
+</body>
+</html>

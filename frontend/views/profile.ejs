@@ -30,6 +30,8 @@
         href="/css/profile.css"
     >
 
+    <link rel="stylesheet" href="/css/popup.css">
+
 </head>
 
 
@@ -85,35 +87,39 @@
             </div>
 
 
-            <div class="header-icons">
 
-                <a href="#" title="Orders">
-                    <i class="bi bi-bag"></i>
-                </a>
+<div class="header-icons">
 
-                <a href="/profile" title="Profile">
-                    <i class="bi bi-person-fill"></i>
-                </a>
+    <!-- Wallet -->
+    <a href="/wallet" aria-label="Wallet">
+        <i class="bi bi-wallet2"></i>
+    </a>
 
-                <a href="#" title="Wishlist">
-                    <i class="bi bi-heart"></i>
-                </a>
+    <!-- Profile -->
+    <details class="profile-menu">
+        <summary class="active" aria-label="Profile menu">
+            <i class="bi bi-person"></i>
+        </summary>
 
-                <a
-                    href="#"
-                    class="cart-icon"
-                    title="Cart"
-                >
+        <div class="profile-dropdown">
+            <a href="/profile">My Profile</a>
+            <a href="/my-orders">My Orders</a>
+        </div>
+    </details>
 
-                    <i class="bi bi-cart3"></i>
+    <!-- Wishlist -->
+    <a href="/wishlist" aria-label="Wishlist">
+        <i class="bi bi-heart"></i>
+    </a>
 
-                    <span>
-                        2
-                    </span>
+    <!-- Cart -->
+    <a href="/cart" class="cart-icon" aria-label="Cart">
+        <i class="bi bi-cart3"></i>
+        <span class="profile-cart-count">0</span>
+    </a>
 
-                </a>
+</div>
 
-            </div>
 
         </div>
 
@@ -182,24 +188,39 @@
             <!-- Profile Image Card -->
 
             <div class="profile-user-card">
+<div class="profile-photo-wrapper">
+    <div class="profile-photo">
+        <img id="profileImage" src="" alt="Profile image">
+        <span id="profileInitial"></span>
+    </div>
 
-                <div class="profile-photo-wrapper">
+    <div class="photo-action-buttons">
 
-                    <div class="profile-photo">
+        <button
+            type="button"
+            class="photo-edit-btn"
+            id="profileImageButton"
+            title="Change profile image">
+            <i class="bi bi-pencil"></i>
+        </button>
 
-                        <span id="profileInitial">
-                        </span>
+        <button
+            type="button"
+            class="photo-delete-btn"
+            id="profileImageDeleteButton"
+            title="Delete profile image"
+            hidden>
+            <i class="bi bi-trash"></i>
+        </button>
 
-                    </div>
+    </div>
 
-                    <button
-                        type="button"
-                        class="photo-edit-btn"
-                    >
-                        <i class="bi bi-pencil"></i>
-                    </button>
-
-                </div>
+    <input
+        type="file"
+        id="profileImageInput"
+        accept="image/jpeg,image/png,image/webp"
+        hidden>
+</div>
 
 
                 <h3 id="profileCardName">
@@ -313,15 +334,16 @@
 
     </div>
 
-</div>
+        </div>
+
+    </section>
 
 
+    <!-- =========================
+         ADDRESSES
+         ========================= -->
 
-        <!-- =========================
-             ADDRESSES
-             ========================= -->
-
-        <section class="addresses-card">
+    <section class="addresses-card">
 
 
             <div class="addresses-header">
@@ -355,21 +377,16 @@
 
             </div>
 
+                    <div
+            id="addressList"
+            class="address-list"
+        >
 
-            <!-- Address List -->
+            <p class="address-loading">
+                Loading addresses...
+            </p>
 
-            <div
-                id="addressList"
-                class="address-list"
-            >
-
-                <p class="address-loading">
-                    Loading addresses...
-                </p>
-
-            </div>
-
-        </section>
+        </div>
 
 
         <!-- Profile Error -->
@@ -380,6 +397,14 @@
         ></div>
 
     </div>
+
+        <!-- Logout -->
+    <button
+        type="button"
+        id="logoutBtn"
+    >
+        LOGOUT
+    </button>
 
 </main>
 
@@ -869,8 +894,11 @@
 </div>
 
 
-
+<script src="/js/auth-page.js"></script>
+<script src="/js/popup.js"></script>
 <script src="/js/profile.js"></script>
+
+<%- include("popup") %>
 
 </body>
 

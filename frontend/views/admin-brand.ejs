@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brands | CRICKZONE Admin</title>
+
+    <link rel="stylesheet" href="/css/admin-category.css">
+    <link rel="stylesheet" href="/css/admin-brand.css">
+    <script src="/js/admin-brand.js" defer></script>
+</head>
+<body>
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <h2>CRICKZONE</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav class="sidebar-navigation" aria-label="Admin navigation">
+            <a href="/admin/dashboard" class="sidebar-link">
+                <span class="sidebar-icon">▦</span><span>Dashboard</span>
+            </a>
+            <a href="/admin/products" class="sidebar-link">
+                <span class="sidebar-icon">▣</span><span>Products</span>
+            </a>
+            <a href="/admin/categories" class="sidebar-link">
+                <span class="sidebar-icon">♙</span><span>Categories</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">🛒</span><span>Orders</span>
+            </a>
+            <a href="/admin/customers" class="sidebar-link">
+                <span class="sidebar-icon">♧</span><span>Customers</span>
+            </a>
+            <a href="/admin/brands" class="sidebar-link active" aria-current="page">
+                <span class="sidebar-icon">◇</span><span>Brand Management</span>
+            </a>
+            <a href="/admin/formats" class="sidebar-link">
+                <span class="sidebar-icon">⌁</span><span>Format Management</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">▤</span><span>Coupon Management</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">◇</span><span>Offer Management</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">▣</span><span>Payment Methods</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">▥</span><span>Sales Report</span>
+            </a>
+            <a href="/admin/profile" class="sidebar-link">
+                <span class="sidebar-icon">♙</span><span>Profile</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="/admin/logout" class="sidebar-link">
+                <span class="sidebar-icon">⇥</span><span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="admin-main">
+        <header class="admin-topbar">
+            <h3>BRANDS</h3>
+            <div class="admin-account">
+                <span>Admin</span>
+                <div class="admin-avatar" aria-label="Admin profile">♙</div>
+            </div>
+        </header>
+
+        <main class="brand-page">
+
+            <section class="brand-heading">
+                <div>
+                    <h1>Brand Management</h1>
+                    <p>View and manage cricket equipment brands.</p>
+                </div>
+                <button type="button" id="add-brand-btn" class="brand-add-btn">
+                    ＋ Add Brand
+                </button>
+            </section>
+
+            <!-- Add / Edit Brand -->
+            <section id="brand-form-section" class="category-form-section" hidden>
+                <div class="category-form-heading">
+                    <div>
+                        <h2 id="brand-form-title">Add Brand</h2>
+                        <p>Manage brand information and logo.</p>
+                    </div>
+                    <button type="button" id="cancel-brand-btn" class="category-cancel-btn">
+                        Cancel
+                    </button>
+                </div>
+
+                <form id="brand-form" enctype="multipart/form-data" novalidate>
+                    <div id="brand-form-message"
+                         class="category-form-message"
+                         role="alert"
+                         hidden></div>
+
+                    <div class="category-form-grid">
+                        <div class="category-form-group">
+                            <label for="brand-name">Brand Name *</label>
+                            <input
+                                type="text"
+                                id="brand-name"
+                                name="name"
+                                placeholder="Enter brand name"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="category-form-group" id="brand-status-group">
+                            <label for="brand-status">Status</label>
+                            <select id="brand-status" name="isActive">
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="category-form-group">
+                        <label for="brand-logo">Brand Logo *</label>
+                        <input
+                            type="file"
+                            id="brand-logo"
+                            name="logo"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+                        <small>JPG, PNG or WEBP. Maximum size: 5 MB.</small>
+                    </div>
+
+                    <div id="brand-logo-preview-wrapper"
+                         class="category-image-preview-wrapper"
+                         hidden>
+                        <img id="brand-logo-preview" alt="Brand logo preview">
+                    </div>
+
+                    <div class="category-form-actions">
+                        <button type="submit" id="save-brand-btn" class="category-save-btn">
+                            Save Brand
+                        </button>
+                        <button type="button" id="reset-brand-btn" class="category-cancel-btn">
+                            Reset
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Search and status filter -->
+            <section class="brand-filter-row" aria-label="Search brands">
+                <form id="brand-search-form" class="brand-search-form" role="search">
+                    <label for="brand-search-input">Search brands</label>
+
+                    <div class="brand-search-group">
+                        <div class="brand-search-box">
+                            <input
+                                type="text"
+                                id="brand-search-input"
+                                placeholder="Enter brand name"
+                                autocomplete="off"
+                            >
+                            <button
+                                type="button"
+                                id="brand-search-clear"
+                                class="brand-search-clear"
+                                aria-label="Clear search"
+                                hidden
+                            >✕</button>
+                        </div>
+
+                        <select id="brand-status-filter"
+                                class="brand-status-filter"
+                                aria-label="Filter by status">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+
+                        <button type="submit" id="brand-search-btn" class="brand-search-btn">
+                            Search
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <p id="brand-loading" class="category-message" role="status" hidden>
+                Loading brands...
+            </p>
+
+            <div id="brand-error" class="category-message error-message" role="alert" hidden></div>
+
+            <div id="brand-empty" class="category-message empty-message" hidden>
+                <h2>No brands found</h2>
+                <p>Try another search, or add a brand.</p>
+            </div>
+
+            <!-- Brand table: rows are rendered from backend data -->
+            <section class="category-table-card" aria-label="Brand table">
+                <div class="table-scroll-wrapper">
+                    <table class="category-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Logo</th>
+                                <th scope="col">Brand Name</th>
+                                <th scope="col">Products</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="brand-table-body" aria-live="polite"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="brand-table-footer">
+                <p id="brand-count"></p>
+                <nav id="brand-pagination"
+                     class="category-pagination"
+                     aria-label="Brand pagination"></nav>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- View Brand Details -->
+<div id="brand-view-modal" class="modal-backdrop" hidden>
+    <section class="dialog-card brand-view-dialog"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="brand-view-title">
+
+        <p class="dialog-eyebrow">BRAND DETAILS</p>
+        <h2 id="brand-view-title">Brand Details</h2>
+
+        <div id="view-brand-logo" class="brand-view-logo"></div>
+
+        <dl class="brand-view-list">
+            <div><dt>Name</dt><dd id="view-brand-name"></dd></div>
+            <div><dt>Status</dt><dd id="view-brand-status"></dd></div>
+            <div><dt>Products</dt><dd id="view-brand-products"></dd></div>
+            <div><dt>Deleted</dt><dd id="view-brand-deleted"></dd></div>
+        </dl>
+
+        <div class="dialog-actions">
+            <button type="button"
+                    class="category-cancel-btn"
+                    data-close-modal="brand-view-modal">
+                Close
+            </button>
+        </div>
+    </section>
+</div>
+
+<!-- Delete confirmation: deletion must never happen immediately -->
+<div id="brand-delete-modal" class="modal-backdrop" hidden>
+    <section class="dialog-card"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="brand-delete-title">
+
+        <p class="dialog-eyebrow">CONFIRM ACTION</p>
+        <h2 id="brand-delete-title">Delete Brand?</h2>
+
+        <p>
+            Are you sure you want to delete
+            <strong id="brand-delete-name"></strong>?
+            The brand will be marked inactive and can be restored later.
+        </p>
+
+        <div id="brand-delete-message" class="category-form-message" role="alert" hidden></div>
+
+        <div class="dialog-actions">
+            <button type="button"
+                    id="cancel-brand-delete-btn"
+                    class="category-cancel-btn">
+                Cancel
+            </button>
+            <button type="button"
+                    id="confirm-brand-delete-btn"
+                    class="table-action-btn delete-btn">
+                Delete Brand
+            </button>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>

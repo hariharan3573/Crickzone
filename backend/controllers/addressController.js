@@ -1,4 +1,6 @@
+const HTTP_STATUS = require("../constants/httpStatus");
 const addressService=require("../services/addressService");
+const RESPONSE_MESSAGES = require("../constants/responseMessages");
 
 async function getAddresses(req,res,next){
     try{
@@ -6,7 +8,7 @@ async function getAddresses(req,res,next){
 
         const addresses=await addressService.getAddresses(userId);
 
-        res.status(200).json({success:true,addresses});
+        res.status(HTTP_STATUS.OK).json({success:true,addresses});
 
     }catch(error){
         next(error);
@@ -20,7 +22,7 @@ async function addAddress(req,res,next){
 
         const address=await addressService.addAddress(userId,data);
 
-        res.status(201).json({success:true,message:"address added successfully",address});
+        res.status(HTTP_STATUS.CREATED).json({success:true,message:RESPONSE_MESSAGES.ADDRESS_UPDATED,address});
     }catch(error){
         next(error)
     }
@@ -34,7 +36,7 @@ async function updateAddress(req,res,next){
 
         const address=await addressService.updateAddress(userId,addressId,data);
 
-        res.status(200).json({success:true,message:"address update successfully",address});
+        res.status(HTTP_STATUS.OK).json({success:true,message:RESPONSE_MESSAGES.ADDRESS_UPDATED,address});
     }catch(error){
         next(error);
     }
@@ -42,12 +44,12 @@ async function updateAddress(req,res,next){
 
 async function deleteAddress(req,res,next){
     try{
-        const {userId}=req.session.userId;
+        const {userId}=req.session;
         const addressId=req.params.id;
 
         await addressService.deleteAddress(userId,addressId);
 
-        res.status(200).json({success:true,message:"address deleted successfully"});
+        res.status(HTTP_STATUS.OK).json({success:true,message:RESPONSE_MESSAGES.ADDRESS_DELETED});
     }catch(error){
         next(error)
     }
@@ -60,7 +62,7 @@ async function setDefaultAddress(req,res,next){
 
         const address=await addressService.setDefaultAddress(userId,addressId);
 
-        res.status(200).json({success:true,message:"default address updated successfully",address});
+        res.status(HTTP_STATUS.OK).json({success:true,message:RESPONSE_MESSAGES.DEFAULT_ADDRESS_UPDATED,address});
     }catch(error){
         next(error);
     }

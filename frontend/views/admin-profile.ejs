@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Profile | Crickzone</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/admin-profile.css"
+    >
+    <link rel="stylesheet" href="/css/popup.css">
+
+</head>
+
+
+<body >
+
+<div class="admin-layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="admin-sidebar">
+
+        <div class="sidebar-brand">
+
+            <h1>CRICKZONE</h1>
+
+            <p>ADMIN PANEL</p>
+
+        </div>
+
+
+        <nav class="sidebar-navigation">
+
+            <a href="/admin/dashboard" class="sidebar-link">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="/admin/products" class="sidebar-link">
+                <span>▣</span>
+                Products
+            </a>
+
+            <a href="/admin/categories" class="sidebar-link">
+                <span>△</span>
+                Categories
+            </a>
+
+            <a href="/admin/orders" class="sidebar-link">
+                <span>🛒</span>
+                Orders
+            </a>
+
+            <a href="/admin/customers" class="sidebar-link">
+                <span>♟</span>
+                Customers
+            </a>
+
+            <a href="/admin/sales-report" class="sidebar-link">
+                <span>▥</span>
+                Sales Report
+            </a>
+
+            <a href="/admin/brands" class="sidebar-link">
+                <span>✥</span>
+                Brand Management
+            </a>
+
+            <a href="/admin/formats" class="sidebar-link">
+                <span>◇</span>
+                Format Management
+            </a>
+
+            <a href="/admin/coupons" class="sidebar-link">
+                <span>▣</span>
+                Coupon Management
+            </a>
+
+            <a href="/admin/offers" class="sidebar-link">
+                <span>◇</span>
+                Offer Management
+            </a>
+
+            <a href="/admin/payment-methods" class="sidebar-link">
+                <span>▤</span>
+                Payment Methods
+            </a>
+
+            <a
+                href="/admin/profile"
+                class="sidebar-link active"
+            >
+                <span>♙</span>
+                Profile
+            </a>
+
+        </nav>
+
+
+        <button
+            type="button"
+            id="logoutButton"
+            class="logout-button"
+        >
+            ↪ Logout
+        </button>
+
+    </aside>
+
+
+
+    <!-- MAIN -->
+
+    <main class="admin-main">
+
+
+        <header class="admin-header">
+
+            <span>PROFILE</span>
+
+
+            <div class="admin-user">
+
+                <span>Admin</span>
+
+                <div class="admin-avatar">
+                    ◉
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <section class="profile-content">
+
+
+            <div class="page-heading">
+
+                <h1>PROFILE</h1>
+
+                <p>
+                    View your account details and update your password.
+                </p>
+
+            </div>
+
+
+
+            <!-- PROFILE INFORMATION -->
+
+<section class="profile-card">
+
+    <!-- PROFILE IMAGE -->
+
+    <div class="profile-image-section">
+
+        <div class="profile-image-container">
+
+            <img
+                id="profileImage"
+                src="/images/CrickZoneAdminProfileImage.svg"
+                alt="Admin profile"
+            >
+
+        </div>
+
+        <div class="profile-image-actions">
+
+            <input
+                type="file"
+                id="profileImageInput"
+                accept="image/jpeg,image/png,image/webp"
+                hidden
+            >
+
+            <button
+                type="button"
+                id="editProfileImageButton"
+                class="profile-image-button edit-image-button"
+            >
+                EDIT
+            </button>
+
+            <button
+                type="button"
+                id="deleteProfileImageButton"
+                class="profile-image-button delete-image-button"
+            >
+                DELETE
+            </button>
+
+        </div>
+
+        <small
+            id="profileImageMessage"
+            class="profile-image-message"
+        ></small>
+
+    </div>
+
+
+    <!-- PROFILE INFORMATION -->
+
+    <div class="profile-information">
+
+        <div class="profile-field">
+
+            <label>NAME</label>
+
+            <p id="adminName">
+                Loading...
+            </p>
+
+        </div>
+
+
+        <div class="profile-field">
+
+            <label>EMAIL ADDRESS</label>
+
+            <p id="adminEmail">
+                Loading...
+            </p>
+
+        </div>
+
+
+        <div class="profile-note">
+
+            <span>ⓘ</span>
+
+            <p>
+                Contact system administrator to change
+                name or email
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+            <!-- CHANGE PASSWORD -->
+
+            <section class="password-card">
+
+                <h2>CHANGE PASSWORD</h2>
+
+                <div class="password-divider"></div>
+
+
+                <form id="passwordForm">
+
+
+                    <div class="password-fields">
+
+
+                        <div class="password-field">
+
+                            <label for="currentPassword">
+                                CURRENT PASSWORD
+                            </label>
+
+                            <div class="password-input">
+
+                                <input
+                                    type="password"
+                                    id="currentPassword"
+                                    name="currentPassword"
+                                >
+
+                                <button
+                                    type="button"
+                                    class="toggle-password"
+                                    data-target="currentPassword"
+                                >
+                                    ◉
+                                </button>
+
+                            </div>
+
+                            <small
+                                class="field-error"
+                                id="currentPasswordError"
+                            ></small>
+
+                        </div>
+
+
+
+                        <div class="password-field">
+
+                            <label for="newPassword">
+                                NEW PASSWORD
+                            </label>
+
+                            <div class="password-input">
+
+                                <input
+                                    type="password"
+                                    id="newPassword"
+                                    name="newPassword"
+                                >
+
+                                <button
+                                    type="button"
+                                    class="toggle-password"
+                                    data-target="newPassword"
+                                >
+                                    ◉
+                                </button>
+
+                            </div>
+
+                            <small
+                                class="field-error"
+                                id="newPasswordError"
+                            ></small>
+
+                        </div>
+
+
+
+                        <div class="password-field">
+
+                            <label for="confirmPassword">
+                                CONFIRM NEW PASSWORD
+                            </label>
+
+                            <div class="password-input">
+
+                                <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    name="confirmPassword"
+                                >
+
+                                <button
+                                    type="button"
+                                    class="toggle-password"
+                                    data-target="confirmPassword"
+                                >
+                                    ◉
+                                </button>
+
+                            </div>
+
+                            <small
+                                class="field-error"
+                                id="confirmPasswordError"
+                            ></small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="password-action">
+
+                        <button
+                            type="submit"
+                            id="updatePasswordButton"
+                        >
+                            UPDATE PASSWORD
+                        </button>
+
+                    </div>
+
+
+                    <p
+                        id="passwordMessage"
+                        class="form-message"
+                    ></p>
+
+                </form>
+
+            </section>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+<%- include("popup") %>
+
+<script src="/js/popup.js"></script>
+<script src="/js/admin-profile.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+const mongoose=require("mongoose");
+
+
+const walletTransactionSchema=new mongoose.Schema({
+    walletId:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"wallet",
+        required:true
+    },
+    transactionId:{
+        type:String,
+        required:true,
+        unique:true
+    },
+    type:{
+        type:String,
+        enum:["Added","Spend","Refund-Return","Refund-Cancel"],
+        required:true
+    },
+    description:{
+        type:String,
+        required:true
+    },
+    amount:{
+        type:Number,
+        required:true,
+        min:0
+    },
+    balanceBefore:{
+        type:Number,
+        required:true,
+        min:0
+    },
+    balanceAfter:{
+        type:Number,
+        required:true,
+        min:0
+    },
+    paymentMethod:{
+        type:String,
+        default:null
+    },
+    orderId:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"order",
+        default:null
+    },
+    razorpayOrderId:{
+        type:String,
+        unique:true,
+        sparse:true
+    },
+    razorpayPaymentId:{
+        type:String,
+        unique:true,
+        sparse:true
+    },
+    createdAt:{
+        type:Date,
+        default:Date.now
+    }
+})
+
+module.exports=mongoose.model("wallet_transaction",walletTransactionSchema)

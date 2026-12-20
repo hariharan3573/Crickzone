@@ -7,6 +7,12 @@
     <title>Login - CRICKZONE</title>
 
     <link rel="stylesheet" href="/css/login.css">
+
+    <script
+        src="https://accounts.google.com/gsi/client"
+        async
+        defer>
+    </script>
 </head>
 
 <body>
@@ -22,11 +28,14 @@
                 <p>WELCOME BACK TO CRICKZONE</p>
             </div>
 
-            <form id="loginForm">
+
+            <form id="loginForm" novalidate>
 
                 <div class="form-group">
 
-                    <label for="email">EMAIL ADDRESS</label>
+                    <label for="email">
+                        EMAIL ADDRESS
+                    </label>
 
                     <input
                         type="email"
@@ -36,14 +45,19 @@
                         autocomplete="email"
                     >
 
-                    <small id="emailError" class="error-message"></small>
+                    <small
+                        id="emailError"
+                        class="error-message">
+                    </small>
 
                 </div>
 
 
                 <div class="form-group">
 
-                    <label for="password">PASSWORD</label>
+                    <label for="password">
+                        PASSWORD
+                    </label>
 
                     <div class="password-wrapper">
 
@@ -58,42 +72,65 @@
                         <button
                             type="button"
                             id="passwordToggle"
-                            aria-label="Show password"
-                        >
+                            aria-label="Show password">
                             👁
                         </button>
 
                     </div>
 
-                    <small id="passwordError" class="error-message"></small>
+                    <small
+                        id="passwordError"
+                        class="error-message">
+                    </small>
 
                 </div>
 
 
                 <div class="forgot-password">
 
-                    <a href="/forgot-password">
+                    <a href="/forgot-password?new=1">
                         Forgot Password?
                     </a>
 
                 </div>
 
 
-                <p id="loginError" class="server-error"></p>
+                <p
+                    id="loginError"
+                    class="server-error">
+                </p>
 
 
-                <button type="submit" id="loginButton">
+                <button
+                    type="submit"
+                    id="loginButton">
                     LOGIN
                 </button>
 
             </form>
 
 
+            <div class="google-login">
+
+                <div id="googleButton"></div>
+
+            </div>
+
+
+            <!-- <button
+                type="button"
+                id="facebookButton">
+                Continue with Facebook
+            </button> -->
+
+
             <div class="create-account">
 
                 <p>
                     New here?
-                    <a href="/signup">Create Account</a>
+                    <a href="/signup">
+                        Create Account
+                    </a>
                 </p>
 
             </div>
@@ -102,7 +139,25 @@
 
     </main>
 
+
+    <script>
+        const GOOGLE_CLIENT_ID =
+            "<%= process.env.GOOGLE_CLIENT_ID %>";
+
+        const FACEBOOK_APP_ID =
+            "<%= process.env.FACEBOOK_APP_ID %>";
+    </script>
+
+
     <script src="/js/login.js"></script>
+
+
+    <script
+        async
+        defer
+        crossorigin="anonymous"
+        src="https://connect.facebook.net/en_US/sdk.js">
+    </script>
 
 </body>
 </html>

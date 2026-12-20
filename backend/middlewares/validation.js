@@ -1,31 +1,31 @@
+const HTTP_STATUS = require("../constants/httpStatus");
+
 function signupvalidation(req,res,next){
     let {name,email,password}=req.body;
 
-     email=email.trim()
-
-    if(!name){
-        return res.status(400).json({success:false,message:"name is required"});
+    if(typeof name!=="string" || name.trim()==""){
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({success:false,message:RESPONSE_MESSAGES.NAME_REQUIRED});
     }
 
-    if(!email || email.trim()===""){
-        return res.status(400).json({success:false,message:"email is required"});
+    if(typeof email!=="string"|| email.trim()==""){
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({success:false,message:RESPONSE_MESSAGES.EMAIL_REQUIRED});
     }
 
-    if(!password){
-        return res.status(400).json({success:false,message:"password is required"});
+    if(typeof password!=="string" || password.trim()==""){
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({success:false,message:RESPONSE_MESSAGES.PASSWORD_REQUIRED});
     }
 
-    const emailregax=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegax=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if(!emailregax.test(email)){
-        return res.status(400).json({success:false,message:"please enter a vaild email"})
+    if(!emailRegax.test(email)){
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({success:false,message:RESPONSE_MESSAGES.INVALID_EMAIL});
     }
 
-        const passwordregax=/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{6,}$/;
+    const passwordRegax=/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{6,}$/;
 
-        if(!passwordregax.test(password)){
-            return res.status(400).json({success:false,message:"Password must contain at least 6 characters, one uppercase letter, one lowercase letter, one number and one special character"})
-        }
+    if(!passwordRegax.test(password)){
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({success:false,message:RESPONSE_MESSAGES.INVALID_PASSWORD})
+    }
 
     next()
 }
@@ -34,25 +34,36 @@ function loginvalidation(req,res,next){
 
     let {email,password}=req.body;
 
-    email=email.trim()
-
-    if(!email){
-        return res.status(400).json({success:false,message:"email is required"});
+    if(typeof email!=="string" || email.trim()==""){
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({success:false,message:RESPONSE_MESSAGES.EMAIL_REQUIRED});
     }
 
-    if(!password){
-        return res.status(400).json({success:false,message:"password is required"});
+    if(typeof password!=="string" || password.trim()==""){
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({success:false,message:RESPONSE_MESSAGES.PASSWORD_REQUIRED});
     }
 
-    const emailregax=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegax=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if(!emailregax.test(email)){
-        return res.status(400).json({success:false,message:"please enter a vaild email"})
+    if(!emailRegax.test(email)){
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({success:false,message:RESPONSE_MESSAGES.INVALID_EMAIL});
     }
 
     next()
 }
 
 
+function otpPurposeValidation(req,res,next){
+    const {purpose}=req.body;
 
-module.exports={signupvalidation,loginvalidation};
+    const allowedPurposes=["signup","forgot_password","email_change"];
+
+    if(!allowedPurposes.includes(purpose)){
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({success:false,message:"Invalid otp purpose"});
+    }
+
+    next();
+}
+
+
+
+module.exports={signupvalidation,loginvalidation,otpPurposeValidation};

@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | CRICKZONE Admin</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+
+<link rel="stylesheet" href="/css/product-image-cropper.css">
+    <link rel="stylesheet" href="/css/admin-category.css">
+    <link rel="stylesheet" href="/css/admin-add-product.css">
+    <link rel="stylesheet" href="/css/popup.css">
+</head>
+
+<body>
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <h2>CRICKZONE</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav class="sidebar-navigation" aria-label="Admin navigation">
+            <a href="/admin/dashboard" class="sidebar-link">
+                <span class="sidebar-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/admin/products" class="sidebar-link active" aria-current="page">
+                <span class="sidebar-icon">▣</span>
+                <span>Products</span>
+            </a>
+
+            <a href="/admin/categories" class="sidebar-link">
+                <span class="sidebar-icon">♙</span>
+                <span>Categories</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">🛒</span>
+                <span>Orders</span>
+            </a>
+
+            <a href="/admin/customers" class="sidebar-link">
+                <span class="sidebar-icon">♧</span>
+                <span>Customers</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">◇</span>
+                <span>Brand Management</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">⌁</span>
+                <span>Format Management</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">▤</span>
+                <span>Coupon Management</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">◇</span>
+                <span>Offer Management</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">▣</span>
+                <span>Payment Methods</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">▥</span>
+                <span>Sales Report</span>
+            </a>
+
+            <a href="/admin/profile" class="sidebar-link">
+                <span class="sidebar-icon">♙</span>
+                <span>Profile</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="/admin/logout" class="sidebar-link">
+                <span class="sidebar-icon">⇥</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="admin-main">
+
+        <header class="admin-topbar">
+            <h3>PRODUCTS</h3>
+
+            <div class="admin-account">
+                <span>Admin</span>
+                <div class="admin-avatar" aria-label="Admin profile">♙</div>
+            </div>
+        </header>
+
+        <main class="add-product-page">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Add Product</h2>
+                    <p>Create a new cricket equipment product.</p>
+                </div>
+
+                <a href="/admin/products" class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+            </div>
+
+            <form id="add-product-form" enctype="multipart/form-data" novalidate>
+
+                <div
+                    id="product-form-message"
+                    class="alert d-none"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+                <!-- Basic product information -->
+                <section class="form-card">
+
+                    <div class="section-heading">
+                        <h4>Basic Information</h4>
+                        <p>Enter the main details of your product.</p>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-12">
+                            <label for="product-name" class="form-label">
+                                Product Name <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="product-name"
+                                name="name"
+                                required
+                                maxlength="150"
+                                placeholder="Enter product name"
+                            >
+                            <div class="invalid-feedback">
+    Please enter a product name.
+</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="product-description" class="form-label">
+                                Description <span class="required">*</span>
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                id="product-description"
+                                name="description"
+                                rows="4"
+                                required
+                                placeholder="Describe the product"
+                            ></textarea>
+
+                            <div class="invalid-feedback">
+    Please enter a product description.
+</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="product-category" class="form-label">
+                                Category <span class="required">*</span>
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="product-category"
+                                name="categoryId"
+                                required
+                            >
+                                <option value="">Select category</option>
+                            </select>
+
+                            <div class="invalid-feedback">
+    Please select a category.
+</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="product-brand" class="form-label">
+                                Brand <span class="required"></span>
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="product-brand"
+                                name="brandId"
+                            >
+                                <option value="">Select brand</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="product-format" class="form-label">
+                                Format <span class="required"></span>
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="product-format"
+                                name="formatId"
+                            >
+                                <option value="">Select format</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Product images -->
+                <section class="form-card">
+
+                    <div class="section-heading">
+                        <h4>Product Images</h4>
+                        <p>Select the images to display for this product.</p>
+                    </div>
+
+                    <label for="product-images" class="form-label">
+                        Upload Images <span class="required">*</span>
+                    </label>
+
+                    <div class="image-upload-area">
+
+                        <div class="upload-icon">↑</div>
+
+                        <p class="upload-title">Choose product images</p>
+
+                        <p class="upload-description">
+                            JPEG, PNG, or WebP. Maximum 5 MB per image.
+                        </p>
+
+                        <input
+                            type="file"
+                            class="form-control"
+                            id="product-images"
+                            name="images"
+                            accept="image/jpeg,image/png,image/webp"
+                            multiple
+                            required
+                        >
+                        <div class="invalid-feedback">
+    Please upload at least one product image.
+</div>
+
+                        <div
+                            id="product-image-preview"
+                            class="product-image-preview"
+                            aria-live="polite"
+                        ></div>
+
+                    </div>
+                </section>
+
+                <!-- Additional details -->
+                <section class="form-card">
+
+                    <div class="section-heading">
+                        <h4>Additional Details</h4>
+                        <p>Add product features and other information.</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="product-features" class="form-label">
+                            Features
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            id="product-features"
+                            name="features"
+                            rows="3"
+                            placeholder="Enter one feature per line"
+                        ></textarea>
+
+                        <div class="form-text">
+                            Each line will represent one product feature.
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-12 col-md-6">
+                            <label for="product-warranty" class="form-label">
+                                Warranty
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="product-warranty"
+                                name="warranty"
+                                placeholder="Enter warranty details"
+                            >
+                        </div>
+
+                        <div class="col-12 col-md-6 d-flex align-items-end">
+                            <div class="form-check popular-check">
+
+                                <input
+                                    type="checkbox"
+                                    class="form-check-input"
+                                    id="product-popular"
+                                    name="isPopular"
+                                >
+
+                                <label
+                                    class="form-check-label"
+                                    for="product-popular"
+                                >
+                                    Mark as a popular product
+                                </label>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Product variants -->
+                <section class="form-card">
+
+                    <div class="section-heading variant-heading">
+                        <div>
+                            <h4>Product Variants</h4>
+                            <p>
+                                Add the available sizes, types, prices, and stock.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="product-variants">
+
+                        <!-- First variant -->
+                        <div class="variant-card">
+
+                            <div class="variant-card-heading">
+                                <h5>Variant 1</h5>
+
+                                <span class="variant-required">
+                                    Required
+                                </span>
+                            </div>
+
+                            <div class="row g-3">
+
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">
+                                        Variant SKU <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        name="variantSku"
+                                        required
+                                        placeholder="Enter unique SKU"
+                                    >
+                                    <div class="invalid-feedback">
+    Please enter a variant SKU.
+</div>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">Weight</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        name="weight"
+                                        placeholder="e.g. 2lb 8oz"
+                                    >
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label">Size</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        name="size"
+                                        placeholder="e.g. SH"
+                                    >
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label">Grade</label>
+
+                                    <input
+                                        type="number"
+                                        class="form-control"
+                                        name="grade"
+                                        min="0"
+                                        step="any"
+                                        placeholder="Enter grade"
+                                    >
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label">Color</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        name="color"
+                                        placeholder="Enter color"
+                                    >
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label">Type</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        name="type"
+                                        placeholder="e.g. Short Handle"
+                                    >
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label">
+                                        Price (₹) <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        class="form-control"
+                                        name="price"
+                                        min="0"
+                                        step="0.01"
+                                        required
+                                        placeholder="Enter price"
+                                    >
+                                    <div class="invalid-feedback">
+    Please enter a valid price.
+</div>
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label">
+                                        Stock <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        class="form-control"
+                                        name="stock"
+                                        min="0"
+                                        step="1"
+                                        required
+                                        placeholder="Enter stock quantity"
+                                    >
+                                    <div class="invalid-feedback">
+    Please enter a valid stock quantity.
+</div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-dark add-variant-btn"
+                        id="add-variant-btn"
+                    >
+                        + Add Another Variant
+                    </button>
+
+                </section>
+
+                <!-- Form actions -->
+                <div class="form-actions">
+
+                    <a href="/admin/products" class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-dark"
+                        id="save-product-btn"
+                    >
+                        Save Product
+                    </button>
+
+                </div>
+
+            </form>
+        </main>
+    </div>
+</div>
+
+<%- include("popup") %>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+
+<script src="/js/product-image-cropper.js"></script>
+<script src="/js/popup.js"></script>
+<script src="/js/admin-add-product.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+
+/* =========================
+   TOAST NOTIFICATIONS
+========================= */
+
+.dialog-toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2000;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  width: min(380px, calc(100% - 40px));
+}
+
+.dialog-toast {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 14px 16px;
+  border-radius: 8px;
+
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+
+  animation: dialog-toast-in 0.25s ease;
+}
+
+.dialog-toast-message {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dialog-toast-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dialog-toast-success {
+  background: #198754;
+}
+
+.dialog-toast-error {
+  background: #dc3545;
+}
+
+.dialog-toast-warning {
+  background: #ffc107;
+  color: #212529;
+}
+
+.dialog-toast-info {
+  background: #0d6efd;
+}
+
+.dialog-toast.removing {
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@keyframes dialog-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+/* =========================
+   CONFIRMATION MODAL
+========================= */
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.dialog-overlay.active {
+  display: flex;
+}
+
+.dialog-modal {
+  width: 100%;
+  max-width: 420px;
+
+  background: #fff;
+  color: #212529;
+
+  border-radius: 12px;
+  overflow: hidden;
+
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+
+  animation: dialog-modal-in 0.2s ease;
+}
+
+.dialog-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 18px 20px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.dialog-modal-header h5 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dialog-close-btn {
+  border: none;
+  background: transparent;
+  font-size: 26px;
+  color: #6c757d;
+  cursor: pointer;
+}
+
+.dialog-modal-body {
+  padding: 20px;
+}
+
+.dialog-modal-body p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.dialog-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  padding: 16px 20px;
+  border-top: 1px solid #e9ecef;
+}
+
+.dialog-btn {
+  padding: 9px 16px;
+
+  border: none;
+  border-radius: 6px;
+
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dialog-btn:focus-visible,
+.dialog-close-btn:focus-visible,
+.dialog-toast-close:focus-visible {
+  outline: 3px solid #86b7fe;
+  outline-offset: 2px;
+}
+
+.dialog-btn-cancel {
+  background: #e9ecef;
+  color: #212529;
+}
+
+.dialog-btn-cancel:hover {
+  background: #dee2e6;
+}
+
+.dialog-btn-confirm {
+  background: #dc3545;
+  color: #fff;
+}
+
+.dialog-btn-confirm:hover {
+  background: #bb2d3b;
+}
+
+@keyframes dialog-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 576px) {
+  .dialog-toast-container {
+    top: 12px;
+    right: 12px;
+    width: calc(100% - 24px);
+  }
+
+  .dialog-overlay {
+    padding: 14px;
+  }
+
+  .dialog-modal-footer {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category Management | CRICKZONE Admin</title>
+    <link rel="stylesheet" href="/css/admin-category.css">
+    <script src="/js/admin-category.js" defer></script>
+</head>
+<body>
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <h2>CRICKZONE</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav class="sidebar-navigation" aria-label="Admin navigation">
+            <a href="/admin/dashboard" class="sidebar-link"><span class="sidebar-icon">▦</span><span>Dashboard</span></a>
+            <a href="/admin/products" class="sidebar-link"><span class="sidebar-icon">▣</span><span>Products</span></a>
+            <a href="/admin/categories" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">♙</span><span>Categories</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">🛒</span><span>Orders</span></a>
+            <a href="/admin/customers" class="sidebar-link"><span class="sidebar-icon">♧</span><span>Customers</span></a>
+            <a href="/admin/brands" class="sidebar-link"><span class="sidebar-icon">◇</span><span>Brand Management</span></a>
+            <a href="/admin/formats" class="sidebar-link"><span class="sidebar-icon">⌁</span><span>Format Management</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">▤</span><span>Coupon Management</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">◇</span><span>Offer Management</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">▣</span><span>Payment Methods</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">▥</span><span>Sales Report</span></a>
+            <a href="/admin/profile" class="sidebar-link"><span class="sidebar-icon">♙</span><span>Profile</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="/admin/logout" class="sidebar-link"><span class="sidebar-icon">⇥</span><span>Logout</span></a>
+        </div>
+    </aside>
+
+    <div class="admin-main">
+        <header class="admin-topbar">
+            <h3>CATEGORIES</h3>
+            <div class="admin-account">
+                <span>Admin</span>
+                <div class="admin-avatar" aria-label="Admin profile">♙</div>
+            </div>
+        </header>
+
+        <main class="category-page">
+            <section class="page-heading">
+                <div>
+                    <h1>Category Management</h1>
+                    <p>Manage cricket equipment categories and their images.</p>
+                </div>
+                <button type="button" id="add-category-btn" class="primary-btn">＋ Add Category</button>
+            </section>
+
+            <section id="category-form-section" class="panel form-panel" hidden>
+                <div class="section-heading">
+                    <div>
+                        <h2 id="category-form-title">Add Category</h2>
+                        <p>Add a category name and image.</p>
+                    </div>
+                    <button type="button" id="cancel-category-btn" class="secondary-btn">Cancel</button>
+                </div>
+
+                <form id="category-form" enctype="multipart/form-data" novalidate>
+                    <div id="category-form-message" class="notice" role="alert" hidden></div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="category-name">Category Name <span aria-hidden="true">*</span></label>
+                            <input type="text" id="category-name" name="name"
+                                   placeholder="Enter category name" autocomplete="off" required>
+                            <small>Enter a clear category name.</small>
+                        </div>
+
+                        <div class="form-group" id="category-status-group">
+                            <label for="category-status">Status</label>
+                            <select id="category-status" name="isListed">
+                                <option value="true">Listed</option>
+                                <option value="false">Unlisted</option>
+                            </select>
+                            <small id="category-status-help">Listed categories can be displayed to customers.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group image-field">
+                        <label for="category-image">
+                            Category Image <span id="category-image-required" aria-hidden="true">*</span>
+                        </label>
+                        <input type="file" id="category-image" name="images"
+                               accept="image/jpeg,image/png,image/webp">
+                        <small>JPG, PNG or WEBP. Maximum size: 5 MB. An image is required when adding a category.</small>
+                    </div>
+
+                    <div id="category-image-preview-wrapper" class="image-preview-wrapper" hidden>
+                        <img id="category-image-preview" alt="Category image preview">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="save-category-btn" class="primary-btn">Save Category</button>
+                        <button type="button" id="reset-category-btn" class="secondary-btn">Reset</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel filter-panel" aria-label="Search and filter categories">
+                <form id="category-search-form" role="search">
+                    <label for="category-search-input">Search categories</label>
+
+                    <div class="filter-controls">
+                        <div class="search-box">
+                            <input type="search" id="category-search-input"
+                                   placeholder="Enter category name" autocomplete="off">
+                            <button type="button" id="category-search-clear"
+                                    class="clear-search-btn" aria-label="Clear search" hidden>×</button>
+                        </div>
+
+                        <select id="category-status-filter" aria-label="Filter categories by status">
+                            <option value="all">All Status</option>
+                            <option value="listed">Listed</option>
+                            <option value="unlisted">Unlisted / Deleted</option>
+                        </select>
+
+                        <button type="submit" class="primary-btn search-btn">Search</button>
+                    </div>
+
+                    <p class="filter-help">Search.</p>
+                </form>
+            </section>
+
+            <p id="category-loading" class="page-message" role="status" hidden>Loading categories…</p>
+            <div id="category-error" class="notice notice-error" role="alert" hidden></div>
+            <div id="category-success" class="notice notice-success" role="status" hidden></div>
+
+            <section id="category-empty" class="panel empty-state" hidden>
+                <h2>No categories found</h2>
+                <p>Try another search or add a category.</p>
+            </section>
+
+            <section class="panel table-panel" aria-label="Category list">
+                <div class="table-scroll-wrapper">
+                    <table class="category-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Image</th>
+                                <th scope="col">Category Name</th>
+                                <th scope="col">Products</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="category-table-body"></tbody>
+                    </table>
+                </div>
+
+                <footer class="table-footer">
+                    <p id="category-count" aria-live="polite">0 categories</p>
+                    <nav id="category-pagination" class="pagination" aria-label="Category pages"></nav>
+                </footer>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- Category details modal -->
+<div id="category-view-modal" class="modal-backdrop" role="dialog" aria-modal="true"
+     aria-labelledby="view-category-title" hidden>
+    <section class="modal-card">
+        <div class="modal-heading">
+            <h2 id="view-category-title">Category Details</h2>
+            <button type="button" class="icon-close"
+                    data-close-modal="category-view-modal" aria-label="Close">×</button>
+        </div>
+
+        <div id="view-category-image" class="view-image-wrap"></div>
+
+        <dl class="details-list">
+            <div><dt>Category name</dt><dd id="view-category-name"></dd></div>
+            <div><dt>Status</dt><dd id="view-category-status"></dd></div>
+            <div><dt>Products</dt><dd id="view-category-products"></dd></div>
+            <div><dt>Deleted</dt><dd id="view-category-deleted"></dd></div>
+        </dl>
+
+        <div class="modal-actions">
+            <button type="button" class="secondary-btn" data-close-modal="category-view-modal">Close</button>
+        </div>
+    </section>
+</div>
+
+<!-- Mandatory delete confirmation -->
+<div id="category-delete-modal" class="modal-backdrop" role="dialog" aria-modal="true"
+     aria-labelledby="delete-category-title" hidden>
+    <section class="modal-card">
+        <div class="modal-heading">
+            <h2 id="delete-category-title">Delete Category?</h2>
+            <button type="button" class="icon-close"
+                    data-close-modal="category-delete-modal" aria-label="Close">×</button>
+        </div>
+
+        <p>Are you sure you want to delete <strong id="category-delete-name"></strong>?</p>
+        <p class="modal-note">The category will be soft-deleted. It will not be permanently removed and can be restored later.</p>
+
+        <div id="category-delete-message" class="notice notice-error" role="alert" hidden></div>
+
+        <div class="modal-actions">
+            <button type="button" id="cancel-category-delete-btn" class="secondary-btn">Cancel</button>
+            <button type="button" id="confirm-category-delete-btn" class="danger-btn">Delete Category</button>
+        </div>
+    </section>
+</div>
+</body>
+</html>

@@ -1,36 +1,40 @@
 const otpForm = document.getElementById("otpForm");
-
 const otpInputs = document.querySelectorAll(".otp-input");
-
 const maskedEmail = document.getElementById("maskedEmail");
-
 const otpError = document.getElementById("otpError");
 const otpSuccess = document.getElementById("otpSuccess");
-
 const resendButton = document.getElementById("resendButton");
 const resendMessage = document.getElementById("resendMessage");
-
 const verifyButton = document.getElementById("verifyButton");
-
 const countdown = document.getElementById("countdown");
+
 
 let timerInterval;
 
-// Get email stored during signup
 const email = sessionStorage.getItem("signupEmail");
+const otpExpiresAt = sessionStorage.getItem("signupOtpExpiresAt");
 
+history.pushState(null, "", location.href);
+
+window.addEventListener("popstate", function () {
+    history.forward();
+});
+
+const changeEmailLink = document.getElementById("changeEmailLink");
+changeEmailLink.addEventListener("click", function (event) {
+    event.preventDefault();
+    sessionStorage.setItem("changeEmailFromOtp", "true");
+    window.location.replace("/signup");
+});
 
 // If email doesn't exist, return to signup
 if (!email) {
-    window.location.href = "/signup";
+    window.location.replace("/signup");
 } else {
-
-    // Display masked email
     maskedEmail.textContent = maskEmail(email);
-
-    // Start timer
-    startTimer();
+    startTimer(otpExpiresAt);
 }
+
 
 
 // OTP input behaviour
@@ -39,6 +43,9 @@ otpInputs.forEach(function (input, index) {
     input.addEventListener("input", function () {
 
         this.value = this.value.replace(/\D/g, "");
+
+        // Clear previous OTP error when user starts correcting OTP
+        otpError.textContent = "";
 
         if (this.value && index < otpInputs.length - 1) {
             otpInputs[index + 1].focus();
@@ -119,16 +126,16 @@ otpForm.addEventListener("submit", async function (event) {
         }
 
 
-        otpSuccess.textContent =
-            data.message || "Account is created successfully";
+otpSuccess.textContent =data.message || "Account is created successfully";
 
+sessionStorage.removeItem("signupEmail");
+sessionStorage.removeItem("signupOtpExpiresAt");
+sessionStorage.removeItem("signupFormData");
+sessionStorage.removeItem("changeEmailFromOtp");
 
-        sessionStorage.removeItem("signupEmail");
-
-
-        setTimeout(function () {
-            window.location.href = "/login";
-        }, 1000);
+setTimeout(function () {
+    window.location.replace("/login");
+}, 1000);
 
 
     } catch (error) {
@@ -182,14 +189,10 @@ resendButton.addEventListener("click", async function () {
             return;
         }
 
-
-        resendMessage.textContent =
-            data.message || "OTP sent successfully";
-
-        startTimer();
-
-        resendButton.disabled = false;
-
+resendMessage.textContent =data.message || "OTP sent successfully";
+sessionStorage.setItem("signupOtpExpiresAt",data.expiresAt);
+startTimer(data.expiresAt);
+resendButton.disabled = false;
 
     } catch (error) {
 
@@ -207,36 +210,24 @@ resendButton.addEventListener("click", async function () {
 // Timer
 
 
-function startTimer() {
+function startTimer(expiresAt) {
 
     resendButton.disabled = true;
-
     clearInterval(timerInterval);
-
-    let remainingSeconds = 5 * 60;
-
-    updateTimer(remainingSeconds);
-
-
-    timerInterval = setInterval(function () {
-
-        remainingSeconds--;
-
+    function updateRemainingTime() {
+        const remainingMilliseconds =new Date(expiresAt).getTime() - Date.now();
+        const remainingSeconds =Math.max(0, Math.ceil(remainingMilliseconds / 1000));
         updateTimer(remainingSeconds);
-
-
         if (remainingSeconds <= 0) {
-
             clearInterval(timerInterval);
-
             countdown.textContent = "00:00";
-
-            otpError.textContent =
-                "OTP has expired. Please request a new OTP";
-
-                resendButton.disabled = false;
+            otpError.textContent ="OTP has expired. Please request a new OTP";
+            resendButton.disabled = false;
         }
-
+    }
+    updateRemainingTime();
+    timerInterval = setInterval(function () {
+        updateRemainingTime();
     }, 1000);
 }
 

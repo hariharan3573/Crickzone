@@ -1,18 +1,35 @@
-const forgotPasswordForm =
-    document.getElementById("forgotPasswordForm");
+const forgotPasswordForm =document.getElementById("forgotPasswordForm");
+const emailInput =document.getElementById("email");
+const emailError =document.getElementById("emailError");
+const forgotError =document.getElementById("forgotError");
+const continueButton =document.getElementById("continueButton");
+const savedEmail =sessionStorage.getItem("forgotPasswordEmail");
 
-const emailInput =
-    document.getElementById("email");
+const forgotPasswordParams =new URLSearchParams(window.location.search);
 
-const emailError =
-    document.getElementById("emailError");
+// A new request started from Login may begin the flow again after a reset.
+if (forgotPasswordParams.has("new")) {
 
-const forgotError =
-    document.getElementById("forgotError");
+    sessionStorage.removeItem("forgotPasswordResetComplete");
 
-const continueButton =
-    document.getElementById("continueButton");
+    history.replaceState(
+        history.state,
+        "",
+        window.location.pathname
+    );
 
+}
+
+// Do not let a stale history entry reopen a completed reset flow.
+if (sessionStorage.getItem("forgotPasswordResetComplete") === "true") {
+
+    window.location.replace("/login");
+
+}
+
+if (savedEmail) {
+    emailInput.value = savedEmail;
+}
 
 forgotPasswordForm.addEventListener(
     "submit",
@@ -89,16 +106,24 @@ forgotPasswordForm.addEventListener(
 
 
             // Store email temporarily
-            // for OTP verification
+// for OTP verification
+sessionStorage.setItem(
+    "forgotPasswordEmail",
+    email
+);
+
             sessionStorage.setItem(
-                "forgotPasswordEmail",
-                email
+    "forgotPasswordOtpExpiresAt",
+    data.expiresAt
+);
+
+            sessionStorage.removeItem(
+                "forgotPasswordResetComplete"
             );
 
 
             // Move to forgot-password OTP page
-            window.location.href =
-                "/forgot-password-otp";
+            window.location.replace("/forgot-password-otp");
 
 
         } catch (error) {

@@ -2,6 +2,7 @@ const users=require("../models/users")
 const OtpVerification=require("../models/OtpVerification")
 const emailService=require("./emailService")
 const bcrypt=require("bcrypt")
+const HTTP_STATUS = require("../constants/httpStatus")
 
 async function signup(name,email,password){
 
@@ -11,7 +12,7 @@ async function signup(name,email,password){
 
         if(existingUser.isVerified){
             const error=new Error("email is already exisits");
-            error.statusCode=400;
+            error.statusCode=HTTP_STATUS.BAD_REQUEST;
             throw error;
         }
 
@@ -21,19 +22,24 @@ async function signup(name,email,password){
         });
 
         const otp=Math.floor(100000+Math.random()*900000).toString();
+        const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
 
         await OtpVerification.create({
             userId:existingUser._id,
             otp:otp,
             purpose:"signup",
             createdAt:new Date(),
-            expiresAt:Date.now()+5*60*1000
+            expiresAt:expiresAt
         });
 
         await emailService.sendOtpEmail(email,otp);
 
-        return existingUser;
+        return {
+            user:existingUser,
+            expiresAt: expiresAt
+        };
     }
+
     const hashedpassword= await bcrypt.hash(password,10)
 
     const user=await users.create({
@@ -43,18 +49,23 @@ async function signup(name,email,password){
     })
 
     const otp=Math.floor(100000+Math.random()*900000).toString()
+    const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+    
 
     await OtpVerification.create({
         userId:user._id,
         otp:otp,
         purpose:"signup",
         createdAt:new Date(),
-        expiresAt:(Date.now()+5*60*1000)
+        expiresAt:expiresAt
     })
 
     await emailService.sendOtpEmail(email,otp)
 
-    return user
+    return {
+            user:user,
+            expiresAt: expiresAt
+        };
 
 }
 
@@ -65,7 +76,7 @@ async function verifyOtp(email,otp,purpose,session){
 
     if (!user) {
     const error = new Error("Email not found");
-    error.statusCode = 404;
+    error.statusCode = HTTP_STATUS.NOT_FOUND;
     throw error;
 }
 
@@ -80,17 +91,19 @@ async function verifyOtp(email,otp,purpose,session){
         throw error
     }
 
-        if (otpRecord.otp !== otp) {
-        const error = new Error("Invalid OTP");
-        error.statusCode = 400;
-        throw error;
-    }
 
     if(otpRecord.expiresAt<new Date()){
         const error = new Error("expired OTP");
         error.statusCode = 400;
         throw error;
     }
+
+        if (otpRecord.otp !== otp) {
+        const error = new Error("Invalid OTP");
+        error.statusCode = 400;
+        throw error;
+    }
+
 
     if(purpose==="signup"){
         user.isVerified=true;
@@ -105,7 +118,6 @@ async function verifyOtp(email,otp,purpose,session){
         _id:otpRecord._id
     })
 
-
     return user;
 }
 
@@ -116,7 +128,7 @@ async function resendOtp(email,purpose){
 
     if (!user) {
     const error = new Error("Email not found");
-    error.statusCode = 404;
+    error.statusCode = HTTP_STATUS.NOT_FOUND;
     throw error;
 }
 
@@ -126,18 +138,22 @@ async function resendOtp(email,purpose){
     });
 
     const otp=Math.floor(100000+Math.random()*900000).toString();
+    const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
 
     await OtpVerification.create({
         userId:user._id,
         otp:otp,
         purpose:purpose,
         createdAt:new Date(),
-        expiresAt:Date.now()+5*60*1000
+        expiresAt:expiresAt
     });
 
     await emailService.sendOtpEmail(email,otp);
 
-    return user;
+return {
+    user: user,
+    expiresAt: expiresAt
+};
 }
 
 
@@ -147,7 +163,7 @@ async function forgotpassword(email){
 
     if(!user){
         const error=new Error("email is not found");
-        error.statusCode=404;
+        error.statusCode=HTTP_STATUS.NOT_FOUND;
         throw error;
     }
 
@@ -158,22 +174,29 @@ async function forgotpassword(email){
         purpose:"forgot_password"
     });
 
+    const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+
     await OtpVerification.create({
         userId:user._id,
         otp:otp,
         purpose:"forgot_password",
         createdAt:new Date(),
-        expiresAt:Date.now()+5*60*1000
+        expiresAt:expiresAt
     });
 
     await emailService.sendOtpEmail(email,otp);
+
+        return {
+        user:user,
+        expiresAt:expiresAt
+    };
 }
 
 async function resetpassword(newpassword,confirmNewpassword,session) {
 
     if(!newpassword){
         const error=new Error("new password is required");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
@@ -184,13 +207,13 @@ if (!passwordRegex.test(newpassword)) {
     const error = new Error(
         "Password must contain at least 6 characters, one uppercase letter, one lowercase letter, one number and one special character"
     );
-    error.statusCode = 400;
+    error.statusCode = HTTP_STATUS.BAD_REQUEST;
     throw error;
 }
 
 if(newpassword!==confirmNewpassword){
     const error=new Error("the newpassword not match confirmNewpassword");
-    error.statusCode=400;
+    error.statusCode=HTTP_STATUS.BAD_REQUEST;
     throw error;
 }
 
@@ -198,7 +221,7 @@ const user= await users.findById(session.passwordResetUserID);
 
 if(!user){
     const error=new Error("user is not found");
-    error.statusCode=401;
+    error.statusCode=HTTP_STATUS.UNAUTHORIZED;
     throw error;
 }
 
@@ -221,7 +244,13 @@ async function login(email,password,session) {
 
     if(!user){
         const error=new Error("invalid password or email");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
+        throw error;
+    }
+
+    if(!user.password){
+        const error=new Error("please login using your google or faceback account");
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
@@ -229,7 +258,7 @@ async function login(email,password,session) {
 
     if(!ispassword){
         const error= new Error("invalid password or email");
-        error.statusCode=400;
+        error.statusCode=HTTP_STATUS.BAD_REQUEST;
         throw error;
     }
 
@@ -241,14 +270,16 @@ async function login(email,password,session) {
 
     if(user.isBlocked){
         const error=new Error("your account has been blocked");
-        error.statusCode=403;
+        error.statusCode=HTTP_STATUS.FORBIDDEN;
         throw error;
     }
 
     session.userId=user._id;
+    // session.role = user.role;
 
     return user;
 }
 
 
 module.exports={signup,verifyOtp,resendOtp,forgotpassword,resetpassword,login}
+

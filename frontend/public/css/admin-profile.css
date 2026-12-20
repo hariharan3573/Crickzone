@@ -1,0 +1,627 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f7f7;
+    color: #222;
+}
+
+
+/* =========================
+   ADMIN LAYOUT
+========================= */
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.admin-sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #111;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    padding: 30px 25px 25px;
+    border-bottom: 1px solid #292929;
+}
+
+.sidebar-brand h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sidebar-brand p {
+    margin-top: 5px;
+    font-size: 11px;
+    color: #999;
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   SIDEBAR NAVIGATION
+========================= */
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 12px;
+    gap: 4px;
+    flex: 1;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 5px;
+    color: #bdbdbd;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.sidebar-link span {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.sidebar-link:hover {
+    background: #1e1e1e;
+    color: #fff;
+}
+
+.sidebar-link.active {
+    background: #fff;
+    color: #111;
+    font-weight: 600;
+}
+
+
+/* =========================
+   LOGOUT
+========================= */
+
+.logout-button {
+    margin: 15px 20px 25px;
+    height: 42px;
+    border: 1px solid #3a3a3a;
+    border-radius: 5px;
+    background: transparent;
+    color: #bdbdbd;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.logout-button:hover {
+    background: #fff;
+    color: #111;
+}
+
+
+/* =========================
+   MAIN AREA
+========================= */
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.admin-header {
+    height: 72px;
+    padding: 0 35px;
+    background: #fff;
+    border-bottom: 1px solid #e5e5e5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.admin-header > span {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.admin-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.admin-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =========================
+   PROFILE CONTENT
+========================= */
+
+.profile-content {
+    padding: 35px;
+    max-width: 1200px;
+}
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.page-heading h1 {
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   PROFILE CARD
+========================= */
+
+.profile-card {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 32px 38px;
+    display: flex;
+    align-items: center;
+    gap: 55px;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   PROFILE IMAGE SECTION
+========================= */
+
+.profile-image-section {
+    width: 210px;
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* =========================
+   PROFILE IMAGE
+========================= */
+
+.profile-image-container {
+    width: 170px;
+    height: 170px;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background: #eeeeee;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.profile-image-container img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* =========================
+   IMAGE BUTTONS
+========================= */
+
+.profile-image-actions {
+    margin-top: 14px;
+
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+
+.profile-image-button {
+    border: none;
+    padding: 8px 16px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+.edit-image-button {
+    background: #0b351f;
+    color: #ffffff;
+}
+
+
+.delete-image-button {
+    background: #eeeeee;
+    color: #222222;
+}
+
+
+.profile-image-message {
+    margin-top: 8px;
+    text-align: center;
+}
+
+
+/* =========================
+   PROFILE INFORMATION
+========================= */
+
+.profile-information {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 26px;
+}
+
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+.profile-field label {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+
+    color: #555555;
+}
+
+
+.profile-field p {
+    margin: 0;
+
+    font-size: 17px;
+    color: #222222;
+}
+
+
+/* =========================
+   PROFILE NOTE
+========================= */
+
+.profile-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 2px;
+
+    padding: 13px 15px;
+
+    background: #f7f7f7;
+    border-radius: 6px;
+
+    color: #777777;
+}
+
+
+.profile-note span {
+    font-size: 16px;
+}
+
+
+.profile-note p {
+    margin: 0;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   PASSWORD CARD
+========================= */
+
+.password-card {
+    padding: 32px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+}
+
+.password-card h2 {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.password-divider {
+    width: 100%;
+    height: 1px;
+    background: #e8e8e8;
+    margin: 20px 0 28px;
+}
+
+
+/* =========================
+   PASSWORD FIELDS
+========================= */
+
+.password-fields {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.password-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+}
+
+.password-input {
+    position: relative;
+}
+
+.password-input input {
+    width: 100%;
+    height: 44px;
+    padding: 0 42px 0 13px;
+    border: 1px solid #d7d7d7;
+    border-radius: 4px;
+    background: #fff;
+    color: #222;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.password-input input:focus {
+    border-color: #111;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+.password-input input::placeholder {
+    color: #aaa;
+}
+
+
+/* =========================
+   PASSWORD TOGGLE
+========================= */
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    width: 25px;
+    height: 25px;
+    border: none;
+    background: transparent;
+    color: #777;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.toggle-password:hover {
+    color: #111;
+}
+
+
+/* =========================
+   FIELD ERROR
+========================= */
+
+.field-error {
+    display: block;
+    min-height: 16px;
+    margin-top: 5px;
+    color: #d33;
+    font-size: 11px;
+}
+
+
+/* =========================
+   PASSWORD ACTION
+========================= */
+
+.password-action {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+#updatePasswordButton {
+    min-width: 170px;
+    height: 43px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 4px;
+    background: #111;
+    color: #fff;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s ease;
+}
+
+#updatePasswordButton:hover {
+    background: #333;
+}
+
+#updatePasswordButton:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   FORM MESSAGE
+========================= */
+
+.form-message {
+    min-height: 18px;
+    margin-top: 15px;
+    font-size: 12px;
+}
+
+.form-message.error {
+    color: #d33;
+}
+
+.form-message.success {
+    color: #23823b;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+
+    .admin-sidebar {
+        width: 220px;
+    }
+
+    .password-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .password-action {
+        justify-content: flex-start;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .admin-layout {
+        display: block;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .sidebar-navigation {
+        display: none;
+    }
+
+    .logout-button {
+        margin-top: 10px;
+    }
+
+    .admin-header {
+        padding: 0 20px;
+    }
+
+    .profile-content {
+        padding: 25px 20px;
+    }
+
+    .profile-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        padding: 25px;
+    }
+
+    .profile-image-container {
+        width: 120px;
+        height: 120px;
+    }
+
+    .password-card {
+        padding: 25px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .admin-header {
+        height: 60px;
+    }
+
+    .admin-user span {
+        display: none;
+    }
+
+    .profile-content {
+        padding: 20px 15px;
+    }
+
+    .page-heading h1 {
+        font-size: 21px;
+    }
+
+    .profile-card,
+    .password-card {
+        padding: 20px;
+    }
+
+    #updatePasswordButton {
+        width: 100%;
+    }
+
+    .password-action {
+        display: block;
+    }
+}
