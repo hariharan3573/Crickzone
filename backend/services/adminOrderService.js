@@ -2,6 +2,7 @@ const Order=require("../models/oders")
 const mongoose=require("mongoose")
 const Wallet = require("../models/wallet");
 const walletTransaction = require("../models/walletTransaction");
+const {inventory}=require("./orderService")
 
 async function adminGetOrders(page,limit,orderStatus,paymentMethod,paymentStatus,returnStatus,search,sortBy){
     const filter={};
@@ -103,6 +104,10 @@ async function adminUpdateOrderStatus(orderId,updateStatus){
     if(!order){
         return null
     }
+
+if (order.paymentStatus === "failed") {
+    return null;
+}
 
     if(order.status === "delivered" || order.status === "returned"){
         return null
@@ -209,7 +214,10 @@ async function adminUpdateReturnStatus(orderId,returnStatus){
         if(item.itemStatus === "Cancelled"){
             continue
         }
-        refundAmound+=item.price*item.quantity
+
+        const remainingQuantity=item.quantity-(item.cancelledQuantity || 0)
+
+        refundAmound+=item.price*remainingQuantity
     }
 
     if(refundAmound<=0){
@@ -282,6 +290,16 @@ async function adminUpdateReturnStatus(orderId,returnStatus){
     if(!completedorder){
         return null
     }
+
+for (const item of completedorder.items) {
+    if(item.itemStatus === "Cancelled"){
+        continue
+    }
+
+    const remainingQuantity=item.quantity-(item.cancelledQuantity || 0)
+
+    await inventory(item.productId,item.variantSku,remainingQuantity,"restore")
+}
 
     return{completedorder,refundAmound,transactionId}
 

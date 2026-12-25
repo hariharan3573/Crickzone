@@ -2,6 +2,7 @@ const mongoose= require("mongoose");
 const {getAdminProducts,addAdminProducts,getAdminProductById,editAdminProduct,softDeleteAdminProduct,restoreAdminProduct}=require("../services/adminProductService");
 const HTTP_STATUS = require("../constants/httpStatus");
 const RESPONSE_MESSAGES = require("../constants/responseMessages");
+const Product = require("../models/products");
 
 async function getAdminProductsController(req,res,next){
     try{
@@ -112,8 +113,31 @@ async function addAdminproductsController(req,res,next){
             return res.status(HTTP_STATUS.BAD_REQUEST).json({success:false,messages:RESPONSE_MESSAGES.PRODUCT_NAME_REQUIRED});
         }
 
+        const duplicateProduct=await Product.findOne({name}).collation({locale:"en",strength:1})
+
+        if(duplicateProduct){
+            return res.status(HTTP_STATUS.BAD_REQUEST).json({
+                success:false,
+                message:RESPONSE_MESSAGES.PRODUCT_ALREADY_EXISTS
+            })
+        }
+
+        if(!/[\p{L}]/u.test(name)){
+            return res.status(HTTP_STATUS.BAD_REQUEST).json({
+                success:false,
+                message:RESPONSE_MESSAGES.PRODUCT_INVALID
+            })
+        }
+
         if(!description?.trim()){
             return res.status(HTTP_STATUS.BAD_REQUEST).json({success:false,message:RESPONSE_MESSAGES.PRODUCT_DESCRIPTION_REQUIRED});
+        }
+
+        if(!/[\p{L}]/u.test(description)){
+            return res.status(HTTP_STATUS.BAD_REQUEST).json({
+                success:false,
+                message:RESPONSE_MESSAGES.DESCRIPTION_INVALID
+            })
         }
 
         if(!categoryId){
@@ -286,9 +310,30 @@ async function editAdminProductController(req,res,next){
                 if(!name?.trim()){
             return res.status(HTTP_STATUS.BAD_REQUEST).json({success:false,messages:RESPONSE_MESSAGES.PRODUCT_NAME_REQUIRED});
         }
+        const duplicateProduct=await Product.findOne({name,_id:{ne:id}}).collation({locale:"en",strength:2})
+
+        if(duplicateProduct){
+            return res.status(HTTP_STATUS.BAD_REQUEST).json({
+                success:false,
+                message:RESPONSE_MESSAGES.PRODUCT_ALREADY_EXISTS
+            })
+        }
+                if(!/[\p{L}]/u.test(name)){
+            return res.status(HTTP_STATUS.BAD_REQUEST).json({
+                success:false,
+                message:RESPONSE_MESSAGES.PRODUCT_INVALID
+            })
+        }
 
         if(!description?.trim()){
             return res.status(HTTP_STATUS.BAD_REQUEST).json({success:false,message:RESPONSE_MESSAGES.PRODUCT_DESCRIPTION_REQUIRED});
+        }
+
+                if(!/[\p{L}]/u.test(description)){
+            return res.status(HTTP_STATUS.BAD_REQUEST).json({
+                success:false,
+                message:RESPONSE_MESSAGES.DESCRIPTION_INVALID
+            })
         }
 
         if(!categoryId){

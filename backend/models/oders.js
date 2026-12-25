@@ -1,6 +1,5 @@
 const mongoose=require("mongoose");
 
-
 const orderItemSchema=new mongoose.Schema({
     productId:{
         type:mongoose.Schema.Types.ObjectId,
@@ -59,6 +58,11 @@ const orderItemSchema=new mongoose.Schema({
     variantLabel:{
         type:String,
         default:""
+    },
+    cancelledQuantity:{
+        type:Number,
+        default:0,
+        min:0
     }
 });
 
@@ -85,7 +89,6 @@ const orderSchema=new mongoose.Schema({
             "out for delivery",
             "delivered",
             "cancelled",
-            "partially cancelled",
             "returned"
         ],
         default:"order placed"

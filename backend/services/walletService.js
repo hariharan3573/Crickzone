@@ -22,7 +22,16 @@ async function getMyWallet(userId){
 
 async function cancellationRefund(userId,order){
     const transactionId=`Cancel-Refund-${order._id}`
-    const amount=order.finalTotal
+    
+    let remainingProductAmount=0
+
+    for(const item of order.items){
+        const remainingQuantity=item.quantity-(item.cancelledQuantity || 0)
+
+        remainingProductAmount+=item.price*remainingQuantity
+    }
+
+    const amount=remainingProductAmount+order.shippingFee
 
     await Wallet.findOneAndUpdate(
         {userId},
@@ -82,6 +91,45 @@ async function cancellationRefund(userId,order){
     return transaction
 }
 
+async function partialCancellationRefund(userId,order,amount,transactionId){
+    const existingTransaction=await walletTransaction.findOne({transactionId})
 
-module.exports={getMyWallet,cancellationRefund}
+    if(existingTransaction){
+        return existingTransaction
+    }
+
+    if(!Number.isFinite(amount) || amount <=0){
+        return null
+    }
+
+    const existingWallet= await Wallet.findOneAndUpdate(
+        {userId},
+        {$setOnInsert:{userId,walletBalance:0}},
+        {new:true,upsert:true}
+    )
+
+    const wallet= await Wallet.findOneAndUpdate(
+        {_id:existingWallet._id},
+        {$inc:{walletBalance:amount}},
+        {new:true,runValidators:true}
+    )
+
+    const balanceBefore=wallet.walletBalance-amount
+
+    const transaction=await walletTransaction.create({
+        walletId:wallet._id,
+        transactionId,
+        type:"Refund-Cancel",
+        description:"partial order cancellation refund",
+        amount,
+        balanceBefore,
+        balanceAfter:wallet.walletBalance,
+        paymentMethod:"WALLET",
+        orderId:order._id
+    })
+    return transaction
+}
+
+
+module.exports={getMyWallet,cancellationRefund,partialCancellationRefund}
 

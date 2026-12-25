@@ -125,7 +125,21 @@ const RESPONSE_MESSAGES = {
     BRAND_RESTORED:"brand restored",
     CATEGORY_RESTORED:"category restored successfully",
     INVALID_IMAGES:"Invalid existing images data",
-    
+    PRODUCT_ALREADY_EXISTS:"A product with this name already exists",
+    PRODUCT_INVALID:"Product name must contain at least one letter",
+    DESCRIPTION_INVALID:"description name must contain at least one letter",
+    CATEGORY_INVALID:"category name must contain at least one letter",
+    BRAND_INVALID:"brand name must contain at least one letter",
+    FULL_NAME_REQUIRED:"Full name is required",
+    ENTER_VALID_NUMBER:"Enter a valid 10-digit phone number",
+    ADDRESS_LINE1_REQUIRED:"Address line 1 is required",
+    CITY_REQUIRED:"City is required",
+    STATE_REQUIRED:"State is required",
+    ENTER_VALID_PINNUMBER:"Enter a valid 6-digit pincode",
+    INVALID_ADDRESS_TYPE:"Invalid address type",
+    NAME_INVALID:"name is invalid",
+    ADDRESS_LINE1_INVALID:"address line 1 is invalid",
+    CITY_INVALID:"city is invalid",
 
     //CUSTOMER
 

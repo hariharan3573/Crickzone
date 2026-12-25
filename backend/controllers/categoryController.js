@@ -17,6 +17,13 @@ async function addCategory(req,res,next){
             return res.status(HTTP_STATUS.BAD_REQUEST).json({success:false,message:RESPONSE_MESSAGES.CATEGORY_NAME_REQUIRED});
         }
 
+                        if(!/[\p{L}]/u.test(name)){
+                    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+                        success:false,
+                        message:RESPONSE_MESSAGES.CATEGORY_INVALID
+                    })
+                }
+
         if(isListed !=="true" && isListed !=="false"){
             if(req.file?.path){
                 await fs.unlink(req.file.path).catch(()=>{})
@@ -133,6 +140,13 @@ async function updateCategory(req,res,next){
             }
             return res.status(HTTP_STATUS.BAD_REQUEST).json({success:false,message:RESPONSE_MESSAGES.CATEGORY_NAME_ALREADY_EXISTS});
         }
+
+                                        if(!/[\p{L}]/u.test(name)){
+                    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+                        success:false,
+                        message:RESPONSE_MESSAGES.CATEGORY_INVALID
+                    })
+                }
 
 
         const updates={name:name.trim()};

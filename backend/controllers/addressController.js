@@ -20,6 +20,69 @@ async function addAddress(req,res,next){
         const {userId}=req.session;
         const data=req.body;
 
+if (!data.fullName?.trim()) {
+    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message:RESPONSE_MESSAGES.FULL_NAME_REQUIRED
+    });
+}
+
+        if(!/[\p{L}]/u.test(data.fullName)){
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({
+                success:false,
+             message:RESPONSE_MESSAGES.NAME_INVALID
+                })
+            }
+
+if (!/^[6-9]\d{9}$/.test(data.phone?.trim() || "")) {
+    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message:RESPONSE_MESSAGES.ENTER_VALID_NUMBER
+    });
+}
+
+if (!data.addressLine1?.trim()) {
+    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message:RESPONSE_MESSAGES.ADDRESS_LINE1_REQUIRED
+    });
+}
+
+if (!data.city?.trim()) {
+    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message:RESPONSE_MESSAGES.CITY_REQUIRED
+    });
+}
+
+        if(!/[\p{L}]/u.test(data.city)){
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({
+                success:false,
+             message:RESPONSE_MESSAGES.CITY_INVALID
+                })
+            }
+
+if (!data.state?.trim()) {
+    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message:RESPONSE_MESSAGES.STATE_REQUIRED
+    });
+}
+
+if (!/^\d{6}$/.test(data.pincode?.trim() || "")) {
+    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message:RESPONSE_MESSAGES.ENTER_VALID_PINNUMBER
+    });
+}
+
+if (data.addressType && !["home", "office", "other"].includes(data.addressType)) {
+    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message:RESPONSE_MESSAGES.INVALID_ADDRESS_TYPE
+    });
+}
+
         const address=await addressService.addAddress(userId,data);
 
         res.status(HTTP_STATUS.CREATED).json({success:true,message:RESPONSE_MESSAGES.ADDRESS_UPDATED,address});
@@ -33,6 +96,70 @@ async function updateAddress(req,res,next){
         const {userId}=req.session;
         const addressId=req.params.id;
         const data=req.body;
+
+if (!data.fullName?.trim()) {
+    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message:RESPONSE_MESSAGES.FULL_NAME_REQUIRED
+    });
+}
+
+        if(!/[\p{L}]/u.test(data.fullName)){
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({
+                success:false,
+             message:RESPONSE_MESSAGES.NAME_INVALID
+                })
+            }
+
+if (!/^[6-9]\d{9}$/.test(data.phone?.trim() || "")) {
+    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message:RESPONSE_MESSAGES.ENTER_VALID_NUMBER
+    });
+}
+
+if (!data.addressLine1?.trim()) {
+    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message:RESPONSE_MESSAGES.ADDRESS_LINE1_REQUIRED
+    });
+}
+
+if (!data.city?.trim()) {
+    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message:RESPONSE_MESSAGES.CITY_REQUIRED
+    });
+}
+
+        if(!/[\p{L}]/u.test(data.city)){
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({
+                success:false,
+             message:RESPONSE_MESSAGES.CITY_INVALID
+                })
+            }
+
+
+if (!data.state?.trim()) {
+    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message:RESPONSE_MESSAGES.STATE_REQUIRED
+    });
+}
+
+if (!/^\d{6}$/.test(data.pincode?.trim() || "")) {
+    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message:RESPONSE_MESSAGES.ENTER_VALID_PINNUMBER
+    });
+}
+
+if (data.addressType && !["home", "office", "other"].includes(data.addressType)) {
+    return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message:RESPONSE_MESSAGES.INVALID_ADDRESS_TYPE
+    });
+}
 
         const address=await addressService.updateAddress(userId,addressId,data);
 

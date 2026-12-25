@@ -45,6 +45,7 @@ for(const cartItem of cart.items){
     discountAmount+=itemResult.orderItem.discountAmount
 
 
+
     
 }
 
@@ -52,6 +53,11 @@ const shippingFee=100;
 
 const estimatedDelivery=new Date();
 estimatedDelivery.setDate(estimatedDelivery.getDate()+7);
+
+
+for( const item of orderItems){
+    await inventory(item.productId,item.variantSku,item.quantity,"deduct")
+}
 
 
 
@@ -137,8 +143,6 @@ async function getMyOrder(userId,page,limit,status,search){
         filter.status="delivered"
     }else if(status === "cancelled"){
         filter.status="cancelled"
-    }else if(status === "partially cancelled"){
-        filter.status = "partially cancelled"
     }else if(status === "failed"){
         filter.paymentStatus="failed"
     }else if(status === "returned"){
@@ -202,36 +206,47 @@ async function getOrderDetails(userId,orderId){
         return null
     }
 
-    let refundType=null
+const refundTypes=[]
 
-    if(order.returnStatus === "completed"){
-        refundType="Refund-Return"
-    }else if(order.status === "cancelled"){
-        refundType="Refund-Cancel"
+if(order.returnStatus === "completed"){
+    refundTypes.push("Refund-Return")
+}
+
+let hasCancelledItem=false
+
+for(const item of order.items){
+    if((item.cancelledQuantity || 0)>0){
+        hasCancelledItem=true
+        break
     }
+}
 
-    if(refundType){
+if(order.status === "cancelled" || hasCancelledItem){
+    refundTypes.push("Refund-Cancel")
+}
+
+    if(refundTypes.length>0){
         const wallet= await Wallet.findOne({userId})
         .select("_id")
         .lean()
 
         if(wallet){
-            const transaction =await walletTransaction.findOne({
+            const transaction =await walletTransaction.find({
                 walletId:wallet._id,
                 orderId:order._id,
-                type:refundType
+                type:{$in:refundTypes}
             })
             .select("transactionId amount createdAt")
             .lean()
 
-            if(transaction){
-                order.refund={
-                    method:"CRICKZONE Wallet",
-                    transactionId:transaction.transactionId,
-                    amount:transaction.amount,
-                    refundedAt:transaction.createdAt
+            order.refunds=transaction.map((transactions)=>{
+                return {
+                    method:"CRICKZONE WALLET",
+                    transactionId:transactions.transactionId,
+                    amount:transactions.amount,
+                    refundedAt:transactions.createdAt
                 }
-            }
+            })
         }
     }
 
@@ -250,16 +265,13 @@ async function cancelOrder(userId, orderId){
         userId
     })
 
-    if(!order){
-        return null
-    }
 
-    if(order.status !== "order placed"){
+    if(!order || order.status !== "order placed"){
         return null
     }
 
     if(order.paymentMethod === "COD"){
-        return Order.findOneAndUpdate(
+        const cancelledOrder= await Order.findOneAndUpdate(
             {
                 _id:order._id,
                 userId,
@@ -280,6 +292,28 @@ async function cancelOrder(userId, orderId){
             path:"addressId",
             select:"fullName phone addressLine1 addressLine2 city state pincode landmark addressType"
         })
+
+        if(!cancelledOrder){
+            return null
+        }
+
+        for(const item of cancelledOrder.items){
+            const remainingQuantity=item.quantity-(item.cancelledQuantity || 0)
+
+            await inventory(item.productId,item.variantSku,remainingQuantity,"restore")
+
+            item.cancelledQuantity=item.quantity
+            item.itemStatus="Cancelled"
+            item.cancelledAt=new Date()
+
+            
+        }
+
+        await cancelledOrder.save()
+
+        return cancelledOrder
+
+
     }
 
     const razorpayOrder=await paymentService.fetchRazorpayOrder(order.razorpayOrderId);
@@ -313,7 +347,24 @@ async function cancelOrder(userId, orderId){
     if(!updatedOrder){
         return null
     }
+
+    for (const item of updatedOrder.items) {
+    item.cancelledQuantity = item.quantity;
+    item.itemStatus = "Cancelled";
+    item.cancelledAt = new Date();
+}
+
+await updatedOrder.save();
+
+
         await walletService.cancellationRefund(userId,order)
+
+        for(const item of order.items){
+            const remainingQuantity=item.quantity-(item.cancelledQuantity)
+
+            await inventory(item.productId,item.variantSku,remainingQuantity,"restore")
+
+        }
     
     return Order.findById(updatedOrder._id).populate({
         path:"addressId",
@@ -428,6 +479,12 @@ async function verifyRazorpayPayment(userId,razorpayOrderId,razorpayPaymentId,ra
     if(!paymentVerifiy){
         return null
     }
+
+    for (const item of order.items) {
+await inventory(item.productId,item.variantSku,item.quantity,"deduct");
+
+
+}
 
     const updatedOrder=await Order.findOneAndUpdate(
         {
@@ -627,9 +684,131 @@ async function getInvoiceOrder(userId,orderId){
     return order
 }
 
+async function inventory(productId,variantSku,quantity,operation){
+    const filter={
+        _id:productId,
+        variants:{
+            $elemMatch:{variantSku}
+        }
+    }
+
+    const stockChange=operation==="deduct"?-quantity:quantity;
+
+    await Product.updateOne(
+            filter,
+        {
+            $inc:{"variants.$.stock":stockChange}
+        }
+    )
+
+}
+
+async function specificOrderCancel(userId,orderId,itemId,quantity){
+    if(!mongoose.Types.ObjectId.isValid(orderId) || !mongoose.Types.ObjectId.isValid(itemId) || !Number.isInteger(quantity)|| quantity <=0){
+        return null
+    }
+
+    const order =await Order.findOne({
+        _id:orderId,userId
+    })
+
+    if(!order || order.status!=="order placed"){
+        return null
+    }
+
+    if(order.paymentMethod !== "COD" && order.paymentMethod !== "Razorpay"){
+        return null;
+    }
+
+    if(order.paymentMethod === "Razorpay" && order.paymentStatus !== "paid"){
+        return null;
+    }
+
+        const item=order.items.id(itemId)
+
+        if(!item || item.itemStatus === "Cancelled"){
+            return null
+        }
+
+        const cancelledQuantity=item.cancelledQuantity || 0;
+        const remainingQuantity=item.quantity-cancelledQuantity
+
+        if(quantity>remainingQuantity){
+            return null
+        }
+
+        const newCancelledQuantity=cancelledQuantity+quantity;
+        const itemFullyCancelled= newCancelledQuantity === item.quantity
+
+        const itemUpdate={$inc:{"items.$.cancelledQuantity":quantity}}
+
+        if(itemFullyCancelled){
+            itemUpdate.$set={"items.$.itemStatus":"Cancelled","items.$.cancelledAt":new Date()}
+        }
+
+        const updatedOrder=await Order.findOneAndUpdate(
+            {
+                _id:orderId,userId,
+                status:"order placed",
+                items:{
+                    $elemMatch:{_id:itemId}
+                }
+            },
+            itemUpdate,
+            {
+                new:true,
+                runValidators:true
+            }
+        ).populate({
+            path:"addressId",
+            select: "fullName phone addressLine1 addressLine2 city state pincode landmark addressType"
+        })
+
+        if(!updatedOrder){
+            return null
+        }
+
+        await inventory(item.productId, item.variantSku, quantity, "restore");
+
+        let allItemsCancelled=true
+
+        for(let orderItem of updatedOrder.items){
+            const cancelledQuantity=orderItem.cancelledQuantity || 0
+
+            if(cancelledQuantity < orderItem.quantity){
+                allItemsCancelled=false
+                break
+            }
+        }
+
+            if(order.paymentMethod === "Razorpay"){
+            let refundAmount=item.price*quantity;
+
+            if(allItemsCancelled){
+                refundAmount+=order.shippingFee
+            }
+
+    const transactionId=`Cancel-Refund-${order._id}-${itemId}-${newCancelledQuantity}`;
+        
+
+await walletService.partialCancellationRefund(userId,order,refundAmount,transactionId)
+
+        }
+
+        if(allItemsCancelled){
+            updatedOrder.status="cancelled"
+            updatedOrder.cancelledAt=new Date()
+        }
+
+        await updatedOrder.save()
 
 
-module.exports={placeCodOrder,getMyOrder,getOrderDetails,cancelOrder,createRazorpayOrder,verifyRazorpayPayment,razorpayPaymentFailure,retryRazorpayOrder,requestOrderReturn,getInvoiceOrder}
+        return updatedOrder
+}
+
+
+
+module.exports={placeCodOrder,getMyOrder,getOrderDetails,cancelOrder,createRazorpayOrder,verifyRazorpayPayment,razorpayPaymentFailure,retryRazorpayOrder,requestOrderReturn,getInvoiceOrder,inventory,specificOrderCancel}
 
 
 

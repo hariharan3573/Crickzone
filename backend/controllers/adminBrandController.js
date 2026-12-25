@@ -77,6 +77,13 @@ async function adminAddBrand(req,res,next){
             })
         }
 
+                                if(!/[\p{L}]/u.test(name)){
+                            return res.status(HTTP_STATUS.BAD_REQUEST).json({
+                                success:false,
+                                message:RESPONSE_MESSAGES.BRAND_INVALID
+                            })
+                        }
+
         if(isActive !== "true" && isActive !== "false"){
             if(req.file?.path){
                 await fs.unlink(req.file.path).catch(()=>{})
@@ -154,6 +161,14 @@ async function adminEditBrand(req,res,next){
                 success:false,message:RESPONSE_MESSAGES.BRAND_NAME_ALREADY_EXISTS
             })
         }
+
+        
+                                if(!/[\p{L}]/u.test(name)){
+                            return res.status(HTTP_STATUS.BAD_REQUEST).json({
+                                success:false,
+                                message:RESPONSE_MESSAGES.BRAND_INVALID
+                            })
+                        }
 
         const updated={name:name.trim()}
 

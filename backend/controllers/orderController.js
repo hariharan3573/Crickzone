@@ -51,7 +51,6 @@ async function getMyOrder(req,res,next){
             "cancelled",
             "failed",
             "returned",
-            "partially cancelled"
         ]
 
         if(!Number.isInteger(page) || page < 1 || !Number.isInteger(limit) || limit < 1 || limit >20){
@@ -109,7 +108,16 @@ async function cancelOrder(req,res,next){
         const userId=req.session.userId
         const orderId=req.params.orderId;
 
-        const result=await orderService.cancelOrder(userId,orderId);
+        const {itemId,quantity}=req.body || {}
+
+        let result
+
+        if(itemId && quantity){
+
+            result= await orderService.specificOrderCancel(userId,orderId,itemId,quantity)
+        }else {
+            result=await orderService.cancelOrder(userId,orderId);
+        }
 
         if(!result){
             return res.status(HTTP_STATUS.BAD_REQUEST).json({
