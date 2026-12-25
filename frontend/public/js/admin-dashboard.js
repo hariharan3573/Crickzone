@@ -44,6 +44,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const paginationInfo =
         document.getElementById("paginationInfo");
 
+        const pageNumberButtons =
+    document.getElementById("pageNumberButtons");
+
     const sectionMessage =
         document.getElementById("sectionMessage");
 
@@ -60,6 +63,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const limit = 10;
 
     let totalPages = 1;
+
+    let displayedCustomers = 0;
+let totalCustomersCount = 0;
 
 
     /* ================= FORMAT DATE ================= */
@@ -281,6 +287,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const pagination =
                 result.pagination || {};
 
+                displayedCustomers = customers.length;
+
+totalCustomersCount =
+    Number(pagination.totalCustomers) || 0;
+
 
             currentPage =
                 Number(pagination.currentPage) || page;
@@ -325,6 +336,9 @@ document.addEventListener("DOMContentLoaded", () => {
             currentPage = 1;
 
             totalPages = 1;
+
+            displayedCustomers = 0;
+totalCustomersCount = 0;
 
             updatePagination();
 
@@ -434,55 +448,71 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* ================= PAGINATION ================= */
+/* ================= PAGINATION ================= */
 
-    function updatePagination() {
+function updatePagination() {
 
-        paginationInfo.textContent =
-            `Page ${currentPage} of ${totalPages}`;
+    // Customer count
+paginationInfo.textContent =
+    `Page ${currentPage} of ${totalPages} · ${totalCustomersCount} customers`;
 
+    // Previous button
+    previousPageButton.disabled =
+        currentPage <= 1;
 
-        previousPageButton.disabled =
-            currentPage <= 1;
+    // Next button
+    nextPageButton.disabled =
+        currentPage >= totalPages;
 
+    // Clear old page buttons
+    pageNumberButtons.innerHTML = "";
 
-        nextPageButton.disabled =
-            currentPage >= totalPages;
+    // Create numbered buttons
+    for (let page = 1; page <= totalPages; page++) {
 
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "page-number-button";
+        button.textContent = page;
+
+        if (page === currentPage) {
+            button.classList.add("active");
+            button.setAttribute("aria-current", "page");
+        }
+
+        button.addEventListener("click", () => {
+
+            if (page !== currentPage) {
+                loadCustomers(page);
+            }
+
+        });
+
+        pageNumberButtons.appendChild(button);
+    }
+}
+
+/* ================= PREVIOUS BUTTON ================= */
+
+previousPageButton.addEventListener("click", () => {
+
+    if (currentPage > 1) {
+        loadCustomers(currentPage - 1);
     }
 
-
-    previousPageButton.addEventListener(
-        "click",
-        () => {
-
-            if (currentPage <= 1) {
-                return;
-            }
-
-            loadCustomers(
-                currentPage - 1
-            );
-
-        }
-    );
+});
 
 
-    nextPageButton.addEventListener(
-        "click",
-        () => {
+/* ================= NEXT BUTTON ================= */
 
-            if (currentPage >= totalPages) {
-                return;
-            }
+nextPageButton.addEventListener("click", () => {
 
-            loadCustomers(
-                currentPage + 1
-            );
+    if (currentPage < totalPages) {
+        loadCustomers(currentPage + 1);
+    }
 
-        }
-    );
-
+});
 
     /* ================= CHANGE ACTIVE CARD ================= */
 

@@ -67,10 +67,10 @@ const returnReasonDisplay = document.getElementById("returnReasonDisplay");
 
 // Refund Details Elements
 const refundDetailsSection = document.getElementById("refundDetailsSection");
-const refundMethod = document.getElementById("refundMethod");
-const refundTransactionId = document.getElementById("refundTransactionId");
-const refundDate = document.getElementById("refundDate");
-const refundAmount = document.getElementById("refundAmount");
+const refundTransactionsList = document.getElementById("refundTransactionsList");
+const viewRefundDetailsButton = document.getElementById("viewRefundDetailsButton");
+const refundDetailsModal = document.getElementById("refundDetailsModal");
+const closeRefundModalButton = document.getElementById("closeRefundModalButton");
 
 // Cancellation Status Elements
 const cancelStatusSection = document.getElementById("cancelStatusSection");
@@ -166,80 +166,206 @@ if (String(status).toLowerCase() === "cancelled") {
     });
 }
 
-    function renderOrderItems(items) {
-        orderItemsListElement.replaceChildren();
+function renderOrderItems(items) {
+    orderItemsListElement.replaceChildren();
 
-        orderItemsCountElement.textContent =
-            `${items.length} item${items.length === 1 ? "" : "s"}`;
+    orderItemsCountElement.textContent =
+        `${items.length} item${items.length === 1 ? "" : "s"}`;
 
-        items.forEach((item) => {
-            console.log("Order item image path:", item.image);
-            const itemElement = document.createElement("div");
-            itemElement.className = "order-item";
+    const orderStatus = String(currentOrder?.status || "").toLowerCase();
+    const paymentStatus = String(currentOrder?.paymentStatus || "").toLowerCase();
+    const paymentMethod = String(currentOrder?.paymentMethod || "").toLowerCase();
 
-            const imageElement = document.createElement("img");
-            imageElement.className = "order-item-image";
-            imageElement.alt = item.productName || "Product image";
+    const canCancelItems =
+        orderStatus === "order placed" &&
+        (
+            paymentMethod === "cod" ||
+            (paymentMethod === "razorpay" && paymentStatus === "paid")
+        );
 
-if (item.image) {
-    const imagePath = item.image
-        .trim()
-        .replace(/\\/g, "/")
-        .replace(/^\/+/, "");
+    items.forEach((item) => {
+        const itemElement = document.createElement("div");
+        itemElement.className = "order-item";
 
-    if (imagePath.startsWith("http")) {
-        imageElement.src = imagePath;
-    } else if (imagePath.startsWith("uploads/")) {
-        imageElement.src = `/${imagePath}`;
-    } else if (imagePath.startsWith("adminProducts/")) {
-        imageElement.src = `/uploads/${imagePath}`;
-    } else {
-        imageElement.src = `/uploads/adminProducts/${imagePath}`;
-    }
+        const imageElement = document.createElement("img");
+        imageElement.className = "order-item-image";
+        imageElement.alt = item.productName || "Product image";
+
+        if (item.image) {
+            const imagePath = item.image
+                .trim()
+                .replace(/\\/g, "/")
+                .replace(/^\/+/, "");
+
+            if (imagePath.startsWith("http")) {
+                imageElement.src = imagePath;
+            } else if (imagePath.startsWith("uploads/")) {
+                imageElement.src = `/${imagePath}`;
+            } else if (imagePath.startsWith("adminProducts/")) {
+                imageElement.src = `/uploads/${imagePath}`;
+            } else {
+                imageElement.src = `/uploads/adminProducts/${imagePath}`;
+            }
+        }
+
+        const infoElement = document.createElement("div");
+        infoElement.className = "order-item-info";
+
+        const nameElement = document.createElement("p");
+        nameElement.className = "order-item-name";
+        setText(nameElement, item.productName);
+
+        const brandElement = document.createElement("p");
+        brandElement.className = "order-item-brand";
+        setText(
+            brandElement,
+            item.brand ? `Brand: ${item.brand}` : "Brand unavailable"
+        );
+
+        const variantElement = document.createElement("p");
+        variantElement.className = "order-item-variant";
+        setText(
+            variantElement,
+            item.variantLabel || "Variant details unavailable"
+        );
+
+        const quantityElement = document.createElement("p");
+        quantityElement.className = "order-item-quantity";
+
+        const orderedQuantity = Number(item.quantity) || 0;
+        const cancelledQuantity = Number(item.cancelledQuantity) || 0;
+        const remainingQuantity = Math.max(
+            0,
+            orderedQuantity - cancelledQuantity
+        );
+
+        setText(
+            quantityElement,
+            `Ordered: ${orderedQuantity} | Cancelled: ${cancelledQuantity} | Remaining: ${remainingQuantity}`
+        );
+
+        const priceElement = document.createElement("p");
+        priceElement.className = "order-item-price";
+        setText(priceElement, formatCurrency(item.price));
+
+        infoElement.append(
+            nameElement,
+            brandElement,
+            variantElement,
+            quantityElement
+        );
+
+        // Add cancellation controls only when this item has active quantity.
+        if (
+            canCancelItems &&
+            remainingQuantity > 0 &&
+            item._id
+        ) {
+           const cancellationControls = document.createElement("div");
+cancellationControls.className = "item-cancellation-controls";
+
+const quantityStepper = document.createElement("div");
+quantityStepper.className = "cancel-quantity-stepper";
+
+const decreaseButton = document.createElement("button");
+decreaseButton.type = "button";
+decreaseButton.className = "quantity-stepper-button";
+decreaseButton.textContent = "−";
+decreaseButton.setAttribute("aria-label", "Decrease quantity");
+
+const quantityInput = document.createElement("input");
+quantityInput.type = "text";
+quantityInput.className = "cancel-item-quantity";
+quantityInput.value = "1";
+quantityInput.readOnly = true;
+quantityInput.dataset.itemId = item._id;
+
+const increaseButton = document.createElement("button");
+increaseButton.type = "button";
+increaseButton.className = "quantity-stepper-button";
+increaseButton.textContent = "+";
+increaseButton.setAttribute("aria-label", "Increase quantity");
+
+const quantityMessage = document.createElement("p");
+quantityMessage.className = "cancel-quantity-message";
+quantityMessage.hidden = true;
+quantityMessage.setAttribute("role", "status");
+
+let messageTimer;
+
+function showQuantityMessage(message) {
+    quantityMessage.textContent = message;
+    quantityMessage.hidden = false;
+
+    clearTimeout(messageTimer);
+
+    messageTimer = setTimeout(() => {
+        quantityMessage.hidden = true;
+        quantityMessage.textContent = "";
+    }, 2500);
 }
 
-            const infoElement = document.createElement("div");
-            infoElement.className = "order-item-info";
+decreaseButton.addEventListener("click", () => {
+    const currentQuantity = Number(quantityInput.value);
 
-            const nameElement = document.createElement("p");
-            nameElement.className = "order-item-name";
-            setText(nameElement, item.productName);
-
-const brandElement = document.createElement("p");
-brandElement.className = "order-item-brand";
-setText(brandElement, item.brand ? `Brand: ${item.brand}` : "Brand unavailable");
-
-const variantElement = document.createElement("p");
-variantElement.className = "order-item-variant";
-setText(
-    variantElement,
-    item.variantLabel || "Variant details unavailable"
-);
-
-            const quantityElement = document.createElement("p");
-            quantityElement.className = "order-item-quantity";
-            setText(quantityElement, `Quantity: ${item.quantity}`);
-
-            const priceElement = document.createElement("p");
-            priceElement.className = "order-item-price";
-            setText(priceElement, formatCurrency(item.price));
-
-infoElement.append(
-    nameElement,
-    brandElement,
-    variantElement,
-    quantityElement
-);
-
-            itemElement.append(
-                imageElement,
-                infoElement,
-                priceElement
-            );
-
-            orderItemsListElement.appendChild(itemElement);
-        });
+    if (currentQuantity <= 1) {
+        showQuantityMessage("You cannot go below 1 item.");
+        return;
     }
+
+    quantityInput.value = String(currentQuantity - 1);
+    quantityMessage.hidden = true;
+});
+
+increaseButton.addEventListener("click", () => {
+    const currentQuantity = Number(quantityInput.value);
+
+    if (currentQuantity >= remainingQuantity) {
+        showQuantityMessage(
+            "You cannot cancel more items than you ordered."
+        );
+        return;
+    }
+
+    quantityInput.value = String(currentQuantity + 1);
+    quantityMessage.hidden = true;
+});
+
+quantityStepper.append(
+    decreaseButton,
+    quantityInput,
+    increaseButton
+);
+
+const cancelItemButton = document.createElement("button");
+cancelItemButton.type = "button";
+cancelItemButton.className = "cancel-item-button";
+cancelItemButton.textContent = "Cancel Item";
+cancelItemButton.dataset.itemId = item._id;
+
+cancellationControls.append(
+    quantityStepper,
+    cancelItemButton,
+    quantityMessage
+);
+
+infoElement.appendChild(cancellationControls);
+        } else if (remainingQuantity === 0) {
+            const cancelledLabel = document.createElement("p");
+            cancelledLabel.className = "item-cancelled-label";
+            cancelledLabel.textContent = "This item is fully cancelled.";
+            infoElement.appendChild(cancelledLabel);
+        }
+
+        itemElement.append(
+            imageElement,
+            infoElement,
+            priceElement
+        );
+
+        orderItemsListElement.appendChild(itemElement);
+    });
+}
 
 
 function renderOrder(order) {
@@ -269,29 +395,52 @@ returnOrderWrapper.hidden = !(
     order.returnStatus == null
 );
 
+
 // Return Status
 const isReturnRequested = returnStatus === "requested";
+const isReturnApproved = returnStatus === "approved";
+const isReturnRejected = returnStatus === "rejected";
 const isReturnCompleted = returnStatus === "completed";
+
+const hasReturnStatus =
+    isReturnRequested ||
+    isReturnApproved ||
+    isReturnRejected ||
+    isReturnCompleted;
 
 // Hide order tracker after return completion or cancellation
 document.querySelector(".order-tracker-card").hidden =
     isReturnCompleted || orderStatus === "cancelled";
 
-returnStatusSection.hidden = !(
-    isReturnRequested || isReturnCompleted
-);
+// Show return status for every recognized return state
+returnStatusSection.hidden = !hasReturnStatus;
 
-if (isReturnRequested) {
-    returnStatusTitle.textContent = "Return Requested";
+if (hasReturnStatus) {
+
+    if (isReturnRequested) {
+        returnStatusTitle.textContent =
+            "Your return request is under review.";
+
+    } else if (isReturnApproved) {
+        returnStatusTitle.textContent =
+            "Your return request has been approved.";
+
+    } else if (isReturnRejected) {
+        returnStatusTitle.textContent =
+            "Your return request has been rejected.";
+
+    } else if (isReturnCompleted) {
+        returnStatusTitle.textContent =
+            "Your return has been completed and the refund has been processed.";
+    }
 
     setText(returnReasonDisplay, order.returnReason);
-    setText(returnStatusDate, formatDate(order.returnRequestedAt));
 
-} else if (isReturnCompleted) {
-    returnStatusTitle.textContent = "Return Completed";
+    const returnDate = isReturnCompleted
+        ? order.returnedAt
+        : order.returnRequestedAt;
 
-    setText(returnReasonDisplay, order.returnReason);
-    setText(returnStatusDate, formatDate(order.returnedAt));
+    setText(returnStatusDate, formatDate(returnDate));
 }
 
 // Cancellation Status
@@ -304,33 +453,92 @@ if (isCancelled) {
 }
 
 // Refund Details
-const refund = order.refund;
+const refunds = Array.isArray(order.refunds)
+    ? order.refunds
+    : [];
 
-refundDetailsSection.hidden = !refund;
+refundTransactionsList.replaceChildren();
 
-if (refund) {
-    setText(refundMethod, refund.method);
-    setText(refundTransactionId, refund.transactionId);
-    setText(refundAmount, formatCurrency(refund.amount));
-    setText(refundDate, formatDate(refund.refundedAt));
+refundDetailsSection.hidden = refunds.length === 0;
+
+for (const [index, refund] of refunds.entries()) {
+
+    const transactionElement = document.createElement("div");
+    transactionElement.className = "refund-transaction";
+
+    const titleElement = document.createElement("h4");
+    titleElement.textContent = `Refund ${index + 1}`;
+
+    const refundDetails = [
+        {
+            label: "Refund Method",
+            value: refund.method || "CRICKZONE WALLET"
+        },
+        {
+            label: "Transaction ID",
+            value: refund.transactionId || "Not available"
+        },
+        {
+            label: "Refund Amount",
+            value: formatCurrency(refund.amount)
+        },
+        {
+            label: "Refund Date",
+            value: formatDate(refund.refundedAt)
+        }
+    ];
+
+    transactionElement.appendChild(titleElement);
+
+    for (const detail of refundDetails) {
+        const row = document.createElement("div");
+        row.className = "payment-summary-row";
+
+        const label = document.createElement("span");
+        label.textContent = detail.label;
+
+        const value = document.createElement("strong");
+        value.textContent = detail.value;
+
+        row.append(label, value);
+        transactionElement.appendChild(row);
+    }
+
+    refundTransactionsList.appendChild(transactionElement);
 }
 
     setText(orderIdElement, order._id);
     setText(orderDateElement, formatDate(order.createdAt));
 
-    const displayStatus = order.status === "order placed"
+const isPaymentFailed =
+    String(order.paymentStatus).toLowerCase() === "failed";
+
+const displayStatus = isPaymentFailed
+    ? "Payment Failed"
+    : order.status === "order placed"
         ? "Order Placed"
         : order.status.charAt(0).toUpperCase() + order.status.slice(1);
 
-    setText(orderStatusElement, displayStatus);
+setText(orderStatusElement, displayStatus);
 
+// Hide delivery progress when payment has failed.
+const orderTrackerCard = document
+    .getElementById("orderTracker")
+    .closest(".order-tracker-card");
+
+orderTrackerCard.hidden = isPaymentFailed;
+
+if (!isPaymentFailed) {
     updateOrderTracker(order.status);
+}
         setText(paymentMethodElement, order.paymentMethod);
         setText(paymentStatusElement, order.paymentStatus);
-        setText(
-            estimatedDeliveryElement,
-            formatDate(order.estimatedDelivery)
-        );
+setText(
+    estimatedDeliveryElement,
+    isPaymentFailed
+        ? "Not applicable"
+        : formatDate(order.estimatedDelivery)
+);
 
         const address = order.addressId;
 
@@ -356,31 +564,78 @@ if (refund) {
             setText(addressFullElement, "");
         }
 
+
+        // Calculate the payment summary using remaining quantities.
+        let remainingItemsTotal = 0;
+        let remainingDiscountAmount = 0;
+        let hasRemainingItems = false;
+
+        for (const item of order.items || []) {
+            const remainingQuantity = Math.max(
+                0,
+                Number(item.quantity || 0) -
+                Number(item.cancelledQuantity || 0)
+            );
+
+            if (remainingQuantity > 0) {
+                hasRemainingItems = true;
+            }
+
+            remainingItemsTotal +=
+                Number(item.originalPrice || 0) * remainingQuantity;
+
+            remainingDiscountAmount +=
+                (Number(item.originalPrice || 0) -
+                 Number(item.price || 0)) * remainingQuantity;
+        }
+
+        const remainingShippingFee = hasRemainingItems
+            ? Number(order.shippingFee || 0)
+            : 0;
+
+        const remainingFinalTotal =
+            remainingItemsTotal -
+            remainingDiscountAmount +
+            remainingShippingFee;
+
         setText(
             itemsTotalElement,
-            formatCurrency(order.itemsTotal)
+            formatCurrency(remainingItemsTotal)
         );
 
         setText(
             discountAmountElement,
-            formatCurrency(order.discountAmount)
+            formatCurrency(remainingDiscountAmount)
         );
 
         setText(
             shippingFeeElement,
-            formatCurrency(order.shippingFee)
+            formatCurrency(remainingShippingFee)
         );
 
         setText(
             finalTotalElement,
-            formatCurrency(order.finalTotal)
+            formatCurrency(remainingFinalTotal)
         );
+
 
         renderOrderItems(order.items || []);
 
         messageElement.hidden = true;
         contentElement.hidden = false;
     }
+
+    function openRefundModal() {
+    if (!refundDetailsSection.hidden) {
+        refundDetailsModal.hidden = false;
+        closeRefundModalButton.focus();
+    }
+}
+
+function closeRefundModal() {
+    refundDetailsModal.hidden = true;
+    viewRefundDetailsButton.focus();
+}
 
     async function cancelOrder() {
         if (!currentOrder || cancelOrderButton.disabled) {
@@ -419,7 +674,7 @@ if (!confirmed) {
             return;
         }
 
-        renderOrder(result.data);
+        await loadOrderDetails();
 
         messageElement.textContent = result.message;
         messageElement.hidden = false;
@@ -433,6 +688,101 @@ if (!confirmed) {
     } finally {
         cancelOrderButton.disabled = false;
         cancelOrderButton.textContent = "Cancel Order";
+    }
+}
+
+async function cancelOrderItem(button) {
+    if (!currentOrder || button.disabled) {
+        return;
+    }
+
+    const itemId = button.dataset.itemId;
+
+    const quantityInput = orderItemsListElement.querySelector(
+        `.cancel-item-quantity[data-item-id="${itemId}"]`
+    );
+
+    const quantity = Number(quantityInput?.value);
+
+    const item = currentOrder.items.find(
+        (orderItem) => String(orderItem._id) === String(itemId)
+    );
+
+    if (!item) {
+        messageElement.textContent = "Order item not found.";
+        messageElement.hidden = false;
+        return;
+    }
+
+    const remainingQuantity =
+        Number(item.quantity) - Number(item.cancelledQuantity || 0);
+
+    if (
+        !Number.isInteger(quantity) ||
+        quantity < 1 ||
+        quantity > remainingQuantity
+    ) {
+        messageElement.textContent =
+            `Enter a quantity between 1 and ${remainingQuantity}.`;
+
+        messageElement.hidden = false;
+        return;
+    }
+
+    const confirmed = await showConfirm({
+        title: "Cancel Item",
+        message: `Are you sure you want to cancel ${quantity} unit(s) of ${item.productName}?`,
+        confirmText: "Yes, Cancel Item",
+        cancelText: "No, Keep Item"
+    });
+
+    if (!confirmed) {
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Cancelling...";
+
+    try {
+        const response = await fetch(
+            `/api/orders/${encodeURIComponent(orderId)}/cancel`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    itemId,
+                    quantity
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Unable to cancel this item."
+            );
+        }
+
+        await loadOrderDetails();
+
+        messageElement.textContent =
+            result.message || "Item cancelled successfully.";
+
+        messageElement.hidden = false;
+
+    } catch (error) {
+        messageElement.textContent =
+            error.message || "Network error. Please try again.";
+
+        messageElement.hidden = false;
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Cancel Item";
     }
 }
 
@@ -592,8 +942,39 @@ async function downloadInvoice() {
     }
 
 cancelOrderButton.addEventListener("click", cancelOrder);
+viewRefundDetailsButton.addEventListener("click", openRefundModal);
+
+closeRefundModalButton.addEventListener("click", closeRefundModal);
+
+refundDetailsModal.addEventListener("click", (event) => {
+    if (event.target === refundDetailsModal) {
+        closeRefundModal();
+    }
+});
+
+refundDetailsModal.addEventListener("click", (event) => {
+    if (event.target === refundDetailsModal) {
+        closeRefundModal();
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !refundDetailsModal.hidden) {
+        closeRefundModal();
+    }
+});
 returnOrderButton.addEventListener("click", returnOrder);
 downloadInvoiceButton.addEventListener("click", downloadInvoice);
+
+orderItemsListElement.addEventListener("click", (event) => {
+    const button = event.target.closest(".cancel-item-button");
+
+    if (!button) {
+        return;
+    }
+
+    cancelOrderItem(button);
+});
 
    loadCartCount();
 

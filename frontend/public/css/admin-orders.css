@@ -698,3 +698,9 @@ button {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+.status-badge.payment-failed {
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}

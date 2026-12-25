@@ -738,10 +738,16 @@ addressForm.addEventListener("submit", async event => {
 
     let isValid = true;
 
-    if (!fullName) {
-        showAddressError("fullNameError", "Full name is required.");
-        isValid = false;
-    }
+if (!fullName) {
+    showAddressError("fullNameError", "Full name is required.");
+    isValid = false;
+} else if (!/^[\p{L} ]+$/u.test(fullName)) {
+    showAddressError(
+        "fullNameError",
+        "Name must contain only letters and spaces."
+    );
+    isValid = false;
+}
 
     if (!phone) {
         showAddressError("phoneError", "Phone number is required.");

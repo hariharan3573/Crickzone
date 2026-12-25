@@ -330,31 +330,49 @@
                         <strong id="finalTotal">—</strong>
                     </div>
                     
-                    <!-- Refund Details -->
+<!-- Refund Details -->
+<!-- View Refund Details -->
 <div class="refund-details-section" id="refundDetailsSection" hidden>
+    <button
+        type="button"
+        class="view-refund-button"
+        id="viewRefundDetailsButton"
+    >
+        <i class="bi bi-wallet2"></i>
+        View Refund Details
+    </button>
+</div>
 
-    <h3>Refund Details</h3>
+<!-- Refund Details Modal -->
+<div
+    class="refund-modal"
+    id="refundDetailsModal"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="refundModalTitle"
+>
+    <div class="refund-modal-content">
 
-    <div class="payment-summary-row">
-        <span>Refund Method</span>
-        <strong id="refundMethod">—</strong>
+        <div class="refund-modal-header">
+            <h2 id="refundModalTitle">Refund Details</h2>
+
+            <button
+                type="button"
+                class="refund-modal-close"
+                id="closeRefundModalButton"
+                aria-label="Close refund details"
+            >
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div
+            class="refund-modal-body"
+            id="refundTransactionsList"
+        ></div>
+
     </div>
-
-    <div class="payment-summary-row">
-        <span>Transaction ID</span>
-        <strong id="refundTransactionId">—</strong>
-    </div>
-
-    <div class="payment-summary-row">
-        <span>Refund Amount</span>
-        <strong id="refundAmount">—</strong>
-    </div>
-
-    <div class="payment-summary-row">
-        <span>Refund Date</span>
-        <strong id="refundDate">—</strong>
-    </div>
-
 </div>
 
                 </article>

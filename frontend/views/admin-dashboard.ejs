@@ -46,7 +46,7 @@
                 href="/admin/dashboard"
                 class="sidebar-link active"
             >
-                <span class="sidebar-icon">▦</span>
+               
                 <span>Dashboard</span>
             </a>
 
@@ -55,13 +55,13 @@
                 href="/admin/products"
                 class="sidebar-link"
             >
-                <span class="sidebar-icon">▣</span>
+                
                 <span>Products</span>
             </a>
 
 
             <a href="/admin/categories"class="sidebar-link">
-                <span class="sidebar-icon">△</span>
+                
                 <span>Categories</span>
             </a>
 
@@ -70,7 +70,7 @@
                 href="/admin/orders"
                 class="sidebar-link"
             >
-                <span class="sidebar-icon">🛒</span>
+                
                 <span>Orders</span>
             </a>
 
@@ -79,7 +79,7 @@
                 href="/admin/customers"
                 class="sidebar-link"
             >
-                <span class="sidebar-icon">♟</span>
+                
                 <span>Customers</span>
             </a>
 
@@ -88,7 +88,7 @@
                 href="/admin/brands"
                 class="sidebar-link"
             >
-                <span class="sidebar-icon">✥</span>
+                
                 <span>Brand Management</span>
             </a>
 
@@ -97,7 +97,7 @@
                 href="/admin/formats"
                 class="sidebar-link"
             >
-                <span class="sidebar-icon">◇</span>
+                
                 <span>Format Management</span>
             </a>
 
@@ -106,7 +106,7 @@
                 href="/admin/coupons"
                 class="sidebar-link"
             >
-                <span class="sidebar-icon">▣</span>
+                
                 <span>Coupon Management</span>
             </a>
 
@@ -115,7 +115,7 @@
                 href="/admin/offers"
                 class="sidebar-link"
             >
-                <span class="sidebar-icon">◇</span>
+                
                 <span>Offer Management</span>
             </a>
 
@@ -124,7 +124,7 @@
                 href="/admin/payment-methods"
                 class="sidebar-link"
             >
-                <span class="sidebar-icon">▤</span>
+                
                 <span>Payment Methods</span>
             </a>
 
@@ -133,7 +133,7 @@
                 href="/admin/sales-report"
                 class="sidebar-link"
             >
-                <span class="sidebar-icon">▥</span>
+                
                 <span>Sales Report</span>
             </a>
 
@@ -142,7 +142,7 @@
                 href="/admin/profile"
                 class="sidebar-link"
             >
-                <span class="sidebar-icon">◯</span>
+                
                 <span>Profile</span>
             </a>
 
@@ -154,7 +154,7 @@
             id="logoutButton"
             class="logout-button"
         >
-            <span>↪</span>
+            
             Logout
         </button>
 
@@ -177,10 +177,6 @@
             <div class="admin-user">
 
                 <span>Admin</span>
-
-                <div class="admin-avatar">
-                    ◉
-                </div>
 
             </div>
 
@@ -447,37 +443,46 @@
 
                 <!-- ================= PAGINATION ================= -->
 
-                <div
-                    class="pagination-container"
-                    id="customerPagination"
-                >
-
-                    <button
-                        type="button"
-                        id="previousPageButton"
-                        class="pagination-button"
-                    >
-                        Previous
-                    </button>
 
 
-                    <span
-                        id="paginationInfo"
-                        class="pagination-info"
-                    >
-                        Page 1 of 1
-                    </span>
+<div
+    class="pagination-container"
+    id="customerPagination"
+>
 
+    <span
+        id="paginationInfo"
+        class="pagination-info"
+    >
+        Showing 0 of 0 customers
+    </span>
 
-                    <button
-                        type="button"
-                        id="nextPageButton"
-                        class="pagination-button"
-                    >
-                        Next
-                    </button>
+    <div class="pagination-controls">
 
-                </div>
+        <button
+            type="button"
+            id="previousPageButton"
+            class="pagination-button"
+        >
+            Prev
+        </button>
+
+        <div
+            id="pageNumberButtons"
+            class="page-number-buttons"
+        ></div>
+
+        <button
+            type="button"
+            id="nextPageButton"
+            class="pagination-button"
+        >
+            Next
+        </button>
+
+    </div>
+
+</div>
 
 
 

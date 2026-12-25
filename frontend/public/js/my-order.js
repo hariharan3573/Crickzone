@@ -138,7 +138,6 @@ function getDisplayStatus(order) {
         "out for delivery": "Out for Delivery",
         delivered: "Delivered",
         cancelled: "Cancelled",
-        "partially cancelled": "Partially Cancelled",
         returned: "Returned"
     };
 
@@ -158,7 +157,6 @@ function getDisplayStatus(order) {
             "out for delivery": "shipped",
             delivered: "delivered",
             cancelled: "cancelled",
-            "partially cancelled": "partially-cancelled",
             returned: "returned"
         };
 
@@ -220,20 +218,11 @@ function getDisplayStatus(order) {
         `;
     }
 
-    // Partially cancelled
-    if (status === "partially cancelled") {
-        const hasActiveItems = Array.isArray(order.items) &&
-            order.items.some(item => item.itemStatus === "Active");
-
-        if (!hasActiveItems) {
-            return "";
-        }
-    }
 
     // Placed, Shipped, Out for Delivery,
     // and Partially Cancelled with active items
     if (
-        ["order placed", "shipped", "out for delivery", "partially cancelled"]
+        ["order placed", "shipped", "out for delivery"]
             .includes(status)
     ) {
         if (!order.estimatedDelivery) {

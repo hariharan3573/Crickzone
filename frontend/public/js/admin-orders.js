@@ -136,9 +136,17 @@ function renderOrders(orders) {
                 <td>${escapeHtml(paymentMethod)}</td>
 
                 <td>
-                    <span class="status-badge ${statusClass(order.status)}">
-                        ${escapeHtml(readableStatus(order.status))}
-                    </span>
+<span class="status-badge ${
+    order.paymentStatus === "failed"
+        ? "payment-failed"
+        : statusClass(order.status)
+}">
+    ${escapeHtml(
+        order.paymentStatus === "failed"
+            ? "Payment Failed"
+            : readableStatus(order.status)
+    )}
+</span>
                 </td>
 
                 <td>
@@ -315,10 +323,11 @@ function renderOrderDetails(order) {
         address.landmark
     ].filter(Boolean);
 
-    const subtotal = items.reduce((sum, item) => {
-        return sum +
-            ((Number(item.price) || 0) * (Number(item.quantity) || 0));
-    }, 0);
+const subtotal = items.reduce((sum, item) => {
+    return sum +
+        ((Number(item.originalPrice) || 0) *
+         (Number(item.quantity) || 0));
+}, 0);
 
     const itemMarkup = items.map(item => `
         <article class="order-item">
@@ -475,9 +484,24 @@ const allowedTransitions = {
     "out for delivery": "delivered"
 };
 
+// COD can proceed with pending payment.
+// Razorpay can proceed only after successful payment.
+const paymentAllowed =
+    order.paymentMethod === "COD" ||
+    order.paymentStatus === "paid";
+
 const nextStatus = allowedTransitions[order.status];
 
-if (nextStatus) {
+if (!paymentAllowed) {
+    updateOrderStatus.innerHTML = `
+        <option value="">
+            Payment not completed
+        </option>
+    `;
+
+    canUpdateOrderStatus = false;
+
+} else if (nextStatus) {
     updateOrderStatus.innerHTML = `
         <option value="${nextStatus}">
             ${readableStatus(nextStatus)}
@@ -485,6 +509,7 @@ if (nextStatus) {
     `;
 
     canUpdateOrderStatus = true;
+
 } else {
     updateOrderStatus.innerHTML = `
         <option value="">No further status update</option>

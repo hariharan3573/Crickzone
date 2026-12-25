@@ -16,6 +16,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const updateButton = document.getElementById("update-product-btn");
     const formMessage = document.getElementById("product-form-message");
 
+    const loadingElement = document.getElementById("product-loading");
+const loadErrorElement = document.getElementById("product-load-error");
+
     if (!editProductForm) {
         console.error("Edit product form was not found.");
         return;
@@ -31,10 +34,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const productId = pathSegments[pathSegments.length - 1];
 
-    if (!productId) {
-        showMessage("Product ID is missing.", "danger");
-        return;
-    }
+if (!productId) {
+    showLoadError("Product ID is missing.");
+    return;
+}
+
+
 
     // ============================================
     // STATE
@@ -77,6 +82,19 @@ function clearMessage() {
 
     formMessage.textContent = "";
     formMessage.classList.add("d-none");
+}
+
+function showLoadError(message) {
+    if (loadingElement) {
+        loadingElement.classList.add("d-none");
+    }
+
+    if (loadErrorElement) {
+        loadErrorElement.textContent = message;
+        loadErrorElement.classList.remove("d-none");
+    }
+
+    editProductForm.classList.add("d-none");
 }
 
     // ============================================
@@ -875,34 +893,26 @@ if (new Set(skuValues).size !== skuValues.length) {
             // Populate product variants.
             renderVariants(product.variants);
 
-            /*
-             * IMPORTANT FIX:
-             * The form starts with class="d-none" in the EJS template.
-             * Remove that class after the product has loaded successfully.
-             */
-// Show the form after the product loads.
-editProductForm.classList.remove("d-none");
-
-// Hide the loading message by its exact text.
-const loadingMessage = Array.from(
-    document.querySelectorAll("div, p, span")
-).find((element) =>
-    element.textContent.trim() === "Loading product details..."
-);
-
-if (loadingMessage) {
-    loadingMessage.classList.add("d-none");
+// Hide loading and error messages.
+if (loadingElement) {
+    loadingElement.classList.add("d-none");
 }
 
-console.log("Product loaded successfully:", product);
-        } catch (error) {
-            console.error("Failed to load product:", error);
+if (loadErrorElement) {
+    loadErrorElement.classList.add("d-none");
+}
 
-            showMessage(
-                error.message || "Unable to load product details.",
-                "danger"
-            );
-        }
+// Show the form after the product loads successfully.
+editProductForm.classList.remove("d-none");
+
+console.log("Product loaded successfully:", product);
+} catch (error) {
+    console.error("Failed to load product:", error);
+
+    showLoadError(
+        error.message || "Unable to load product details."
+    );
+}
     }
 
     // ============================================

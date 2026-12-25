@@ -566,11 +566,13 @@ document.getElementById("discountBadge").textContent =
 
     stockBadge.appendChild(icon);
 
-    stockBadge.appendChild(
-        document.createTextNode(
-            stock > 0 ? " In Stock" : " Out of Stock"
-        )
-    );
+stockBadge.appendChild(
+    document.createTextNode(
+        stock > 0
+            ? ` ${stock} ${stock === 1 ? "item" : "items"} available`
+            : " Out of Stock"
+    )
+);
 
     stockBadge.classList.add(
         stock > 0 ? "in-stock" : "out-of-stock"
